@@ -1,0 +1,23 @@
+20:20:31 variant C2 (reference): go_source=verify/inject/faults/C2/server.go c_source=verify/inject/faults/C2/paxos.c
+20:20:31 BASE reference verify/inject/methods/m6/base_ref is current
+20:20:31 scenario S3: direct
+20:20:31 scenario S3: finished, alarm edges 0, flags [], activated False
+20:20:31 scenario S3d: direct
+20:20:31 scenario S3d: finished, alarm edges 0, flags [], activated False
+20:20:31 scenario S1c: direct
+20:20:32 scenario S1c: finished, alarm edges 0, flags [], activated True
+20:20:32 scenario S0: direct
+20:20:32 scenario S0: finished, alarm edges 0, flags [], activated False
+20:20:32 scenario S3r: direct
+20:20:32 scenario S3r: finished, alarm edges 0, flags [], activated True
+20:20:32 scenario S1a: direct
+20:20:33 scenario S1a: finished, alarm edges 0, flags [], activated False
+20:20:33 scenario S2a: direct
+20:20:40 scenario S2a: finished, alarm edges 0, flags [], activated False
+20:20:40 scenario S2b: capped 8 GB / 900 s, lean
+20:22:04 scenario S2b: finished, alarm edges 0, flags [], activated True
+20:22:04 scenario S1b: capped 8 GB / 900 s, lean
+20:23:57 scenario S1b: finished, alarm edges 0, flags [], activated True
+20:23:57 scenario S2c: capped 8 GB / 900 s, lean
+20:27:48 scenario S2c: finished, alarm edges 0, flags [], activated True
+20:27:48 verdict: MISS-ACT ()

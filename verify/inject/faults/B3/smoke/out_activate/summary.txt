@@ -1,0 +1,7 @@
+B3 smoke fixture=verify/inject/faults/B3/smoke/activate.txt 2026-12-10T22:02:48Z head=a73e7e8 go1.25.1 Apple clang version 21.0.0 (clang-2100.4.1.1)
+B3-Go all exit=0 go_marker_fired=yes
+BASE-Go all exit=0 go_marker_fired=no
+B3-C all exit=0 sanitizer=clean c_hits=1
+BASE-C all exit=0 sanitizer=clean c_hits=none
+all: b3go_lines=245 b3c_lines=245 b3go_vs_b3c=IDENTICAL basego_vs_basec=IDENTICAL b3go_vs_basego=DIFFER first_diff_line=197
+case b3act: exit=0 go_marker_fired=yes exit=0 sanitizer=clean c_hits=1 b3go_vs_b3c=IDENTICAL b3c_vs_basec=DIFFER first_diff_line=197

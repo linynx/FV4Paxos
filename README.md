@@ -1,89 +1,67 @@
-# Paxos Go-to-C: Part C (verification and evaluation)
+# Humans Specify, AI Generates, Tools Decide
+## Verifying a Go-to-C translation of single-decree Paxos
 
-This is Yuxuan Lin's experiment branch, `yuxuan/part-c-verify`. It is cut from Yian Fan's Part A handoff (`yian/part-a-handoff`, `06596fb`) and adds one directory, [`verify/`](verify/README.md). The Part A files are unchanged.
+An AI agent translated a Go implementation of single-decree Paxos to C. The team wrote a three-layer specification: the Go reference defines translation fidelity, protocol properties use independent history variables to track events such as acceptance and learning, and explicit bounds and assumptions define the scope of each claim. AI agents generated the checkers. Sanitizers, explicit-state search, CBMC, SPIN, and the Clang Static Analyzer decided the verification outcomes. The project also measures which faults each method can see by running a [20-variant fault-injection evaluation](verify/inject/README.md).
 
-## Part C: `verify/`
+## Repository map
 
-Baseline runs on the unmodified code. Each directory's `RESULTS.md` gives the commands, numbers and limits.
-
-| Path | Method | Baseline result |
-| --- | --- | --- |
-| `verify/equiv/` | Go/C equivalence on every distinct local transition of ten exhaustively explored scenarios | 18,862 transitions, 0 mismatches |
-| `verify/monitor/` | Independent protocol monitor with acceptance history | no violation in ten scenarios, up to 6,127,873 states |
-| `verify/cbmc/` | CBMC 6.11.0: single-step handler contracts and bounded runs from the initial state | five contracts pass; 1, 2 and (split) 3 steps pass; 3 steps as one formula did not finish at the 8 GB cap |
-| `verify/spin/` | SPIN 6.5.2 model checked against the Go state graph | 883 states / 2,842 edges on S0 reproduced; liveness holds only under three stated assumptions; a livelock cycle found and replayed on the Go handlers |
-| `verify/ai_review/` | Blind AI review of the C1 sources | 15 hypotheses: 9 confirmed, 6 refuted, no safety violation |
-| `verify/tools/` | `run_capped.py`: one heavy run at a time with hard memory and time caps | |
-
-The fault-injection evaluation has not been run yet.
-
-## Part A (inherited, unchanged)
-
-Yian Fan's translation and validation handoff. Read [report.pdf](report.pdf) for methodology, model disclosure, state mapping, the C0 bug, and the C1 repair.
-
-### Files
-
-| Path | Contents |
+| Directory | Contents |
 | --- | --- |
-| `go_original/` | Original HW5 Go module and tests, unchanged from baseline `848d787` |
-| `c0/` | Initial C core, exactly as frozen at `paxos-c0` (`c7c6e1c`) |
-| `c1/` | Repaired C core, exactly as frozen at `paxos-c1` (`b2e0161`) |
-| `fuzzing/` | libFuzzer entry point, legal-event scheduler, three seeds, build/run script |
-| `tests/` | Go/C replay drivers, snapshot regressions, paired random generator |
-| `results/` | Raw run logs, generation parameters, input manifests, replayable hex inputs |
+| [go_original/](go_original/) | Frozen Go reference and its tests |
+| [c0/](c0/) | First C translation |
+| [c1/](c1/) | Repaired C translation |
+| [fuzzing/](fuzzing/) | Fuzzer, legal-event scheduler, and seed corpus |
+| [tests/](tests/) | Replay, snapshot, and random-campaign harnesses |
+| [results/](results/) | Part A logs and replayable input corpora |
+| [docs/](docs/) | [Experiment design](docs/experiment-design.md) and [Part A handoff](docs/part-a.md) |
+| [verify/](verify/README.md) | Part C verification pipeline and evidence |
+| [verify/equiv/](verify/equiv/RESULTS.md) | Go/C comparison of local transitions |
+| [verify/monitor/](verify/monitor/RESULTS.md) | Independent protocol monitor and state search |
+| [verify/cbmc/](verify/cbmc/RESULTS.md) | Handler contracts and bounded checks on C |
+| [verify/spin/](verify/spin/RESULTS.md) | Baseline Promela model, conformance, safety, and liveness |
+| [verify/ai_review/](verify/ai_review/output/REPORT.md) | Baseline blind review of the repaired translation |
+| [verify/reference/](verify/reference/) | Replay and pilot harnesses |
+| [verify/tools/](verify/tools/) | Time and memory cap wrapper and CBMC shim |
+| [verify/inject/](verify/inject/README.md) | Variant sources, method drivers, verdicts, and agent briefs |
 
-### Recorded results
+## Baseline verification
 
-| Check | Result |
+| Method | Recorded result |
 | --- | --- |
-| Fixed Go/C1 replay | 6 scenarios, 75 steps, 642 matching trace lines |
-| C-only libFuzzer with ASan/UBSan | 1,000,000 executions: 400,000 C0 and 600,000 C1; six successful runs |
-| Retained corpus: Go vs sanitized C1 | 1,027 inputs, 21,248 steps, 520,392 matching lines |
-| Paired random: Go vs GCC-built C1 | 4,096 inputs, 96,287 steps, 3,227,676 matching lines |
-| C0 snapshot lifetime probe | ASan detected heap-use-after-free |
-| C1 snapshot regression | Passed with GCC and ASan/UBSan |
+| [Go/C local-transition comparison](verify/equiv/RESULTS.md) | 18,862 distinct transitions across ten scenarios, zero mismatches |
+| [Independent Go monitor](verify/monitor/RESULTS.md) | No violation in ten scenarios, up to 6,127,873 states |
+| [CBMC](verify/cbmc/RESULTS.md) | Five handler contracts passed. One step, two steps, and three steps split by first event passed. The single three-step formula hit the 8 GB cap. |
+| [SPIN](verify/spin/RESULTS.md) | The basic scenario reproduced 883 states and 2,842 edges. Within the checked bounds, liveness required fair delivery, no premature timeout, and eventual advance at a majority. A livelock cycle was found and its handler prefix replayed in Go. |
+| [Blind AI review](verify/ai_review/output/REPORT.md) | 15 hypotheses, nine confirmed and six refuted, with no safety violation found in the baseline review |
 
-The bounded fuzz setup uses three nodes, one consensus instance, two values, and at most 128 bytes / 64 events per input. libFuzzer runs C directly; retained inputs are replayed on both Go and C. The separate random campaign compares every generated input on both implementations. Repeated fuzz executions are possible. Byte-distinct inputs can still produce the same events.
+## Fault-injection results
 
-Each byte pair is `(opcode, selector)`. `opcode % 6` selects delivery, remote duplication, remote drop, timeout, propose-v1, or propose-v2, respectively. `(opcode / 6) % 2` selects the second successor when available. The selector indexes eligible queued messages or a node, modulo the number available. A network operation with no eligible message becomes a timeout. A trailing unpaired byte is ignored. See `fuzzing/schedule.c` and the independent Go decoder in `tests/go_corpus_test.go`.
+| Item | Recorded result |
+| --- | --- |
+| [Full matrix](verify/inject/README.md#outcome-matrix) | Complete at 20 variants × 9 methods, with 170 recorded paper verdicts and ten SPIN cells classified by applicability |
+| [Harness coverage](verify/inject/README.md#predictions-and-results) | The snapshot-aware replay detected the first translation’s use-after-free on the first input. Plain replay never called the snapshot API. |
+| [Independent checks](verify/inject/README.md#predictions-and-results) | The monitor detected six shared Go/C faults and SPIN detected four. CBMC flagged 16 of 18 non-controls and produced one false positive on a successor-order control. |
+| [Blind review and attribution](verify/inject/README.md#predictions-and-results) | Attributed tests detected 15 of 18 non-controls. Of 262 hypotheses, 42 were classified as attributable. |
 
-`results/fuzzing/` holds all six fuzz logs. `results/retained/` and `results/random/` each contain the comparison log and `inputs.hex`: one input per line, two hex characters per byte, including blank lines for empty inputs. `inputs.csv` maps each line to its original filename and SHA-256. The retained manifest records input origins; `random/campaign.json` records seed 6863, the 2,048 fresh / 2,048 mutated split, and 126 rejected duplicate candidates. `results/snapshot/` holds the C0 failure and C1 regression logs. These are recorded measurements; tests cover the executions compared, not every possible Paxos execution.
+## How to reproduce
 
-## Run
+Part C was tested on macOS arm64 with Go **1.25.1**, Apple Clang **21.0.0** (`clang-2100.4.1.1`) with ASan and UBSan, CBMC **6.11.0**, SPIN **6.5.2**, and Python **3.15.2**. Part A uses PowerShell on Windows with its own toolchain versions and replay commands. [Part A handoff](docs/part-a.md)
 
-Run from the repository root in PowerShell with Go and GCC on PATH. Validated toolchains were Go 1.27.3, GCC 15.2.0, and LLVM-MinGW UCRT Clang 23.1.5 on Windows x64. `compare.ps1` accepts `-Go` and `-CC` for explicit compiler paths.
-
-```powershell
-# Fixed scenarios, Go snapshot check, and C1 snapshot regression
-& .\tests\compare.ps1
-
-# Replay every saved input on Go and C1
-& .\tests\compare.ps1 -BatchPath .\results\retained\inputs.hex
-& .\tests\compare.ps1 -BatchPath .\results\random\inputs.hex
-
-# Regenerate and compare all 4,096 inputs
-& .\tests\run_random.ps1 -Count 4096 -Seed 6863
-
-# C1 libFuzzer + ASan/UBSan; replace the LLVM-MinGW path
-& .\fuzzing\run.ps1 -LlvmBin 'C:\path\to\llvm-mingw\bin' -Runs 250000 -Seed 5
-```
-
-The saved retained replay used ASan/UBSan; the replay commands above use GCC by default. To instrument replay, put LLVM-MinGW's `bin` on PATH and pass `-CC clang -CFlags @('-fsanitize=address,undefined','-fno-sanitize-recover=undefined','-O1','-g')` to `compare.ps1`. New fuzz and random campaigns write to the ignored `runs/` directory. `-CorpusPath` also accepts raw input files/directories; `fuzzing/run.ps1 -InputFile <file> -LlvmBin <bin>` replays one raw input.
-
-On Linux/macOS with a compatible Clang installation:
+Run from the root of a separate reproduction copy, since the drivers write to the recorded output directories. Run heavy work one job at a time through [the cap wrapper](verify/tools/run_capped.py). The drivers set the recorded per-run time and memory limits. [Limits and evidence](verify/README.md)
 
 ```sh
-mkdir -p runs/corpus
-clang -std=c11 -g -O1 -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=all c1/paxos.c c1/hash.c fuzzing/schedule.c fuzzing/fuzz.c -o runs/paxos-fuzz
-./runs/paxos-fuzz runs/corpus fuzzing/corpus -max_len=128 -runs=250000 -seed=5
-
-# Expected ASan failure in the frozen C0 implementation
-clang -std=c11 -g -fsanitize=address c0/paxos.c tests/snapshot_c0.c -o runs/snapshot-c0
-./runs/snapshot-c0
+sh verify/equiv/run.sh
+sh verify/equiv/run.sh large
+sh verify/equiv/run.sh report
+sh verify/monitor/run.sh large
+bash verify/cbmc/run.sh
+sh verify/spin/run.sh
+bash verify/ai_review/output/build.sh
+bash verify/ai_review/output/run_directed.sh
+bash verify/ai_review/output/run_explorers.sh bfs
+bash verify/ai_review/output/run_explorers.sh rand
+bash verify/ai_review/output/run_mutants.sh
+sh verify/inject/run_matrix.sh
 ```
 
-## Integration
-
-Use `c1/paxos.h`, `c1/paxos.c`, and `c1/hash.c`. A C1 attribute snapshot owns its copied reply bitmap; call `paxos_server_attribute_free()` after use. Peer arrays and address/value bytes remain borrowed and must outlive their uses. C0 has a different snapshot signature, so the default C1 snapshot regression cannot be compiled against C0 unchanged.
-
-Part B can use `fuzzing/schedule.h` to build independent protocol monitors. Part C can reuse the Go baseline, replay drivers, and saved inputs. Keep the translation history and known findings out of the independent AI review context.
+The matrix script covers seven scripted columns. Follow the [M7 and M8 procedures](verify/inject/README.md#reproduce-the-evaluation) for SPIN variants and blind review. See the [glossary](verify/GLOSSARY.md) for scenario, assumption, and method names.

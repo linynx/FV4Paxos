@@ -1,0 +1,127 @@
++ set -eu
++++ dirname verify/inject/spin_codex/B3/run_properties.sh
+++ cd verify/inject/spin_codex/B3
+++ pwd
++ HERE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3'
++ OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out'
++ for scenario in S0 S1C S3
++ grep -qx 'RESULT: ALL CHECKS PASSED' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S0.conf.txt'
++ for scenario in S0 S1C S3
++ grep -qx 'RESULT: ALL CHECKS PASSED' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S1C.conf.txt'
++ for scenario in S0 S1C S3
++ grep -qx 'RESULT: ALL CHECKS PASSED' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S3.conf.txt'
++ safety_pass=1
++ for scenario in S0 S1C S2A S3R
++ run_safety S0
++ name=r51_S0_all
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r51_S0_all '-DS0 -DFAULT_B3 -DHIST' -DSAFETY -m10000
+[r51_S0_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S0_all] State-vector 100 byte, depth reached 16, errors: 0
+[r51_S0_all]       883 states, stored
+[r51_S0_all]      2843 transitions (= stored+matched)
+[r51_S0_all] pan: elapsed time 0 seconds
+[r51_S0_all] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r51_S0_all] # exit status: 0
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S0_all.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S0_all.log'
++ grep -q '^# exit status: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S0_all.log'
++ grep -Eq 'depth reached [0-9]+, errors: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S0_all.log'
++ grep -Eq 'max search depth too small|out of memory|Search not completed' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S0_all.log'
++ for scenario in S0 S1C S2A S3R
++ run_safety S1C
++ name=r51_S1C_all
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r51_S1C_all '-DS1C -DFAULT_B3 -DHIST' -DSAFETY -m10000
+[r51_S1C_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S1C_all] State-vector 100 byte, depth reached 16, errors: 0
+[r51_S1C_all]       847 states, stored
+[r51_S1C_all]      2747 transitions (= stored+matched)
+[r51_S1C_all] pan: elapsed time 0 seconds
+[r51_S1C_all] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r51_S1C_all] # exit status: 0
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1C_all.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1C_all.log'
++ grep -q '^# exit status: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1C_all.log'
++ grep -Eq 'depth reached [0-9]+, errors: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1C_all.log'
++ grep -Eq 'max search depth too small|out of memory|Search not completed' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1C_all.log'
++ for scenario in S0 S1C S2A S3R
++ run_safety S2A
++ name=r51_S2A_all
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r51_S2A_all '-DS2A -DFAULT_B3 -DHIST' -DSAFETY -m10000
+[r51_S2A_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S2A_all] State-vector 116 byte, depth reached 23, errors: 0
+[r51_S2A_all]    152462 states, stored
+[r51_S2A_all]    796737 transitions (= stored+matched)
+[r51_S2A_all] pan: elapsed time 0.17 seconds
+[r51_S2A_all] pan: rate 896835.29 states/second
+[r51_S2A_all] run_capped: finished wall=0.5s peak_rss=0.15GB cap=6GB limit=600s
+[r51_S2A_all] # exit status: 0
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2A_all.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2A_all.log'
++ grep -q '^# exit status: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2A_all.log'
++ grep -Eq 'depth reached [0-9]+, errors: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2A_all.log'
++ grep -Eq 'max search depth too small|out of memory|Search not completed' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2A_all.log'
++ for scenario in S0 S1C S2A S3R
++ run_safety S3R
++ name=r51_S3R_all
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r51_S3R_all '-DS3R -DFAULT_B3 -DHIST' -DSAFETY -m10000
+[r51_S3R_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S3R_all] State-vector 124 byte, depth reached 22, errors: 0
+[r51_S3R_all]      1154 states, stored
+[r51_S3R_all]      3062 transitions (= stored+matched)
+[r51_S3R_all] pan: elapsed time 0 seconds
+[r51_S3R_all] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r51_S3R_all] # exit status: 0
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S3R_all.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S3R_all.log'
++ grep -q '^# exit status: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S3R_all.log'
++ grep -Eq 'depth reached [0-9]+, errors: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S3R_all.log'
++ grep -Eq 'max search depth too small|out of memory|Search not completed' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S3R_all.log'
++ '[' 1 = 1 ']'
++ for scenario in S1B S2C
++ run_safety S1B
++ name=r51_S1B_all
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r51_S1B_all '-DS1B -DFAULT_B3 -DHIST' -DSAFETY -m10000
+[r51_S1B_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S1B_all] State-vector 124 byte, depth reached 32, errors: 0
+[r51_S1B_all]   2791349 states, stored
+[r51_S1B_all]  16894452 transitions (= stored+matched)
+[r51_S1B_all] pan: elapsed time 3.97 seconds
+[r51_S1B_all] pan: rate 703110.58 states/second
+[r51_S1B_all] run_capped: finished wall=4.1s peak_rss=0.51GB cap=6GB limit=600s
+[r51_S1B_all] # exit status: 0
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1B_all.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1B_all.log'
++ grep -q '^# exit status: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1B_all.log'
++ grep -Eq 'depth reached [0-9]+, errors: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1B_all.log'
++ grep -Eq 'max search depth too small|out of memory|Search not completed' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S1B_all.log'
++ for scenario in S1B S2C
++ run_safety S2C
++ name=r51_S2C_all
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r51_S2C_all '-DS2C -DFAULT_B3 -DHIST' -DSAFETY -m10000
+[r51_S2C_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S2C_all] State-vector 124 byte, depth reached 32, errors: 0
+[r51_S2C_all]   5594377 states, stored
+[r51_S2C_all]  34367825 transitions (= stored+matched)
+[r51_S2C_all] pan: elapsed time 8.45 seconds
+[r51_S2C_all] pan: rate 662056.45 states/second
+[r51_S2C_all] run_capped: finished wall=8.5s peak_rss=0.90GB cap=6GB limit=600s
+[r51_S2C_all] # exit status: 0
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2C_all.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2C_all.log'
++ grep -q '^# exit status: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2C_all.log'
++ grep -Eq 'depth reached [0-9]+, errors: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2C_all.log'
++ grep -Eq 'max search depth too small|out of memory|Search not completed' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r51_S2C_all.log'
++ PYTHONDONTWRITEBYTECODE=1
++ PYTHONPATH='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools'
++ python3 -c '
+from live_matrix import classify, verify
+
+name = "r52_r2_DQW"
+flags = "-DLIVE -DDUMP -DRETRIES=2 -DONLYQUIET -DPREM_A3 -DFAULT_B3"
+verdict, info, deciding_run = verify(name, flags, fair=True)
+print(name, verdict, deciding_run, info, flush=True)
+if verdict == "FAILS":
+    print(classify(deciding_run, flags), flush=True)
+    print(verify(name + "_exh", flags + " -DGOAL_EXH", fair=True), flush=True)
+'
+r52_r2_DQW holds r52_r2_DQW {'errors': 0, 'finished': True, 'truncated': False, 'stored': '617', 'trans': '16231', 'depth': '67'}

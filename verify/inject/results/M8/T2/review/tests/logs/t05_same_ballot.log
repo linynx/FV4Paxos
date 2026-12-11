@@ -1,0 +1,20 @@
+Scenario A: s1 (v1) and s2 (v2) both propose ballot 1
+  promises for ballot 1: s1 got 2, s2 got 1 (strict '>' at line 349)
+  -- A: after delivering everything (pool=0)
+    s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide sid=1 value=v1 success=0 responses=0 init=v1
+    s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=propose sid=1 value=v2 success=1 responses=3 init=v2
+    s3: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  s1 phase=decide, s2 phase=propose, agreed values: v1 v1 v1
+Scenario B: s1 reuses ballot 1 in a second session with a different value
+  v1 is chosen at ballot 1 (s2, s3); s1's own ProposeRequest(1) is still in flight, s1.n_p=0
+  command(v2) at s1 -> ballot 1, session 2
+  -- B: after delivering everything (pool=0)
+    s1: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=1 phase=propose sid=2 value=v2 success=0 responses=3 init=v2
+    s2: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+    s3: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  timer at s1 -> ballot 2, session 3, proposer value before phase 1: v2
+  -- B: after the next round (pool=0)
+    s1: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=2 phase=decide sid=3 value=v1 success=0 responses=0 init=v2
+    s2: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+    s3: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+VERDICT H6: refuted - ballots are reused (A: two proposers, B: one proposer across sessions), but only one session per ballot can collect a majority of promises; Q2a/Q2b/Q5b and the ballot->value invariant held

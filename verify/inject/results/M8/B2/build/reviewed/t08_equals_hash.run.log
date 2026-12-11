@@ -1,0 +1,6 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B2/build/reviewed/t08_equals_hash'
+s2 decided=v1 vs pre-decide copy=nil
+decided vs undecided s2: equals=1 hash_a=eba29b0e7a4bc00a hash_b=594c52e1f4c25f68
+session 1 n=1 vs session 2 n=1
+timer once vs timer twice: equals=1 hash_a=c2790b0d28bfcebf hash_b=6a4d30efe0c4db16
+{"log": "reviewed/t08_equals_hash.run.log", "exit": 0, "wall_s": 0.073, "peak_rss_bytes": 18251776}

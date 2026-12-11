@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "C2",
+  "outcome": "MISS-ACT",
+  "activated": true,
+  "activation_detail": "C marker fired on 239 of 5123 inputs in the C replay; Go marker fired (INJECT_TRACE_FILE written) in the retained, random run(s)",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 5123,
+  "wall_s": 10.18,
+  "peak_mb": 143.4,
+  "dnf_runs": [],
+  "notes": "retained: Go trace 1027 inputs, 21248 steps, 512718 lines (differs from Part A's 1027/21248/520392); C trace 512718 lines; events deliver=7771, duplicate=4991, drop=1007, timeout=5661, propose-v1=739, propose-v2=1079; two-successor choices first=486, second=341; Go 0.67 s, C 0.79 s in 1 process(es), compare 0.25 s. random: Go trace 4096 inputs, 96287 steps, 3226008 lines (differs from Part A's 4096/96287/3227676); C trace 3226008 lines; events deliver=30459, duplicate=11952, drop=12193, timeout=17765, propose-v1=11475, propose-v2=12443; two-successor choices first=1673, second=545; Go 2.26 s, C 4.06 s in 1 process(es), compare 1.54 s. Per-input results: match 5123. Marker-firing inputs that were flagged: 0. C marker counts include the extra handler call that corpus.c makes to trace all branches. Reference fault: Go and C are changed identically, so a Go/C comparison can only report a difference if the injection is not identical (decided by construction). Build 0.5 s; capped run wall 9.7 s (run_capped, 8 GB / 600 s); queued 0.2 s for the run_capped lock (not in wall_s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

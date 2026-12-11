@@ -1,0 +1,15 @@
+# M6 example ex1_S3r_progress-dead: progress-dead in scenario S3r (variant C3)
+# path: timer s1; prepare s1->s1; promise s1->s1; prepare s1->s2; promise s2->s1 #1/2; timer s1; prepare s1->s1; promise
+# s1->s1; prepare s1->s2; promise s2->s1
+# Format: see the header of tests/scenarios.txt.
+init m6_S3r_progress-dead v1 - -
+timer 0 0 0
+deliver 1 0 0 0
+deliver 2 1 0 0
+deliver 3 0 1 0
+deliver 4 3 0 1
+timer 5 0 0
+deliver 6 5 0 0
+deliver 7 6 0 0
+deliver 8 5 1 0
+deliver 9 8 0 0

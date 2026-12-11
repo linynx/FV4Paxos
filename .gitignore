@@ -5,3 +5,13 @@
 coverage.out
 logs/
 runs/
+build/
+*.dSYM/
+overlay*.json
+tmp/
+.last_*.out
+pan
+pan.*
+*.o
+.heavy-run.lock
+__pycache__/

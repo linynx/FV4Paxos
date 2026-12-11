@@ -1,0 +1,5 @@
+(a) agreed_value nil vs v2: equals=1 hash_equal=0
+(b) session 1 vs 2: equals=1 hash_equal=0; after the same PrepareResponse(sess=1): success 1 vs 0
+(c) PrepareResponse n_p 4 vs 9: equals=1 hash_equal=0
+    Decide(nil) vs Decide("<nil>"): equals=0 hash_equal=1; Decide(string v1) vs Decide(address v1): equals=0 hash_equal=1
+RESULT: CONFIRMED (equals is coarser than hash and not a congruence)

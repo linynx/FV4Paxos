@@ -1,0 +1,152 @@
+===== t01_two_values_chosen
+v1 chosen at n=1: 1
+[after s1 decides v1 at s1,s2 (s1's messages to s3 still pending)]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=0 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+PromiseResponse s2->s3: ok=1 n_a=1 v_a=v1
+AcceptRequest s3->s2: n=2 value=v2 (s3 proposer n_a_max=0)
+v2 chosen at n=2: 1
+[after s3 learns v2]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=2 n_a=2 v_a=v2 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=2 n_a=2 v_a=v2 agreed=v2 | proposer n=2 phase=decide value=v2 session=2
+Q2b: s1.agreed=v1 s3.agreed=v2 -> VIOLATED
+  Q4 VIOLATION at s2: agreed_value v1 -> v2
+counters: Q2a=5 Q2b=2 Q3=0 Q4=1 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=4 decides=2
+RESULT: Q2a VIOLATED, Q2b VIOLATED, Q4 VIOLATED
+exit=0
+===== t02_decision_overwritten_by_retry
+[after s1's round, all messages delivered]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+all nodes learned v1: 1
+s3 timer successors: 1, pending messages: 3
+  Q4 VIOLATION at s3: agreed_value v1 -> v2
+  Q4 VIOLATION at s2: agreed_value v1 -> v2
+  Q4 VIOLATION at s1: agreed_value v1 -> v2
+[after s3's timer round, all messages delivered]
+  s1: n_p=2 n_a=2 v_a=v2 agreed=v2 | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=2 n_a=2 v_a=v2 agreed=v2 | proposer n=0 phase= value=nil session=0
+  s3: n_p=2 n_a=2 v_a=v2 agreed=v2 | proposer n=2 phase=decide value=v2 session=1
+counters: Q2a=7 Q2b=2 Q3=0 Q4=3 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=6 decides=2
+RESULT: Q4 VIOLATED, Q2a VIOLATED
+exit=0
+===== t03_command_after_decision
+[after s1 decides v1]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+[after a second timer round by s1 (same value)]
+  s1: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=2 phase=decide value=v1 session=2
+  s2: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+after self-retry: Q4=0 Q2a=0
+  Q4 VIOLATION at s3: agreed_value v1 -> v2
+  Q4 VIOLATION at s2: agreed_value v1 -> v2
+  Q4 VIOLATION at s1: agreed_value v1 -> v2
+[after paxos_send_command(s1, v2)]
+  s1: n_p=3 n_a=3 v_a=v2 agreed=v2 | proposer n=3 phase=decide value=v2 session=3
+  s2: n_p=3 n_a=3 v_a=v2 agreed=v2 | proposer n=0 phase= value=nil session=0
+  s3: n_p=3 n_a=3 v_a=v2 agreed=v2 | proposer n=0 phase= value=nil session=0
+counters: Q2a=7 Q2b=2 Q3=0 Q4=3 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=6 decides=3
+RESULT: Q4 VIOLATED, Q2a VIOLATED
+exit=0
+===== t07_retry_reuses_number
+pending PrepareRequest to s1: n=1 session=1
+pending PrepareRequest to s2: n=1 session=1
+pending PrepareRequest to s3: n=1 session=1
+pending PrepareRequest to s1: n=1 session=2
+pending PrepareRequest to s2: n=1 session=2
+pending PrepareRequest to s3: n=1 session=2
+session-2 promises granted: 0 of 3
+[after all messages delivered]
+  s1: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=1 phase=propose value=v1 session=2
+  s2: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+s1 proposer: phase=propose responses=3 successes=0 -> stuck until next timeout
+[after one more timeout]
+  s1: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=2 phase=decide value=v1 session=3
+  s2: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+exit=0
+===== t08_equals_hash
+s2 decided=v1 vs pre-decide copy=nil
+decided vs undecided s2: equals=1 hash_a=cefd43de221a4acc hash_b=298e9c46e62b9b82
+session 1 n=1 vs session 2 n=1
+timer once vs timer twice: equals=1 hash_a=c58057ed3b1badf9 hash_b=a1152fb5a9c2deb0
+exit=0
+===== t09_nil_proposer_stutter
+all-nil system, s1 timer: successors=1 is_nil=0 outbox=0 equal_to_current=1 same_hash=1
+all-nil system, s2 timer: successors=1 is_nil=0 outbox=0 equal_to_current=1 same_hash=1
+all-nil system, s3 timer: successors=1 is_nil=0 outbox=0 equal_to_current=1 same_hash=1
+after send_command(s1, nil): messages sent=0 initial_value=nil
+after 5 timer rounds of s1: pending=0 s1.agreed=nil s1.n_p=0
+counters: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=0 decides=0
+exit=0
+===== t10_decide_sets_va_without_na
+[s3 got only the DecideRequest]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=0 n_a=0 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+s3 accept events: 0, s3 reports (n_a=0, v_a=v1)
+exit=0
+===== t11_counter_wrap
+round 1: proposal n=-9223372036854775808 session=-9223372036854775808
+round 2: proposal n=-9223372036854775808 session=-9223372036854775807
+round 3: proposal n=-9223372036854775808 session=-9223372036854775806
+[after 3 rounds]
+  s1: n_p=9223372036854775807 n_a=0 v_a=nil agreed=nil | proposer n=-9223372036854775808 phase=propose value=v1 session=-9223372036854775806
+  s2: n_p=9223372036854775807 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=9223372036854775807 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+counters: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=0 decides=0
+exit=0
+===== t05_single_proposer_liveness 10
+handler successors at majority: 2 (picked index 1 = stay in phase 1)
+[after s3's preparatory rounds]
+  s1: n_p=0 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s2: n_p=10 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=10 n_a=0 v_a=nil agreed=nil | proposer n=10 phase=propose value=v2 session=10
+[after s1 retries]
+  s1: n_p=11 n_a=11 v_a=v1 agreed=v1 | proposer n=11 phase=decide value=v1 session=11
+  s2: n_p=11 n_a=11 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=11 n_a=11 v_a=v1 agreed=v1 | proposer n=10 phase=propose value=v2 session=10
+gap=10: s1 needed 11 timer rounds; all nodes learned: 1
+counters: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=3 decides=1
+exit=0
+===== t05_single_proposer_liveness 50
+gap=50: s1 needed 51 timer rounds; all nodes learned: 1
+counters: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=3 decides=1
+exit=0
+===== t06_dueling_livelock 100
+[after half-round 1 (proposer s3)]
+  s1: n_p=2 n_a=0 v_a=nil agreed=nil | proposer n=1 phase=accept value=v1 session=1
+  s2: n_p=2 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=2 n_a=0 v_a=nil agreed=nil | proposer n=2 phase=accept value=v2 session=1
+[after half-round 2 (proposer s1)]
+  s1: n_p=3 n_a=0 v_a=nil agreed=nil | proposer n=3 phase=accept value=v1 session=2
+  s2: n_p=3 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=3 n_a=0 v_a=nil agreed=nil | proposer n=2 phase=accept value=v2 session=1
+[after half-round 100 (proposer s1)]
+  s1: n_p=101 n_a=0 v_a=nil agreed=nil | proposer n=101 phase=accept value=v1 session=51
+  s2: n_p=101 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=101 n_a=0 v_a=nil agreed=nil | proposer n=100 phase=accept value=v2 session=50
+rounds=100 accepted AcceptRequests=0 any node learned=0 pending=3
+counters: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=0 decides=0
+RESULT: livelock schedule CONFIRMED
+exit=0
+===== t04_random_explore 20000 80
+mode=full runs=20000 steps/run=80 total_steps=1600000 deliveries=940222 dup=83893 drops=63624 timers=384505 cmds=127756 two-successor-steps=17615
+runs with a learn event: 1594
+runs violating: Q2a=196 Q2b=27 Q3=0 Q4=27 Q5a=0 Q5b=0 Q6=0 sameN=0
+earliest step at which Q2a first failed in a run: 21
+sanitizers: no report (the process would have aborted on the first ASan/UBSan error)
+exit=0
+===== t04_random_explore 20000 80 nocmd
+mode=nocmd runs=20000 steps/run=80 total_steps=1600000 deliveries=906866 dup=81144 drops=61241 timers=550749 cmds=0 two-successor-steps=22103
+runs with a learn event: 2468
+runs violating: Q2a=90 Q2b=10 Q3=0 Q4=10 Q5a=0 Q5b=0 Q6=0 sameN=0
+earliest step at which Q2a first failed in a run: 21
+sanitizers: no report (the process would have aborted on the first ASan/UBSan error)
+exit=0

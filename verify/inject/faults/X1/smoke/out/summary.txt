@@ -1,0 +1,56 @@
+date: 2026-12-10T22:03:34Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+fixture: tests/scenarios.txt sha256=bffea794b031d45f
+variant: paxos.c sha256=f793bbc4c823a9c6 server.go sha256=8e94009d2ae66f4a
+c equivalence: totals 0..4096, success -3..total+3, checked=8419335 differ=0 rc=0 sanitizer=clean
+go equivalence: totals 0..4096, success -3..total+3, checked=8419335 differ=0 rc=0
+whole fixture:
+    BASE: go_rc=0 c_rc=0 go_lines=642 c_lines=642 go_vs_c=IDENTICAL c_sanitizer=clean
+    X1:   go_rc=0 c_rc=0 go_lines=642 c_lines=642 go_vs_c=IDENTICAL c_sanitizer=clean traced_c_rc=0 traced_c_sanitizer=clean
+          go_marker=fired c_marker_hits=23
+          X1 vs BASE: go IDENTICAL c IDENTICAL traced_c IDENTICAL
+          go stop: -
+          c stop: -
+case bfs1:
+    BASE: go_rc=0 c_rc=0 go_lines=122 go_vs_c=IDENTICAL c_sanitizer=clean
+    X1:   go_rc=0 c_rc=0 go_lines=122 c_lines=122 go_vs_c=IDENTICAL c_sanitizer=clean traced_c_rc=0 traced_c_sanitizer=clean
+          go_marker=fired c_marker_hits=4
+          X1 vs BASE: go IDENTICAL c IDENTICAL traced_c IDENTICAL
+          go stop: -
+          c stop: -
+case basic2:
+    BASE: go_rc=0 c_rc=0 go_lines=163 go_vs_c=IDENTICAL c_sanitizer=clean
+    X1:   go_rc=0 c_rc=0 go_lines=163 c_lines=163 go_vs_c=IDENTICAL c_sanitizer=clean traced_c_rc=0 traced_c_sanitizer=clean
+          go_marker=fired c_marker_hits=5
+          X1 vs BASE: go IDENTICAL c IDENTICAL traced_c IDENTICAL
+          go stop: -
+          c stop: -
+case retries:
+    BASE: go_rc=0 c_rc=0 go_lines=145 go_vs_c=IDENTICAL c_sanitizer=clean
+    X1:   go_rc=0 c_rc=0 go_lines=145 c_lines=145 go_vs_c=IDENTICAL c_sanitizer=clean traced_c_rc=0 traced_c_sanitizer=clean
+          go_marker=fired c_marker_hits=5
+          X1 vs BASE: go IDENTICAL c IDENTICAL traced_c IDENTICAL
+          go stop: -
+          c stop: -
+case single:
+    BASE: go_rc=0 c_rc=0 go_lines=49 go_vs_c=IDENTICAL c_sanitizer=clean
+    X1:   go_rc=0 c_rc=0 go_lines=49 c_lines=49 go_vs_c=IDENTICAL c_sanitizer=clean traced_c_rc=0 traced_c_sanitizer=clean
+          go_marker=fired c_marker_hits=2
+          X1 vs BASE: go IDENTICAL c IDENTICAL traced_c IDENTICAL
+          go stop: -
+          c stop: -
+case even:
+    BASE: go_rc=0 c_rc=0 go_lines=67 go_vs_c=IDENTICAL c_sanitizer=clean
+    X1:   go_rc=0 c_rc=0 go_lines=67 c_lines=67 go_vs_c=IDENTICAL c_sanitizer=clean traced_c_rc=0 traced_c_sanitizer=clean
+          go_marker=fired c_marker_hits=3
+          X1 vs BASE: go IDENTICAL c IDENTICAL traced_c IDENTICAL
+          go stop: -
+          c stop: -
+case adopt:
+    BASE: go_rc=0 c_rc=0 go_lines=101 go_vs_c=IDENTICAL c_sanitizer=clean
+    X1:   go_rc=0 c_rc=0 go_lines=101 c_lines=101 go_vs_c=IDENTICAL c_sanitizer=clean traced_c_rc=0 traced_c_sanitizer=clean
+          go_marker=fired c_marker_hits=4
+          X1 vs BASE: go IDENTICAL c IDENTICAL traced_c IDENTICAL
+          go stop: -
+          c stop: -

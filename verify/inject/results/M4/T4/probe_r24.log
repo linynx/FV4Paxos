@@ -1,0 +1,15 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Type-checking m4_probe
+Type-checking paxos
+Type-checking r24_reply
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Dropping 31 of 78 functions (47 used)
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Invalid User Input
+Option: --property id
+Reason: property m4_inject_probe.assertion.1 unknown
+run_capped: finished wall=0.5s peak_rss=0.05GB cap=4GB limit=300s

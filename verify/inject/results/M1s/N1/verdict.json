@@ -1,0 +1,15 @@
+{
+  "method": "M1s",
+  "variant": "N1",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "no marker; harness probe of the snapshot-lifetime condition (a snapshot borrowing its node's live reply bitmap, which the step then released) held on 5119 of 5123 inputs, before the snapshot was read",
+  "evidence_kind": "sanitizer",
+  "evidence": "input retained:1 (global index 0), step 0: AddressSanitizer heap-use-after-free; symbolized rerun: ERROR: AddressSanitizer: heap-use-after-free | READ of size 1 thread T0 | #0 read_snapshot snapshot_target.c:133 | #1 LLVMFuzzerTestOneInput snapshot_target.c:182 | #2 main replay_main.c:221 | #3 start+0x19f8 (dyld:arm64e+0x31d78) | freed by: | #0 free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368) | #1 paxos_server_free paxos.c:150 | #2 install_successor schedule.c:126",
+  "detections": 5119,
+  "population": 5123,
+  "wall_s": 93.58,
+  "peak_mb": 41.0,
+  "dnf_runs": [],
+  "notes": "Target replay/snapshot_target.c; variant c0/paxos.c compiled against c0/paxos.h; 5123 inputs (retained 1,027 + random 4,096) replayed in 5119 process(es). Crashing inputs by set: retained 1023, random 4096; by kind: AddressSanitizer heap-use-after-free x5119. Snapshots taken: 15357 (one per node before each step, read after it, then freed; C0 API: returned by value, no free function). Build 0.3 s; capped replay wall 93.2 s (run_capped, 8 GB / 600 s); queued 0.1 s for the run_capped lock (not in wall_s). LeakSanitizer is not supported on this platform, so leaks are not observed."
+}

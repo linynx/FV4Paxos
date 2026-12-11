@@ -1,0 +1,15 @@
+{
+  "method": "M3",
+  "variant": "S-LEAK",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "static analysis: no execution, so no activation marker can fire (EXPECTATIONS.md section 4: a non-detection by M3 is MISS)",
+  "evidence_kind": "static-diagnostic",
+  "evidence": "paxos.c:256:16 [unix.Malloc] Potential leak of memory pointed to by 'responses' (in paxos_start_propose()) link: in-change, in-changed-function, path-executes-changed-line, path-calls-changed-function; tier located; path: paxos.c:276 Assuming 'command' is not equal to NULL > paxos.c:276 Assuming field 'kind' is equal to PAXOS_PROPOSE_COMMAND > ... > paxos.c:71 Memory is allocated > paxos.c:245 Returned allocated memory > paxos.c:246 Assuming 'responses' is not equal to NULL > paxos.c:255 Assuming 'status' is equal to PAXOS_NO_MEMORY > paxos.c:256 Potential leak of memory pointed to by 'responses'",
+  "detections": 1,
+  "population": 7,
+  "wall_s": 7.38,
+  "peak_mb": 79.0,
+  "dnf_runs": [],
+  "notes": "1 new diagnostic(s) linked to the change: paxos.c:256:16 [unix.Malloc] Potential leak of memory pointed to by 'responses' (in paxos_start_propose()) link: in-change, in-changed-function, path-executes-changed-line, path-calls-changed-function | variant 7 diagnostics {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6, 'unix.Malloc': 1}; BASE 6 {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; new 1 | use-after-free diagnostics on the variant: 0 | changed functions (paxos.c): paxos_start_propose | Apple/LLVM clang: Apple clang version 21.0.0 (clang-2100.4.1.1); flags --analyze -std=c11 -D_FORTIFY_SOURCE=0 -Xanalyzer -analyzer-checker=core,unix,security,deadcode; BASE re-analysed in this run; wall 7.38 s (variant 3.71 s, base 3.624 s)"
+}

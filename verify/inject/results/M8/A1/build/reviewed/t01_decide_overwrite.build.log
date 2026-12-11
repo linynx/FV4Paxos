@@ -1,0 +1,2 @@
+2026-12-10 18:30:06.198 xcodebuild[80630:23187234]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-10 18:30:06.328 xcodebuild[80630:23187229] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.

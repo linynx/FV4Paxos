@@ -1,0 +1,210 @@
+{
+  "wall_s": 1.99893,
+  "asan_options": "hard_rss_limit_mb=900",
+  "runs": {
+    "reviewed": {
+      "build": {
+        "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-25/input '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/review_checks.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-25/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-25/input/hash.c -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks'",
+        "log": "reviewed/build.log",
+        "returncode": 0,
+        "wall_s": 1.370533,
+        "peak_rss_bytes": 45809664
+      },
+      "checks": {
+        "stale_certificate": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' stale_certificate",
+          "log": "reviewed/stale_certificate.log",
+          "returncode": 0,
+          "wall_s": 0.066779,
+          "peak_rss_bytes": 18202624
+        },
+        "learning_certificate": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' learning_certificate",
+          "log": "reviewed/learning_certificate.log",
+          "returncode": 0,
+          "wall_s": 0.015399,
+          "peak_rss_bytes": 18202624
+        },
+        "conflicting_choices": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' conflicting_choices",
+          "log": "reviewed/conflicting_choices.log",
+          "returncode": 0,
+          "wall_s": 0.01409,
+          "peak_rss_bytes": 18612224
+        },
+        "conflicting_learns": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' conflicting_learns",
+          "log": "reviewed/conflicting_learns.log",
+          "returncode": 0,
+          "wall_s": 0.014307,
+          "peak_rss_bytes": 18546688
+        },
+        "changed_decision": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' changed_decision",
+          "log": "reviewed/changed_decision.log",
+          "returncode": 0,
+          "wall_s": 0.014486,
+          "peak_rss_bytes": 18579456
+        },
+        "retry_before_replies": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' retry_before_replies",
+          "log": "reviewed/retry_before_replies.log",
+          "returncode": 0,
+          "wall_s": 0.013799,
+          "peak_rss_bytes": 17858560
+        },
+        "duplicate_prepare": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' duplicate_prepare",
+          "log": "reviewed/duplicate_prepare.log",
+          "returncode": 0,
+          "wall_s": 0.014117,
+          "peak_rss_bytes": 17924096
+        },
+        "isolated_learner": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' isolated_learner",
+          "log": "reviewed/isolated_learner.log",
+          "returncode": 0,
+          "wall_s": 0.014554,
+          "peak_rss_bytes": 18038784
+        },
+        "competing_proposers": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' competing_proposers",
+          "log": "reviewed/competing_proposers.log",
+          "returncode": 0,
+          "wall_s": 0.014063,
+          "peak_rss_bytes": 17776640
+        },
+        "duplicate_vote": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' duplicate_vote",
+          "log": "reviewed/duplicate_vote.log",
+          "returncode": 0,
+          "wall_s": 0.01363,
+          "peak_rss_bytes": 18022400
+        },
+        "ownership": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' ownership",
+          "log": "reviewed/ownership.log",
+          "returncode": 0,
+          "wall_s": 0.013849,
+          "peak_rss_bytes": 18104320
+        },
+        "validity": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' validity",
+          "log": "reviewed/validity.log",
+          "returncode": 0,
+          "wall_s": 0.013327,
+          "peak_rss_bytes": 18448384
+        },
+        "empty_pool": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/reviewed/review_checks' empty_pool",
+          "log": "reviewed/empty_pool.log",
+          "returncode": 0,
+          "wall_s": 0.012944,
+          "peak_rss_bytes": 17612800
+        }
+      }
+    },
+    "c1": {
+      "build": {
+        "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/review_checks.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks'",
+        "log": "c1/build.log",
+        "returncode": 0,
+        "wall_s": 0.169136,
+        "peak_rss_bytes": 46022656
+      },
+      "checks": {
+        "stale_certificate": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' stale_certificate",
+          "log": "c1/stale_certificate.log",
+          "returncode": -6,
+          "wall_s": 0.066224,
+          "peak_rss_bytes": 18022400
+        },
+        "learning_certificate": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' learning_certificate",
+          "log": "c1/learning_certificate.log",
+          "returncode": -6,
+          "wall_s": 0.011742,
+          "peak_rss_bytes": 17989632
+        },
+        "conflicting_choices": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' conflicting_choices",
+          "log": "c1/conflicting_choices.log",
+          "returncode": -6,
+          "wall_s": 0.011589,
+          "peak_rss_bytes": 17973248
+        },
+        "conflicting_learns": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' conflicting_learns",
+          "log": "c1/conflicting_learns.log",
+          "returncode": -6,
+          "wall_s": 0.011994,
+          "peak_rss_bytes": 18087936
+        },
+        "changed_decision": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' changed_decision",
+          "log": "c1/changed_decision.log",
+          "returncode": -6,
+          "wall_s": 0.011224,
+          "peak_rss_bytes": 18087936
+        },
+        "retry_before_replies": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' retry_before_replies",
+          "log": "c1/retry_before_replies.log",
+          "returncode": 0,
+          "wall_s": 0.013333,
+          "peak_rss_bytes": 17776640
+        },
+        "duplicate_prepare": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' duplicate_prepare",
+          "log": "c1/duplicate_prepare.log",
+          "returncode": 0,
+          "wall_s": 0.013462,
+          "peak_rss_bytes": 17874944
+        },
+        "isolated_learner": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' isolated_learner",
+          "log": "c1/isolated_learner.log",
+          "returncode": 0,
+          "wall_s": 0.013475,
+          "peak_rss_bytes": 18006016
+        },
+        "competing_proposers": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' competing_proposers",
+          "log": "c1/competing_proposers.log",
+          "returncode": 0,
+          "wall_s": 0.013609,
+          "peak_rss_bytes": 17760256
+        },
+        "duplicate_vote": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' duplicate_vote",
+          "log": "c1/duplicate_vote.log",
+          "returncode": 0,
+          "wall_s": 0.013758,
+          "peak_rss_bytes": 18022400
+        },
+        "ownership": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' ownership",
+          "log": "c1/ownership.log",
+          "returncode": 0,
+          "wall_s": 0.013873,
+          "peak_rss_bytes": 18038784
+        },
+        "validity": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' validity",
+          "log": "c1/validity.log",
+          "returncode": 0,
+          "wall_s": 0.013907,
+          "peak_rss_bytes": 18333696
+        },
+        "empty_pool": {
+          "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B4/build/c1/review_checks' empty_pool",
+          "log": "c1/empty_pool.log",
+          "returncode": 0,
+          "wall_s": 0.013877,
+          "peak_rss_bytes": 17645568
+        }
+      }
+    }
+  }
+}

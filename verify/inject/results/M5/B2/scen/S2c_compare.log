@@ -1,0 +1,4 @@
+COMPARE label=B2:S2c records=12538 input_lines_equal=12538 c_status_ok=12538 set_equal=12538 ordered_equal=12538 multiset_equal=12538 nil_flag_equal=12538 mismatching_records=0
+COMPARE_DIRECTIONS label=B2:S2c go_successors_missing_in_c=0 (in 0 records) c_successors_missing_in_go=0 (in 0 records)
+COMPARE_TOTALS label=B2:S2c go_successors=13214 c_successors=13214 go_two_successor_records=676 c_two_successor_records=676
+COMPARE_MISMATCH_KINDS label=B2:S2c status_not_ok=0 successor_count_differs=0 same_count_node_state_differs=0 same_count_same_node_states_outbox_differs=0 first_ids=

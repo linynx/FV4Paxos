@@ -495,3 +495,7 @@ fixture is rejected (index out of range at step 3, no `phase=decide`).
 | `out/hunt_*.log` | bounded searches for one example path |
 | `out/selftest.log`, `out/k1*.log`, `out/k1_replay_mutant.trace` | self-test, calibration, replay |
 | `out/run_*_stdout.txt`, `out/env_*.txt` | what `run.sh` printed, and the environment |
+
+## Retained evidence and reruns
+
+[The monitor driver](run.sh) recreates its Go overlays from the frozen harness and local monitor source. In a reproduction copy run `sh verify/monitor/run.sh large` for the complete matrix, or `sh verify/monitor/run.sh only-large S2c` for race alone. The recorded console, environment, per-scenario output, and replay sidecars remain under [out/](out/). [K1 fixture](k1_counterexample.txt)

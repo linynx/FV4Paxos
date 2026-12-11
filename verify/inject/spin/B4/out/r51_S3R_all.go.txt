@@ -1,0 +1,5 @@
+model steps expected: 16 (prefix 16 + 0 x cycle 0); Go steps replayed: 16
+go test verdict line present ('ok'): True
+steps whose Go successor state differs from the model: 0
+Go successor states with agreedValue != nil: 0
+RESULT: path reproduced on the Go handlers for all replayed steps, nobody learned

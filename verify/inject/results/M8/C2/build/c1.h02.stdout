@@ -1,0 +1,2 @@
+enabled: all 3 timers returned one successor with an empty outbox
+validity: nil starts accepted nothing; ballots 1 and 2 each accepted v1 at 3 nodes

@@ -1,0 +1,55 @@
+MISMATCH 1 of A3:S1b (REC 18): go_successors=1 c_successors=2 c_status=PAXOS_OK go_only=0 c_only=1
+  STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=2 responses=2 bits=011 session=2 initial=s:v1 timer=true
+  EVENT MSG PRS s1 s1 2 true 0 0 nil
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=accept max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true
+  GO [0] OUT 3
+  GO [0]   MSG ARQ s1 s1 2 1 s:v1
+  GO [0]   MSG ARQ s1 s2 2 1 s:v1
+  GO [0]   MSG ARQ s1 s3 2 1 s:v1
+  C  SUCCESSORS 2 nil=false
+  C  [0] SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=accept max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true
+  C  [0] OUT 3
+  C  [0]   MSG ARQ s1 s1 2 1 s:v1
+  C  [0]   MSG ARQ s1 s2 2 1 s:v1
+  C  [0]   MSG ARQ s1 s3 2 1 s:v1
+  C  [1] SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=3 responses=3 bits=111 session=2 initial=s:v1 timer=true
+  C  [1] OUT 0
+MISMATCH 2 of A3:S1b (REC 31): go_successors=1 c_successors=2 c_status=PAXOS_OK go_only=0 c_only=1
+  STATE me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=accept max=0 value=s:v1 success=2 responses=2 bits=110 session=2 initial=s:v1 timer=true
+  EVENT MSG ARS s3 s1 2 true 1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true
+  GO [0] OUT 3
+  GO [0]   MSG DRQ s1 s1 2 s:v1
+  GO [0]   MSG DRQ s1 s2 2 s:v1
+  GO [0]   MSG DRQ s1 s3 2 s:v1
+  C  SUCCESSORS 2 nil=false
+  C  [0] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true
+  C  [0] OUT 3
+  C  [0]   MSG DRQ s1 s1 2 s:v1
+  C  [0]   MSG DRQ s1 s2 2 s:v1
+  C  [0]   MSG DRQ s1 s3 2 s:v1
+  C  [1] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=accept max=0 value=s:v1 success=3 responses=3 bits=111 session=2 initial=s:v1 timer=true
+  C  [1] OUT 0
+MISMATCH 3 of A3:S1b (REC 60): go_successors=1 c_successors=2 c_status=PAXOS_OK go_only=0 c_only=1
+  STATE me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=accept max=0 value=s:v1 success=2 responses=2 bits=011 session=2 initial=s:v1 timer=true
+  EVENT MSG ARS s1 s1 2 true 1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true
+  GO [0] OUT 3
+  GO [0]   MSG DRQ s1 s1 2 s:v1
+  GO [0]   MSG DRQ s1 s2 2 s:v1
+  GO [0]   MSG DRQ s1 s3 2 s:v1
+  C  SUCCESSORS 2 nil=false
+  C  [0] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true
+  C  [0] OUT 3
+  C  [0]   MSG DRQ s1 s1 2 s:v1
+  C  [0]   MSG DRQ s1 s2 2 s:v1
+  C  [0]   MSG DRQ s1 s3 2 s:v1
+  C  [1] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=accept max=0 value=s:v1 success=3 responses=3 bits=111 session=2 initial=s:v1 timer=true
+  C  [1] OUT 0
+COMPARE label=A3:S1b records=5593 input_lines_equal=5593 c_status_ok=5593 set_equal=5504 ordered_equal=5504 multiset_equal=5504 nil_flag_equal=5593 mismatching_records=89
+COMPARE_DIRECTIONS label=A3:S1b go_successors_missing_in_c=0 (in 0 records) c_successors_missing_in_go=89 (in 89 records)
+COMPARE_TOTALS label=A3:S1b go_successors=5863 c_successors=5952 go_two_successor_records=270 c_two_successor_records=359
+COMPARE_MISMATCH_KINDS label=A3:S1b status_not_ok=0 successor_count_differs=89 same_count_node_state_differs=0 same_count_same_node_states_outbox_differs=0 first_ids=18,31,60,109,175,207,308,336,341,373

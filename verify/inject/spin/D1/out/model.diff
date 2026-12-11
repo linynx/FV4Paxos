@@ -1,0 +1,12 @@
+--- verify/spin/paxos.pml	2026-11-26 00:02:55
++++ verify/inject/spin_codex/D1/paxos.pml	2026-12-10 18:32:06
+@@ -421,6 +421,9 @@
+ inline timer(t) {
+ 	printf("X|"); DUMPG; printf("|"); p_node(t); printf("|T|0|");
+ 	assert(INITV(t) != NIL && n_p[t] < 15 && sid[t] < 15);
++#ifdef FAULT_D1
++	agreed[t] = NIL;
++#endif
+ 	pN[t] = n_p[t] + 1;           /* newN := server.n_p + 1 (no node id) */
+ 	sid[t] = sid[t] + 1;
+ 	phase[t] = PH_PROPOSE;

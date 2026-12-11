@@ -1,0 +1,58 @@
++ set -eu
++++ dirname verify/inject/spin_codex/B3/run_conformance.sh
+++ cd verify/inject/spin_codex/B3
+++ pwd
++ HERE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3'
+++ cd '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/../../../..'
+++ pwd
++ ROOT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc'
++ BUILD='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build'
++ OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out'
++ export 'TMPDIR=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/tmp' 'GOCACHE=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-cache' 'GOTELEMETRYDIR=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-telemetry'
++ TMPDIR='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/tmp'
++ GOCACHE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-cache'
++ GOTELEMETRYDIR='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-telemetry'
++ mkdir -p '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/tmp' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-cache' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-telemetry' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out'
++ printf '{"Replace":{"%s/go_original/pkg/paxos/zz_equiv_s0_test.go":"%s/verify/equiv/equiv_s0_test.go","%s/go_original/pkg/paxos/zz_equiv_scen_test.go":"%s/verify/equiv/equiv_scen_test.go","%s/go_original/pkg/paxos/server.go":"%s/verify/inject/faults/B3/server.go"}}\n' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc'
++ for scenario in S0 S1c S3
++ rm -f '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.hit'
++ EQUIV_SCENARIO=S0
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/equiv.test' -test.run '^TestEquivScenario$' -test.count=1 -test.timeout=20m
++ grep '^EQUIV_SCN name=S0 .* finished=true ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.log'
+EQUIV_SCN name=S0 mode=full finished=true states=883 edges=2842 expanded=883 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2697 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=211 local_two_successors=26 local_TIMER=1 local_PRQ=27 local_PRS=106 local_ARQ=20 local_ARS=48 local_DRQ=9 node_states=45 messages=24 seconds=0.0 maxrss_mb=13
++ for scenario in S0 S1c S3
++ rm -f '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.hit'
++ EQUIV_SCENARIO=S1c
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/equiv.test' -test.run '^TestEquivScenario$' -test.count=1 -test.timeout=20m
++ grep '^EQUIV_SCN name=S1c .* finished=true ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.log'
+EQUIV_SCN name=S1c mode=full finished=true states=847 edges=2746 expanded=847 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2601 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=176 local_two_successors=26 local_TIMER=1 local_PRQ=21 local_PRS=89 local_ARQ=14 local_ARS=42 local_DRQ=9 node_states=36 messages=21 seconds=0.0 maxrss_mb=14
++ for scenario in S0 S1c S3
++ rm -f '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.hit'
++ EQUIV_SCENARIO=S3
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/equiv.test' -test.run '^TestEquivScenario$' -test.count=1 -test.timeout=20m
++ grep '^EQUIV_SCN name=S3 .* finished=true ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.log'
+EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6
++ for scenario in S0 S1c S3
++ case "$scenario" in
++ flag=S0
++ set -- --expect-depth 16 --expect-terminals 1 --expect-two 144
++ name=r50_S0
++ DUMP=1
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r50_S0 '-DS0 -DFAULT_B3 -DDUMP' '-DSAFETY -DPRINTF' -m10000
+[r50_S0] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r50_S0]   File "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/tools/run_capped.py", line 154, in <module>
+[r50_S0]   File "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/tools/run_capped.py", line 138, in main
+[r50_S0]   File "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/tools/run_capped.py", line 115, in watchdog
+[r50_S0]   File "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/tools/run_capped.py", line 37, in group_rss_bytes
+[r50_S0] # exit status: 1
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S0.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S0.log'

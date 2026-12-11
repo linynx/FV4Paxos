@@ -1,0 +1,1131 @@
+{
+  "variant": "T1",
+  "c_source": "verify/inject/faults/T1/paxos.c",
+  "c_header_dir": "c1",
+  "cbmc": "CBMC 6.11.0 (cbmc-6.11.0)",
+  "runs": [
+    {
+      "name": "r21_mayfail",
+      "contract": "R21",
+      "alloc": "mayfail",
+      "base_name": "r21_orig_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.61,
+      "peak_mb": 44,
+      "failed": [
+        {
+          "id": "main.pointer_arithmetic.39",
+          "text": "line 145 pointer arithmetic: deallocated dynamic object in server.attribute.proposer.responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "main.pointer_arithmetic.45",
+          "text": "line 145 pointer arithmetic: deallocated dynamic object in server.attribute.proposer.responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "main.pointer_arithmetic.51",
+          "text": "line 145 pointer arithmetic: deallocated dynamic object in server.attribute.proposer.responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "main.pointer_dereference.159",
+          "text": "line 145 dereference failure: deallocated dynamic object in server.attribute.proposer.responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.pointer_dereference.165",
+          "text": "line 145 dereference failure: deallocated dynamic object in server.attribute.proposer.responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.pointer_dereference.171",
+          "text": "line 145 dereference failure: deallocated dynamic object in server.attribute.proposer.responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.assertion.38",
+          "text": "line 220 R21 successor owns its own response bits",
+          "class": "clause"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        9,
+        1316
+      ],
+      "detail": "[main.pointer_arithmetic.39] line 145 pointer arithmetic: deallocated dynamic object in server.attribute.proposer.responses + (signed long int)0; [main.pointer_arithmetic.45] line 145 pointer arithmetic: deallocated dynamic object in server.attribute.proposer.responses + (signed long int)1; [main.pointer_arithmetic.51] line 145 pointer arithmetic: deallocated dynamic object in server.attribute.proposer.responses + (signed long int)2; [main.pointer_dereference.159] line 145 dereference failure: deallocated dynamic object in server.attribute.proposer.responses[(signed long int)0]; [main.pointer_dereference.165] line 145 dereference failure: deallocated dynamic object in server.attribute.proposer.responses[(signed long int)1]; [main.pointer_dereference.171] line 145 dereference failure: deallocated dynamic object in server.attribute.proposer.responses[(signed long int)2]; [main.assertion.38] line 220 R21 successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 5075,
+      "variables": 59824,
+      "clauses": 7421,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 0.82,
+        "peak_mb": 50,
+        "log": "verify/inject/results/M4/T1/r21_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r21_nofail",
+      "contract": "R21",
+      "alloc": "nofail",
+      "base_name": "r21_orig_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.51,
+      "peak_mb": 35,
+      "failed": [
+        {
+          "id": "main.assertion.38",
+          "text": "line 220 R21 successor owns its own response bits",
+          "class": "clause"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        3,
+        1316
+      ],
+      "detail": "[main.assertion.38] line 220 R21 successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 3344,
+      "variables": 43573,
+      "clauses": 1777
+    },
+    {
+      "name": "r23a_mayfail",
+      "contract": "R23a",
+      "alloc": "mayfail",
+      "base_name": "r23a_accept_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.75,
+      "peak_mb": 49,
+      "failed": [
+        {
+          "id": "bits_are.pointer_arithmetic.3",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.9",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.21",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.33",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.15",
+          "text": "line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.45",
+          "text": "line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.assertion.19",
+          "text": "line 70 R23a successor owns its own response bits",
+          "class": "clause"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        9,
+        1509
+      ],
+      "detail": "[bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmetic.9] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1; [bits_are.pointer_dereference.21] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]; [bits_are.pointer_dereference.33] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]; [bits_are.pointer_arithmetic.15] line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2; [bits_are.pointer_dereference.45] line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]; [main.assertion.19] line 70 R23a successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 5995,
+      "variables": 71015,
+      "clauses": 7803,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 0.93,
+        "peak_mb": 56,
+        "log": "verify/inject/results/M4/T1/r23a_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r23a_nofail",
+      "contract": "R23a",
+      "alloc": "nofail",
+      "base_name": "r23a_accept_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.65,
+      "peak_mb": 39,
+      "failed": [
+        {
+          "id": "main.assertion.19",
+          "text": "line 70 R23a successor owns its own response bits",
+          "class": "clause"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        3,
+        1509
+      ],
+      "detail": "[main.assertion.19] line 70 R23a successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 4231,
+      "variables": 56261,
+      "clauses": 2151
+    },
+    {
+      "name": "r23b_mayfail",
+      "contract": "R23b",
+      "alloc": "mayfail",
+      "base_name": "r23b_decide_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.67,
+      "peak_mb": 42,
+      "failed": [
+        {
+          "id": "main.assertion.11",
+          "text": "line 48 R23b successor owns its own response bits",
+          "class": "clause"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        3,
+        1441
+      ],
+      "detail": "[main.assertion.11] line 48 R23b successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 4805,
+      "variables": 58345,
+      "clauses": 2132,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 0.74,
+        "peak_mb": 48,
+        "log": "verify/inject/results/M4/T1/r23b_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r23b_nofail",
+      "contract": "R23b",
+      "alloc": "nofail",
+      "base_name": "r23b_decide_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.6,
+      "peak_mb": 36,
+      "failed": [
+        {
+          "id": "main.assertion.11",
+          "text": "line 48 R23b successor owns its own response bits",
+          "class": "clause"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        3,
+        1441
+      ],
+      "detail": "[main.assertion.11] line 48 R23b successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 3507,
+      "variables": 50816,
+      "clauses": 89
+    },
+    {
+      "name": "r24_mayfail",
+      "contract": "R24",
+      "alloc": "mayfail",
+      "base_name": "r24_reply_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 5.47,
+      "peak_mb": 637,
+      "failed": [
+        {
+          "id": "bits_are.pointer_arithmetic.3",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.9",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.21",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.33",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.15",
+          "text": "line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.45",
+          "text": "line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.assertion.1",
+          "text": "line 135 R24 input node untouched",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.7",
+          "text": "line 147 R24 wrong phase or session: one unchanged successor, no message",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.11",
+          "text": "line 155 R24 duplicate reply: one unchanged successor, no message",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.19",
+          "text": "line 178 R24 advance: successor owns its own bits",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.24",
+          "text": "line 193 R24 waiting: the sender's bit is set, the others are unchanged",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.29",
+          "text": "line 205 R24 waiting: successor owns its own bits",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.33",
+          "text": "line 228 R24 P second successor satisfies I1 and I2 when the pre-state does",
+          "class": "clause"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.3",
+          "text": "line 48 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.21",
+          "text": "line 48 dereference failure: deallocated dynamic object in p->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.9",
+          "text": "line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.15",
+          "text": "line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.27",
+          "text": "line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.33",
+          "text": "line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        21,
+        1856
+      ],
+      "detail": "[bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmetic.9] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1; [bits_are.pointer_dereference.21] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]; [bits_are.pointer_dereference.33] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]; [bits_are.pointer_arithmetic.15] line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2; [bits_are.pointer_dereference.45] line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]; [main.assertion.1] line 135 R24 input node untouched; [main.assertion.7] line 147 R24 wrong phase or session: one unchanged successor, no message; [main.assertion.11] line 155 R24 duplicate reply: one unchanged successor, no message; [main.assertion.19] line 178 R24 advance: successor owns its own bits; [main.assertion.24] line 193 R24 waiting: the sender's bit is set, the others are unchanged; [main.assertion.29] line 205 R24 waiting: successor owns its own bits; [main.assertion.33] line 228 R24 P second successor satisfies I1 and I2 when the pre-state does; [node_consistent.pointer_arithmetic.3] line 48 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)0; [node_consistent.pointer_dereference.21] line 48 dereference failure: deallocated dynamic object in p->responses[(signed long int)0]; [node_consistent.pointer_arithmetic.9] line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)1; [node_consistent.pointer_arithmetic.15] line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)2; [node_consistent.pointer_dereference.27] line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)1]; [node_consistent.pointer_dereference.33] line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)2]; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 17371,
+      "variables": 1001309,
+      "clauses": 78079,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 6.3,
+        "peak_mb": 663,
+        "log": "verify/inject/results/M4/T1/r24_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r24_nofail",
+      "contract": "R24",
+      "alloc": "nofail",
+      "base_name": "r24_reply_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 3.48,
+      "peak_mb": 494,
+      "failed": [
+        {
+          "id": "bits_are.pointer_arithmetic.3",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.9",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.21",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.33",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.15",
+          "text": "line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.45",
+          "text": "line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.assertion.1",
+          "text": "line 135 R24 input node untouched",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.7",
+          "text": "line 147 R24 wrong phase or session: one unchanged successor, no message",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.11",
+          "text": "line 155 R24 duplicate reply: one unchanged successor, no message",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.19",
+          "text": "line 178 R24 advance: successor owns its own bits",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.24",
+          "text": "line 193 R24 waiting: the sender's bit is set, the others are unchanged",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.29",
+          "text": "line 205 R24 waiting: successor owns its own bits",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.33",
+          "text": "line 228 R24 P second successor satisfies I1 and I2 when the pre-state does",
+          "class": "clause"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.3",
+          "text": "line 48 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.21",
+          "text": "line 48 dereference failure: deallocated dynamic object in p->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.9",
+          "text": "line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.15",
+          "text": "line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.27",
+          "text": "line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.33",
+          "text": "line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        21,
+        1853
+      ],
+      "detail": "[bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmetic.9] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1; [bits_are.pointer_dereference.21] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]; [bits_are.pointer_dereference.33] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]; [bits_are.pointer_arithmetic.15] line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2; [bits_are.pointer_dereference.45] line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]; [main.assertion.1] line 135 R24 input node untouched; [main.assertion.7] line 147 R24 wrong phase or session: one unchanged successor, no message; [main.assertion.11] line 155 R24 duplicate reply: one unchanged successor, no message; [main.assertion.19] line 178 R24 advance: successor owns its own bits; [main.assertion.24] line 193 R24 waiting: the sender's bit is set, the others are unchanged; [main.assertion.29] line 205 R24 waiting: successor owns its own bits; [main.assertion.33] line 228 R24 P second successor satisfies I1 and I2 when the pre-state does; [node_consistent.pointer_arithmetic.3] line 48 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)0; [node_consistent.pointer_dereference.21] line 48 dereference failure: deallocated dynamic object in p->responses[(signed long int)0]; [node_consistent.pointer_arithmetic.9] line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)1; [node_consistent.pointer_arithmetic.15] line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)2; [node_consistent.pointer_dereference.27] line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)1]; [node_consistent.pointer_dereference.33] line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)2]; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 17005,
+      "variables": 685309,
+      "clauses": 46227
+    },
+    {
+      "name": "r24inv_mayfail",
+      "contract": "R24 inv",
+      "alloc": "mayfail",
+      "base_name": "r24_reply_inv_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 5.86,
+      "peak_mb": 635,
+      "failed": [
+        {
+          "id": "bits_are.pointer_arithmetic.3",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.9",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.21",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.33",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.15",
+          "text": "line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.45",
+          "text": "line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.assertion.1",
+          "text": "line 135 R24 input node untouched",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.7",
+          "text": "line 147 R24 wrong phase or session: one unchanged successor, no message",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.11",
+          "text": "line 155 R24 duplicate reply: one unchanged successor, no message",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.19",
+          "text": "line 178 R24 advance: successor owns its own bits",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.24",
+          "text": "line 193 R24 waiting: the sender's bit is set, the others are unchanged",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.29",
+          "text": "line 205 R24 waiting: successor owns its own bits",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.36",
+          "text": "line 228 R24 P second successor satisfies I1 and I2 when the pre-state does",
+          "class": "clause"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.3",
+          "text": "line 48 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.21",
+          "text": "line 48 dereference failure: deallocated dynamic object in p->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.9",
+          "text": "line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.15",
+          "text": "line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.27",
+          "text": "line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.33",
+          "text": "line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        21,
+        1934
+      ],
+      "detail": "[bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmetic.9] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1; [bits_are.pointer_dereference.21] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]; [bits_are.pointer_dereference.33] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]; [bits_are.pointer_arithmetic.15] line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2; [bits_are.pointer_dereference.45] line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]; [main.assertion.1] line 135 R24 input node untouched; [main.assertion.7] line 147 R24 wrong phase or session: one unchanged successor, no message; [main.assertion.11] line 155 R24 duplicate reply: one unchanged successor, no message; [main.assertion.19] line 178 R24 advance: successor owns its own bits; [main.assertion.24] line 193 R24 waiting: the sender's bit is set, the others are unchanged; [main.assertion.29] line 205 R24 waiting: successor owns its own bits; [main.assertion.36] line 228 R24 P second successor satisfies I1 and I2 when the pre-state does; [node_consistent.pointer_arithmetic.3] line 48 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)0; [node_consistent.pointer_dereference.21] line 48 dereference failure: deallocated dynamic object in p->responses[(signed long int)0]; [node_consistent.pointer_arithmetic.9] line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)1; [node_consistent.pointer_arithmetic.15] line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)2; [node_consistent.pointer_dereference.27] line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)1]; [node_consistent.pointer_dereference.33] line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)2]; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 17412,
+      "variables": 1002189,
+      "clauses": 149320,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 6.49,
+        "peak_mb": 602,
+        "log": "verify/inject/results/M4/T1/r24inv_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r24inv_nofail",
+      "contract": "R24 inv",
+      "alloc": "nofail",
+      "base_name": "r24_reply_inv_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 3.49,
+      "peak_mb": 487,
+      "failed": [
+        {
+          "id": "bits_are.pointer_arithmetic.3",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.9",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.21",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.33",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.15",
+          "text": "line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.45",
+          "text": "line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.assertion.1",
+          "text": "line 135 R24 input node untouched",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.7",
+          "text": "line 147 R24 wrong phase or session: one unchanged successor, no message",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.11",
+          "text": "line 155 R24 duplicate reply: one unchanged successor, no message",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.19",
+          "text": "line 178 R24 advance: successor owns its own bits",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.24",
+          "text": "line 193 R24 waiting: the sender's bit is set, the others are unchanged",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.29",
+          "text": "line 205 R24 waiting: successor owns its own bits",
+          "class": "clause"
+        },
+        {
+          "id": "main.assertion.36",
+          "text": "line 228 R24 P second successor satisfies I1 and I2 when the pre-state does",
+          "class": "clause"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.3",
+          "text": "line 48 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.21",
+          "text": "line 48 dereference failure: deallocated dynamic object in p->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.9",
+          "text": "line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_arithmetic.15",
+          "text": "line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.27",
+          "text": "line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "node_consistent.pointer_dereference.33",
+          "text": "line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        21,
+        1931
+      ],
+      "detail": "[bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmetic.9] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1; [bits_are.pointer_dereference.21] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]; [bits_are.pointer_dereference.33] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]; [bits_are.pointer_arithmetic.15] line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2; [bits_are.pointer_dereference.45] line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]; [main.assertion.1] line 135 R24 input node untouched; [main.assertion.7] line 147 R24 wrong phase or session: one unchanged successor, no message; [main.assertion.11] line 155 R24 duplicate reply: one unchanged successor, no message; [main.assertion.19] line 178 R24 advance: successor owns its own bits; [main.assertion.24] line 193 R24 waiting: the sender's bit is set, the others are unchanged; [main.assertion.29] line 205 R24 waiting: successor owns its own bits; [main.assertion.36] line 228 R24 P second successor satisfies I1 and I2 when the pre-state does; [node_consistent.pointer_arithmetic.3] line 48 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)0; [node_consistent.pointer_dereference.21] line 48 dereference failure: deallocated dynamic object in p->responses[(signed long int)0]; [node_consistent.pointer_arithmetic.9] line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)1; [node_consistent.pointer_arithmetic.15] line 49 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)2; [node_consistent.pointer_dereference.27] line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)1]; [node_consistent.pointer_dereference.33] line 49 dereference failure: deallocated dynamic object in p->responses[(signed long int)2]; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 17017,
+      "variables": 685983,
+      "clauses": 38535
+    },
+    {
+      "name": "r25start_mayfail",
+      "contract": "R25 start",
+      "alloc": "mayfail",
+      "base_name": "r25_start_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 1.37,
+      "peak_mb": 116,
+      "failed": [],
+      "failed_of": [
+        0,
+        1070
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3564,
+      "variables": 210178,
+      "clauses": 483740
+    },
+    {
+      "name": "r25start_nofail",
+      "contract": "R25 start",
+      "alloc": "nofail",
+      "base_name": "r25_start_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.6,
+      "peak_mb": 41,
+      "failed": [],
+      "failed_of": [
+        0,
+        1069
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3992,
+      "variables": 54052,
+      "clauses": 63457
+    },
+    {
+      "name": "r25trigger_mayfail",
+      "contract": "R25 trigger",
+      "alloc": "mayfail",
+      "base_name": "r25_trigger_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 1.94,
+      "peak_mb": 143,
+      "failed": [
+        {
+          "id": "bits_are.pointer_arithmetic.3",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.9",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.21",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.33",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.15",
+          "text": "line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.45",
+          "text": "line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.assertion.6",
+          "text": "line 104 R25 trigger: nil initial value: unchanged successor, nothing sent",
+          "class": "clause"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        9,
+        1165
+      ],
+      "detail": "[bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmetic.9] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1; [bits_are.pointer_dereference.21] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]; [bits_are.pointer_dereference.33] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]; [bits_are.pointer_arithmetic.15] line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2; [bits_are.pointer_dereference.45] line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]; [main.assertion.6] line 104 R25 trigger: nil initial value: unchanged successor, nothing sent; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 7017,
+      "variables": 246203,
+      "clauses": 30839,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 1.98,
+        "peak_mb": 141,
+        "log": "verify/inject/results/M4/T1/r25trigger_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r25trigger_nofail",
+      "contract": "R25 trigger",
+      "alloc": "nofail",
+      "base_name": "r25_trigger_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.9,
+      "peak_mb": 56,
+      "failed": [
+        {
+          "id": "bits_are.pointer_arithmetic.3",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.9",
+          "text": "line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.21",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.33",
+          "text": "line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_arithmetic.15",
+          "text": "line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2",
+          "class": "builtin"
+        },
+        {
+          "id": "bits_are.pointer_dereference.45",
+          "text": "line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]",
+          "class": "builtin"
+        },
+        {
+          "id": "main.assertion.6",
+          "text": "line 104 R25 trigger: nil initial value: unchanged successor, nothing sent",
+          "class": "clause"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        9,
+        1164
+      ],
+      "detail": "[bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmetic.9] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)1; [bits_are.pointer_dereference.21] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)0]; [bits_are.pointer_dereference.33] line 165 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)1]; [bits_are.pointer_arithmetic.15] line 166 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)2; [bits_are.pointer_dereference.45] line 166 dereference failure: deallocated dynamic object in proposer->responses[(signed long int)2]; [main.assertion.6] line 104 R25 trigger: nil initial value: unchanged successor, nothing sent; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 7377,
+      "variables": 75047,
+      "clauses": 19046
+    },
+    {
+      "name": "r22_sliced_k1",
+      "contract": "R22 K=1",
+      "alloc": "nofail",
+      "base_name": "r22_sliced_k1",
+      "cap_gb": 8,
+      "cap_s": 600,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 2.12,
+      "peak_mb": 108,
+      "failed": [
+        {
+          "id": "paxos_schedule_consistent.pointer_arithmetic.3",
+          "text": "line 213 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)j",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_schedule_consistent.pointer_dereference.69",
+          "text": "line 213 dereference failure: deallocated dynamic object in p->responses[(signed long int)j]",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.1",
+          "text": "line 151 free argument must be NULL or valid pointer",
+          "class": "builtin"
+        },
+        {
+          "id": "paxos_server_free.precondition_instance.4",
+          "text": "line 151 double free",
+          "class": "builtin"
+        }
+      ],
+      "failed_of": [
+        4,
+        1418
+      ],
+      "detail": "[paxos_schedule_consistent.pointer_arithmetic.3] line 213 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)j; [paxos_schedule_consistent.pointer_dereference.69] line 213 dereference failure: deallocated dynamic object in p->responses[(signed long int)j]; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid pointer; [paxos_server_free.precondition_instance.4] line 151 double free",
+      "baseline_verdict": "PASS",
+      "program_steps": 33912,
+      "variables": 83213,
+      "clauses": 42143,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 1.97,
+        "peak_mb": 108,
+        "log": "verify/inject/results/M4/T1/r22_sliced_k1.trace.log"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "name": "probe_r21",
+      "harness": "R21",
+      "result": "reachable",
+      "wall_s": 0.41,
+      "peak_mb": 32,
+      "detail": "[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached"
+    },
+    {
+      "name": "probe_r23a",
+      "harness": "r23a",
+      "result": "reachable",
+      "wall_s": 0.44,
+      "peak_mb": 35,
+      "detail": "[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached"
+    },
+    {
+      "name": "probe_r23b",
+      "harness": "r23b",
+      "result": "reachable",
+      "wall_s": 0.41,
+      "peak_mb": 33,
+      "detail": "[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached"
+    },
+    {
+      "name": "probe_r24",
+      "harness": "r24",
+      "result": "reachable",
+      "wall_s": 0.86,
+      "peak_mb": 92,
+      "detail": "[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached"
+    },
+    {
+      "name": "probe_r25start",
+      "harness": "r25start",
+      "result": "unreachable",
+      "wall_s": 0.24,
+      "peak_mb": 21,
+      "detail": "probe dropped: no INJECT_HIT() site is in a function the harness calls"
+    },
+    {
+      "name": "probe_r25trigger",
+      "harness": "r25trigger",
+      "result": "reachable",
+      "wall_s": 0.52,
+      "peak_mb": 57,
+      "detail": "[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached"
+    },
+    {
+      "name": "probe_r22_k1",
+      "harness": "R22 K=1",
+      "result": "reachable",
+      "wall_s": 1.05,
+      "peak_mb": 93,
+      "detail": "[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached"
+    }
+  ]
+}

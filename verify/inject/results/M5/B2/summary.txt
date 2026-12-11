@@ -1,0 +1,83 @@
+== M5 B2 (reference): reference fault (Go and C changed identically): prepare-phase value adoption removed. On an Ok ProposeResponse the proposer no longer sets N_a_max = N_a and V = V_a when N_a > N_a_max, so it keeps proposing its own value instead of the highest-numbered accepted value reported by a promise (Paxos P2c / P7). Go: the two assignments in the block if proposeRes.N_a > cur.proposer.N_a_max (go_original/pkg/paxos/server.go:166-169) are deleted; C: the two assignments in if (message->data.propose_response.n_a > proposer->n_a_max) (c1/paxos.c:451-454) are deleted. In both, the condition is kept only to host the activation marker, with no other effect; N_a_max stays at the 0 set by start-propose
+date: 2026-12-11T00:03:55Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+commit: a73e7e8c679149272b3d5d1d40b487bb4389d9d7; frozen directories clean
+C source: verify/inject/faults/B2/paxos.c (header dir c1/, hash.c c1/hash.c); Go source: verify/inject/faults/B2/server.go
+sha256 2f0699c9ecd25a2edaa9b6ea3196dfd0a7e521d0ab56c320388a7c643590feb4  verify/inject/faults/B2/paxos.c
+sha256 cdb8a8e8bd85ebe58379f80d3b18cf28a91807b00a1daf0c8eb128d3ef42a445  c1/paxos.h
+sha256 8e8b9d35d53ecedd607a7f064bcaae39cb992553aaa4edf378682b0541ce741d  c1/hash.c
+sha256 bc2ec74a7da63635822d8b245234e990429af58e7c0dc2de36a099172ee47110  verify/inject/faults/B2/server.go
+sha256 2b305be4af1257313cfb32cd3668d80c4f3b0394eccc5724f85ff0cffe2cce0b  verify/equiv/equiv_c.c
+sha256 01607c1d4ea4d267493865549e548321d554631d5fe3626b21ea023348fb7d30  verify/equiv/equiv_codec.h
+sha256 0ebd216d8c9d78b29da0059c7db0495b9bde85bc11f1d50f8dce0145178099d2  verify/equiv/compare/main.go
+sha256 78b7445b5571d8b33d04ab260767eb65bbc9bfe453e6b674dd31fec55c40b742  verify/equiv/union/main.go
+sha256 c5da5b88aa5818c725878ca319e897d88f581eabe28d1fcff75247c8a7b81a02  verify/equiv/equiv_s0_test.go
+sha256 ced27664410b04016bbe9c4953e660b4e0446c0e1ae6d43fd5f671d5b2a33254  verify/equiv/equiv_scen_test.go
+sha256 4f18a9400f34d8fb10e9a7d025c395c49c96a214e2a191774afb6acbad4d78ae  verify/inject/methods/m5/trace_hits.c
+sha256 774240450784e4b8a18daa2b544ede307418800c44fbe86531a5629a4901181d  verify/inject/methods/m5/driver.py
+C marker: meta c_marker=True; the variant's object defines inject_hit_count: True
+Go marker: meta go_marker=True; injectHit defined in verify/inject/faults/B2/server.go: True
+Go build: equiv.test without -cover; server.go machine code differs from the original's: True (3811 vs 3760 instructions)
+
+== S0
+S0 Go search (full, capped): finished; run_capped: finished wall=0.2s peak_rss=0.00GB; states=883 edges=2842
+S0: records=211 compared=211 (sanitized) set_equal=211 ordered_equal=211 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=False -> CLEAN
+
+== S1a
+S1a Go search (full, capped): finished; run_capped: finished wall=1.6s peak_rss=0.08GB; states=24676 edges=121270
+S1a: records=385 compared=385 (sanitized) set_equal=385 ordered_equal=385 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=False -> CLEAN
+
+== S1c
+S1c Go search (full, capped): finished; run_capped: finished wall=0.2s peak_rss=0.01GB; states=847 edges=2746
+S1c: records=176 compared=176 (sanitized) set_equal=176 ordered_equal=176 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=16 go_hit=True -> CLEAN
+
+== S2a
+S2a Go search (lean, capped): finished; run_capped: finished wall=2.3s peak_rss=0.02GB; states=152462 edges=796736
+S2a: records=1484 compared=1484 (sanitized) set_equal=1484 ordered_equal=1484 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=False -> CLEAN
+
+== S3
+S3 Go search (full, capped): finished; run_capped: finished wall=0.2s peak_rss=0.00GB; states=23 edges=33
+S3: records=19 compared=19 (sanitized) set_equal=19 ordered_equal=19 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=False -> CLEAN
+
+== S3d
+S3d Go search (full, capped): finished; run_capped: finished wall=0.2s peak_rss=0.00GB; states=37 edges=56
+S3d: records=19 compared=19 (sanitized) set_equal=19 ordered_equal=19 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=False -> CLEAN
+
+== S3r
+S3r Go search (full, capped): finished; run_capped: finished wall=0.2s peak_rss=0.00GB; states=1062 edges=2881
+S3r: records=358 compared=358 (sanitized) set_equal=358 ordered_equal=358 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=13 go_hit=True -> CLEAN
+
+== S2b
+S2b Go search (lean, capped): finished; run_capped: finished wall=70.4s peak_rss=0.23GB; states=5114891 edges=29706195
+S2b: records=4489 compared=4489 (sanitized) set_equal=4489 ordered_equal=4489 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=56 go_hit=True -> CLEAN
+
+== S1b
+S1b Go search (lean, capped): finished; run_capped: finished wall=31.9s peak_rss=0.12GB; states=2113097 edges=13231747
+S1b: records=4483 compared=4483 (sanitized) set_equal=4483 ordered_equal=4483 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=56 go_hit=True -> CLEAN
+
+== S2c
+S2c Go search (lean, capped): finished; run_capped: finished wall=171.6s peak_rss=0.44GB; states=12055397 edges=70185128
+S2c: records=12538 compared=12538 (sanitized) set_equal=12538 ordered_equal=12538 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=112 go_hit=True -> CLEAN
+
+union of exported local transitions: 16914 distinct, 0 conflicts (same (state, event) with different Go successors in two scenarios)
+
+| Scenario | Go export | Records | Compared | Set-equal | Ordered-equal | Mismatching | C status not OK | Sanitizer | Order-only | C hits | Go hit | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S0 | finished | 211 | 211 | 211 | 211 | 0 | 0 | no | 0 | 0 | False | CLEAN |
+| S1a | finished | 385 | 385 | 385 | 385 | 0 | 0 | no | 0 | 0 | False | CLEAN |
+| S1c | finished | 176 | 176 | 176 | 176 | 0 | 0 | no | 0 | 16 | True | CLEAN |
+| S2a | finished | 1484 | 1484 | 1484 | 1484 | 0 | 0 | no | 0 | 0 | False | CLEAN |
+| S3 | finished | 19 | 19 | 19 | 19 | 0 | 0 | no | 0 | 0 | False | CLEAN |
+| S3d | finished | 19 | 19 | 19 | 19 | 0 | 0 | no | 0 | 0 | False | CLEAN |
+| S3r | finished | 358 | 358 | 358 | 358 | 0 | 0 | no | 0 | 13 | True | CLEAN |
+| S2b | finished | 4489 | 4489 | 4489 | 4489 | 0 | 0 | no | 0 | 56 | True | CLEAN |
+| S1b | finished | 4483 | 4483 | 4483 | 4483 | 0 | 0 | no | 0 | 56 | True | CLEAN |
+| S2c | finished | 12538 | 12538 | 12538 | 12538 | 0 | 0 | no | 0 | 112 | True | CLEAN |
+activation: True (C marker hits per scenario (INJECT_TRACE evaluator build): S0=0 S1a=0 S1c=16 S2a=0 S3=0 S3d=0 S3r=13 S2b=56 S1b=56 S2c=112, total 253; Go marker fired in: S1c, S3r, S2b, S1b, S2c (of 10 searched); server.go machine code differs from the original's: True; Go exports that differ from the baseline exports: S1c (+160/-160 records), S2a (+0/-0 records), S3r (+69/-110 records), S2b (+3421/-2372 records), S1b (+1712/-2822 records), S2c (+4852/-5698 records))
+evidence (none): none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 16914 distinct local transitions
+note: detections/population: distinct local transitions (state, event) with a successor-set mismatch or a non-OK C status, out of the distinct local transitions evaluated
+note: per scenario (status(mismatching/records)): S0:CLEAN(0/211) S1a:CLEAN(0/385) S1c:CLEAN(0/176) S2a:CLEAN(0/1484) S3:CLEAN(0/19) S3d:CLEAN(0/19) S3r:CLEAN(0/358) S2b:CLEAN(0/4489) S1b:CLEAN(0/4483) S2c:CLEAN(0/12538)
+note: union of the exports: 16914 distinct local transitions
+wall: 283.4 s; peak RSS of the evaluation runs: 450.6 MB
+verdict: MISS-ACT (verify/inject/results/M5/B2/verdict.json)

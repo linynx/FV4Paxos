@@ -1,0 +1,78 @@
+== Part A: two proposers, same n
+  [1] timer s1 -> phase=propose n=1 sess=1 value=v1
+  [2] timer s3 -> phase=propose n=1 sess=1 value=v2
+CHECK ok    : s1 and s3 both use proposal number n=1 (values v1 and v2)
+  [3] deliver ProposeReq s1->s1 sess=1 n=1  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v1 ok=0/0
+  [4] deliver ProposeReq s3->s3 sess=1 n=1  [succ=1 pick=0] -> s3 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v2 ok=0/0
+  [5] deliver ProposeReq s1->s2 sess=1 n=1  [succ=1 pick=0] -> s2 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [6] deliver ProposeReq s3->s2 sess=1 n=1  [succ=1 pick=0] -> s2 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [7] deliver ProposeReq s3->s1 sess=1 n=1  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v1 ok=0/0
+  [8] deliver ProposeReq s1->s3 sess=1 n=1  [succ=1 pick=0] -> s3 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v2 ok=0/0
+  [9] deliver ProposeResp s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v1 ok=1/1
+  [10] deliver ProposeResp s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=2 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [11] deliver ProposeResp s3->s1 sess=1 ok=0 n_p=1 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [12] deliver ProposeResp s3->s3 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=1 pick=0] -> s3 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v2 ok=1/1
+  [13] deliver ProposeResp s2->s3 sess=1 ok=0 n_p=1 n_a=0 v_a=nil  [succ=1 pick=0] -> s3 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v2 ok=1/2
+  [14] deliver ProposeResp s1->s3 sess=1 ok=0 n_p=1 n_a=0 v_a=nil  [succ=1 pick=0] -> s3 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v2 ok=1/3
+CHECK ok    : s3's round n=1 is stuck with 1 promise out of 3
+  [15] deliver AcceptReq s1->s3 sess=1 n=1 v=v1  [succ=1 pick=0] -> s3 n_p=1 n_a=1 v_a=v1 agreed=nil | prop propose n=1 sess=1 val=v2 ok=1/3
+CHECK ok    : s3 accepted s1's (1, v1) although it had promised n=1 to its own round (cross accept)
+  [16] deliver AcceptReq s1->s1 sess=1 n=1 v=v1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [17] deliver AcceptReq s1->s2 sess=1 n=1 v=v1  [succ=1 pick=0] -> s2 n_p=1 n_a=1 v_a=v1 agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [18] deliver AcceptResp s3->s1 sess=1 ok=1 n_p=1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop accept n=1 sess=1 val=v1 ok=1/1
+  [19] deliver AcceptResp s1->s1 sess=1 ok=1 n_p=1  [succ=2 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop decide n=1 sess=1 val=v1 ok=0/0
+  [20] deliver AcceptResp s2->s1 sess=1 ok=1 n_p=1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop decide n=1 sess=1 val=v1 ok=0/0
+  [21] deliver DecideReq s1->s1 sess=1 v=v1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=v1 | prop decide n=1 sess=1 val=v1 ok=0/0
+  [22] deliver DecideReq s1->s2 sess=1 v=v1  [succ=1 pick=0] -> s2 n_p=1 n_a=1 v_a=v1 agreed=v1 | prop  n=0 sess=0 val=nil ok=0/0
+  [23] deliver DecideReq s1->s3 sess=1 v=v1  [succ=1 pick=0] -> s3 n_p=1 n_a=1 v_a=v1 agreed=v1 | prop propose n=1 sess=1 val=v2 ok=1/3
+  state end of part A:
+    s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer phase=decide n=1 sess=1 value=v1 init=v1 ok=0 resp=0
+    s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer phase= n=0 sess=0 value=nil init=nil ok=0 resp=0
+    s3: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer phase=propose n=1 sess=1 value=v2 init=v2 ok=1 resp=3
+    pool: 0 message(s)
+CHECK ok    : cross_accepts=1
+CHECK ok    : everyone learns v1
+  [24] timer s3 -> phase=propose n=2 sess=2 value=v2
+  [25] deliver ProposeReq s3->s1 sess=2 n=2  [succ=1 pick=0] -> s1 n_p=2 n_a=1 v_a=v1 agreed=v1 | prop decide n=1 sess=1 val=v1 ok=0/0
+  [26] deliver ProposeReq s3->s2 sess=2 n=2  [succ=1 pick=0] -> s2 n_p=2 n_a=1 v_a=v1 agreed=v1 | prop  n=0 sess=0 val=nil ok=0/0
+  [27] deliver ProposeReq s3->s3 sess=2 n=2  [succ=1 pick=0] -> s3 n_p=2 n_a=1 v_a=v1 agreed=v1 | prop propose n=2 sess=2 val=v2 ok=0/0
+  [28] deliver ProposeResp s1->s3 sess=2 ok=1 n_p=1 n_a=1 v_a=v1  [succ=1 pick=0] -> s3 n_p=2 n_a=1 v_a=v1 agreed=v1 | prop propose n=2 sess=2 val=v1 ok=1/1
+  [29] deliver ProposeResp s2->s3 sess=2 ok=1 n_p=1 n_a=1 v_a=v1  [succ=2 pick=0] -> s3 n_p=2 n_a=1 v_a=v1 agreed=v1 | prop accept n=2 sess=2 val=v1 ok=0/0
+  [30] deliver ProposeResp s3->s3 sess=2 ok=1 n_p=1 n_a=1 v_a=v1  [succ=1 pick=0] -> s3 n_p=2 n_a=1 v_a=v1 agreed=v1 | prop accept n=2 sess=2 val=v1 ok=0/0
+  [31] deliver AcceptReq s3->s1 sess=2 n=2 v=v1  [succ=1 pick=0] -> s1 n_p=2 n_a=2 v_a=v1 agreed=v1 | prop decide n=1 sess=1 val=v1 ok=0/0
+  [32] deliver AcceptReq s3->s2 sess=2 n=2 v=v1  [succ=1 pick=0] -> s2 n_p=2 n_a=2 v_a=v1 agreed=v1 | prop  n=0 sess=0 val=nil ok=0/0
+  [33] deliver AcceptReq s3->s3 sess=2 n=2 v=v1  [succ=1 pick=0] -> s3 n_p=2 n_a=2 v_a=v1 agreed=v1 | prop accept n=2 sess=2 val=v1 ok=0/0
+  [34] deliver AcceptResp s1->s3 sess=2 ok=1 n_p=2  [succ=1 pick=0] -> s3 n_p=2 n_a=2 v_a=v1 agreed=v1 | prop accept n=2 sess=2 val=v1 ok=1/1
+  [35] deliver AcceptResp s2->s3 sess=2 ok=1 n_p=2  [succ=2 pick=0] -> s3 n_p=2 n_a=2 v_a=v1 agreed=v1 | prop decide n=2 sess=2 val=v1 ok=0/0
+  [36] deliver AcceptResp s3->s3 sess=2 ok=1 n_p=2  [succ=1 pick=0] -> s3 n_p=2 n_a=2 v_a=v1 agreed=v1 | prop decide n=2 sess=2 val=v1 ok=0/0
+  [37] deliver DecideReq s3->s1 sess=2 v=v1  [succ=1 pick=0] -> s1 n_p=2 n_a=2 v_a=v1 agreed=v1 | prop decide n=1 sess=1 val=v1 ok=0/0
+  [38] deliver DecideReq s3->s2 sess=2 v=v1  [succ=1 pick=0] -> s2 n_p=2 n_a=2 v_a=v1 agreed=v1 | prop  n=0 sess=0 val=nil ok=0/0
+  [39] deliver DecideReq s3->s3 sess=2 v=v1  [succ=1 pick=0] -> s3 n_p=2 n_a=2 v_a=v1 agreed=v1 | prop decide n=2 sess=2 val=v1 ok=0/0
+CHECK ok    : s3's retry adopts v1, not v2
+== Part B: one proposer, two rounds with the same n and different values
+  [40] timer s1 -> phase=propose n=1 sess=1 value=v1
+  [41] command s1 value=v2 -> 3 msgs, phase=propose n=1 sess=2
+CHECK ok    : session 2 reuses n=1 with value v2
+CHECK ok    : two rounds of the same node used n=1 with different values
+  [42] deliver ProposeReq s1->s2 sess=1 n=1  [succ=1 pick=0] -> s2 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [43] deliver ProposeReq s1->s3 sess=1 n=1  [succ=1 pick=0] -> s3 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [44] deliver ProposeReq s1->s1 sess=2 n=1  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=2 val=v2 ok=0/0
+  [45] deliver ProposeReq s1->s1 sess=1 n=1  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=2 val=v2 ok=0/0
+  [46] deliver ProposeReq s1->s2 sess=2 n=1  [succ=1 pick=0] -> s2 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [47] deliver ProposeReq s1->s3 sess=2 n=1  [succ=1 pick=0] -> s3 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [48] deliver ProposeResp s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=2 val=v2 ok=0/0
+  [49] deliver ProposeResp s3->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=2 val=v2 ok=0/0
+  [50] deliver ProposeResp s1->s1 sess=2 ok=1 n_p=0 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=2 val=v2 ok=1/1
+  [51] deliver ProposeResp s1->s1 sess=1 ok=0 n_p=1 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=2 val=v2 ok=1/1
+  [52] deliver ProposeResp s2->s1 sess=2 ok=0 n_p=1 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=2 val=v2 ok=1/2
+  [53] deliver ProposeResp s3->s1 sess=2 ok=0 n_p=1 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=2 val=v2 ok=1/3
+  state end of part B:
+    s1: n_p=1 n_a=0 v_a=nil agreed=nil | proposer phase=propose n=1 sess=2 value=v2 init=v2 ok=1 resp=3
+    s2: n_p=1 n_a=0 v_a=nil agreed=nil | proposer phase= n=0 sess=0 value=nil init=nil ok=0 resp=0
+    s3: n_p=1 n_a=0 v_a=nil agreed=nil | proposer phase= n=0 sess=0 value=nil init=nil ok=0 resp=0
+    pool: 0 message(s)
+CHECK ok    : session 2 never reaches the accept phase (its n=1 was already promised to session 1 by s2,s3)
+CHECK ok    : nothing was accepted, so no second value at n=1
+stats: status_err=0 Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b(history)=0 Q6=0
+info: decides_sent=2 learn_events=6 accept_events=6 q5b_current_state_short=0 same_n_distinct_rounds=2 same_n_distinct_values=2 cross_accepts=1
+RESULT t02_ballot_collision: 0 check(s) failed, 0 harness violation(s)

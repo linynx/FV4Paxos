@@ -1,0 +1,3 @@
+EQUIV_SCN name=S3r mode=full finished=true states=135050 edges=659259 expanded=135050 frontier=0 max_depth=22 max_pending=14 terminal=31 deliveries=626124 duplicates=0 drops=0 timer_events=225 two_successor_handler_events=32910 distinct_local=2434 local_two_successors=171 local_TIMER=21 local_PRQ=226 local_PRS=1374 local_ARQ=185 local_ARS=499 local_DRQ=129 node_states=182 messages=70 seconds=12.7 maxrss_mb=523
+PASS
+run_capped: finished wall=12.7s peak_rss=0.51GB cap=8GB limit=900s

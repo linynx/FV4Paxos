@@ -1,0 +1,7 @@
+command [./c1/h11_ballot_wrap]
+  after timer: n=-9223372036854775808 session=-9223372036854775808
+  promises granted for the wrapped ballot: 0 of 3
+  hash(s1)=4970442261858235747
+RESULT: no UB reported (Q1 holds here); wrapped ballot n=-9223372036854775808 gets 0 promises
+wall_s=0.077 sampled_group_rss_bytes=32768 child_maxrss_bytes=17825792
+exit=0

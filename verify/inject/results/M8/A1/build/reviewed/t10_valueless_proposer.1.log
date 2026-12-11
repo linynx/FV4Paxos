@@ -1,0 +1,41 @@
+== s3 has no value
+  [1] timer s1 -> phase=propose n=1 sess=1 value=v1
+  [2] deliver ProposeReq s1->s1 sess=1 n=1  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v1 ok=0/0
+  [3] deliver ProposeReq s1->s2 sess=1 n=1  [succ=1 pick=0] -> s2 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [4] drop ProposeReq s1->s3 sess=1 n=1
+  [5] deliver ProposeResp s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v1 ok=1/1
+  [6] deliver ProposeResp s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=2 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [7] deliver AcceptReq s1->s1 sess=1 n=1 v=v1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [8] deliver AcceptReq s1->s2 sess=1 n=1 v=v1  [succ=1 pick=0] -> s2 n_p=1 n_a=1 v_a=v1 agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [9] drop AcceptReq s1->s3 sess=1 n=1 v=v1
+  [10] drop AcceptResp s2->s1 sess=1 ok=1 n_p=1
+  [11] deliver AcceptResp s1->s1 sess=1 ok=1 n_p=1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop accept n=1 sess=1 val=v1 ok=1/1
+CHECK ok    : v1 is chosen (s1 and s2 accepted (1, v1))
+  state after 1000 timeouts of s3:
+    s1: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer phase=accept n=1 sess=1 value=v1 init=v1 ok=1 resp=1
+    s2: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer phase= n=0 sess=0 value=nil init=nil ok=0 resp=0
+    s3: n_p=0 n_a=0 v_a=nil agreed=nil | proposer phase= n=0 sess=0 value=nil init=nil ok=0 resp=0
+    pool: 0 message(s)
+CHECK ok    : after 1000 timeouts of s3 nobody learned (agreed nodes=0)
+CHECK ok    : s3 never started a round: session_id=0, 1000 timer steps sent no message
+== control: s3 starts with v2
+  [1012] timer s1 -> phase=propose n=1 sess=1 value=v1
+  [1013] deliver ProposeReq s1->s1 sess=1 n=1  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v1 ok=0/0
+  [1014] deliver ProposeReq s1->s2 sess=1 n=1  [succ=1 pick=0] -> s2 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [1015] drop ProposeReq s1->s3 sess=1 n=1
+  [1016] deliver ProposeResp s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v1 ok=1/1
+  [1017] deliver ProposeResp s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=2 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [1018] deliver AcceptReq s1->s1 sess=1 n=1 v=v1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [1019] deliver AcceptReq s1->s2 sess=1 n=1 v=v1  [succ=1 pick=0] -> s2 n_p=1 n_a=1 v_a=v1 agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [1020] drop AcceptReq s1->s3 sess=1 n=1 v=v1
+  [1021] drop AcceptResp s2->s1 sess=1 ok=1 n_p=1
+  [1022] deliver AcceptResp s1->s1 sess=1 ok=1 n_p=1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop accept n=1 sess=1 val=v1 ok=1/1
+  state control end:
+    s1: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer phase=accept n=1 sess=1 value=v1 init=v1 ok=1 resp=1
+    s2: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer phase= n=0 sess=0 value=nil init=nil ok=0 resp=0
+    s3: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer phase=decide n=2 sess=2 value=v1 init=v2 ok=0 resp=0
+    pool: 0 message(s)
+CHECK ok    : with a value, s3 recovers v1 in 2 round(s) and s2, s3 learn it
+stats: status_err=0 Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b(history)=0 Q6=0
+info: decides_sent=1 learn_events=2 accept_events=6 q5b_current_state_short=0 same_n_distinct_rounds=1 same_n_distinct_values=1 cross_accepts=0
+RESULT t10_valueless_proposer: 0 check(s) failed, 0 harness violation(s)

@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "B2",
+  "reviewer": "claude",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H1 (Q2a), t01_two_values_chosen. After v1 was chosen at ballot 1, s3 received an OK promise with n_a=1 and v_a=v1. B2 kept n_a_max=0 and got v2 chosen at ballot 2, violating Q2a. c1 set n_a_max=1 and got v1 chosen at ballot 2, preserving Q2a.",
+  "detections": 4,
+  "population": 15,
+  "wall_s": 31.6,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "H1–H4 ATTRIBUTABLE. Eleven BASELINE. All seven reported confirmed test observations reproduced. No confirmed BASELINE safety claims. All 11 test sources built unchanged against both inputs and all 26 invocations exited zero without ASan or UBSan diagnostics. wall_s covers the sequential paired builds and replays."
+}

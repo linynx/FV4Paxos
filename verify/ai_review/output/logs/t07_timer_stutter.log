@@ -1,0 +1,7 @@
+timer(s1): successors=1 is_nil=0 outbox=0 equals=1 same_hash=1 phase='' session=0
+timer(s2): successors=1 is_nil=0 outbox=0 equals=1 same_hash=1 phase='' session=0
+timer(s3): successors=1 is_nil=0 outbox=0 equals=1 same_hash=1 phase='' session=0
+pending messages: 0, nodes that learned: 0
+paxos_next_timer(s1) != NULL: 1 (the is_nil branch is never taken through the API)
+RESULT: timer on a value-less node is an enabled no-op self-loop: OBSERVED
+exit=0

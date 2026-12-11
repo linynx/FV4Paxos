@@ -1,0 +1,19 @@
+--- c1/paxos.c
++++ verify/inject/results/M3/_selftest/faults/S-MARK/paxos.c
+@@ -40,8 +40,16 @@
+     return (PaxosValue){.kind = PAXOS_VALUE_BOOL, .data.boolean = boolean};
+ }
+ 
++#ifdef INJECT_TRACE
++unsigned long inject_hit_count;
++#define INJECT_HIT() ((void)++inject_hit_count)
++#else
++#define INJECT_HIT() ((void)0)
++#endif
++
+ static bool text_equals(PaxosString left, PaxosString right)
+ {
++    INJECT_HIT();
+     return left.length == right.length &&
+            (left.length == 0 || memcmp(left.data, right.data, left.length) == 0);
+ }

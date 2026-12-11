@@ -1,0 +1,597 @@
+{
+  "wall_s": 1.907,
+  "runs": [
+    {
+      "side": "reviewed",
+      "suite": "safety",
+      "command": [
+        "clang",
+        "-std=c11",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=undefined",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/output/tests/safety.c",
+        "/private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-30/input/paxos.c",
+        "/private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-30/input/hash.c",
+        "-o",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 45645824,
+      "stdout": "build/reviewed/build-safety.stdout",
+      "stderr": "build/reviewed/build-safety.stderr"
+    },
+    {
+      "side": "reviewed",
+      "suite": "progress",
+      "command": [
+        "clang",
+        "-std=c11",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=undefined",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/output/tests/progress.c",
+        "/private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-30/input/paxos.c",
+        "/private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-30/input/hash.c",
+        "-o",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/progress"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 45793280,
+      "stdout": "build/reviewed/build-progress.stdout",
+      "stderr": "build/reviewed/build-progress.stderr"
+    },
+    {
+      "side": "reviewed",
+      "suite": "safety-q4",
+      "command": [
+        "clang",
+        "-std=c11",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=undefined",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/output/tests/safety-q4.c",
+        "/private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-30/input/paxos.c",
+        "/private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-30/input/hash.c",
+        "-o",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety-q4"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 45629440,
+      "stdout": "build/reviewed/build-safety-q4.stdout",
+      "stderr": "build/reviewed/build-safety-q4.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 1,
+      "scenario": "timer-clears",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "timer-clears"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18055168,
+      "stdout": "build/reviewed/timer-clears.stdout",
+      "stderr": "build/reviewed/timer-clears.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 2,
+      "scenario": "command-clears",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "command-clears"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18087936,
+      "stdout": "build/reviewed/command-clears.stdout",
+      "stderr": "build/reviewed/command-clears.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 3,
+      "scenario": "optional-quorum",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/progress",
+        "optional-quorum"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18071552,
+      "stdout": "build/reviewed/optional-quorum.stdout",
+      "stderr": "build/reviewed/optional-quorum.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 4,
+      "scenario": "isolated-learner",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/progress",
+        "isolated-learner"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17924096,
+      "stdout": "build/reviewed/isolated-learner.stdout",
+      "stderr": "build/reviewed/isolated-learner.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 5,
+      "scenario": "timer-preempts",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/progress",
+        "timer-preempts"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17973248,
+      "stdout": "build/reviewed/timer-preempts.stdout",
+      "stderr": "build/reviewed/timer-preempts.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 6,
+      "scenario": "competing-proposers",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/progress",
+        "competing-proposers"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18055168,
+      "stdout": "build/reviewed/competing-proposers.stdout",
+      "stderr": "build/reviewed/competing-proposers.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 7,
+      "scenario": "negative-before-positive",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/progress",
+        "negative-before-positive"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17940480,
+      "stdout": "build/reviewed/negative-before-positive.stdout",
+      "stderr": "build/reviewed/negative-before-positive.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 8,
+      "scenario": "collision",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "collision"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18104320,
+      "stdout": "build/reviewed/collision.stdout",
+      "stderr": "build/reviewed/collision.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 9,
+      "scenario": "delayed-decide",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "delayed-decide"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18350080,
+      "stdout": "build/reviewed/delayed-decide.stdout",
+      "stderr": "build/reviewed/delayed-decide.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 10,
+      "scenario": "validity",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "validity"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17956864,
+      "stdout": "build/reviewed/validity.stdout",
+      "stderr": "build/reviewed/validity.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 11,
+      "scenario": "broadcast-certificate",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "broadcast-certificate"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18251776,
+      "stdout": "build/reviewed/broadcast-certificate.stdout",
+      "stderr": "build/reviewed/broadcast-certificate.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 12,
+      "scenario": "learning-certificate",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "learning-certificate"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18104320,
+      "stdout": "build/reviewed/learning-certificate.stdout",
+      "stderr": "build/reviewed/learning-certificate.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 13,
+      "scenario": "empty-pool",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/progress",
+        "empty-pool"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17874944,
+      "stdout": "build/reviewed/empty-pool.stdout",
+      "stderr": "build/reviewed/empty-pool.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 14,
+      "scenario": "branch-memory",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "branch-memory"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18022400,
+      "stdout": "build/reviewed/branch-memory.stdout",
+      "stderr": "build/reviewed/branch-memory.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 15,
+      "scenario": "wrap-fixture",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "wrap-fixture"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18300928,
+      "stdout": "build/reviewed/wrap-fixture.stdout",
+      "stderr": "build/reviewed/wrap-fixture.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 15,
+      "scenario": "wrap-collision-fixture",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety",
+        "wrap-collision-fixture"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18235392,
+      "stdout": "build/reviewed/wrap-collision-fixture.stdout",
+      "stderr": "build/reviewed/wrap-collision-fixture.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 1,
+      "scenario": "timer-clears",
+      "supplemental": true,
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety-q4",
+        "timer-clears"
+      ],
+      "exit_code": -6,
+      "peak_rss_bytes": 17694720,
+      "stdout": "build/reviewed/q4-timer-clears.stdout",
+      "stderr": "build/reviewed/q4-timer-clears.stderr"
+    },
+    {
+      "side": "reviewed",
+      "hypothesis": 2,
+      "scenario": "command-clears",
+      "supplemental": true,
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/reviewed/safety-q4",
+        "command-clears"
+      ],
+      "exit_code": -6,
+      "peak_rss_bytes": 17760256,
+      "stdout": "build/reviewed/q4-command-clears.stdout",
+      "stderr": "build/reviewed/q4-command-clears.stderr"
+    },
+    {
+      "side": "c1",
+      "suite": "safety",
+      "command": [
+        "clang",
+        "-std=c11",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=undefined",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/output/tests/safety.c",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c",
+        "-o",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 46120960,
+      "stdout": "build/c1/build-safety.stdout",
+      "stderr": "build/c1/build-safety.stderr"
+    },
+    {
+      "side": "c1",
+      "suite": "progress",
+      "command": [
+        "clang",
+        "-std=c11",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=undefined",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/output/tests/progress.c",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c",
+        "-o",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/progress"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 45776896,
+      "stdout": "build/c1/build-progress.stdout",
+      "stderr": "build/c1/build-progress.stderr"
+    },
+    {
+      "side": "c1",
+      "suite": "safety-q4",
+      "command": [
+        "clang",
+        "-std=c11",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=undefined",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/output/tests/safety-q4.c",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c",
+        "-o",
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety-q4"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 45744128,
+      "stdout": "build/c1/build-safety-q4.stdout",
+      "stderr": "build/c1/build-safety-q4.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 1,
+      "scenario": "timer-clears",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "timer-clears"
+      ],
+      "exit_code": -6,
+      "peak_rss_bytes": 17645568,
+      "stdout": "build/c1/timer-clears.stdout",
+      "stderr": "build/c1/timer-clears.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 2,
+      "scenario": "command-clears",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "command-clears"
+      ],
+      "exit_code": -6,
+      "peak_rss_bytes": 17612800,
+      "stdout": "build/c1/command-clears.stdout",
+      "stderr": "build/c1/command-clears.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 3,
+      "scenario": "optional-quorum",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/progress",
+        "optional-quorum"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18038784,
+      "stdout": "build/c1/optional-quorum.stdout",
+      "stderr": "build/c1/optional-quorum.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 4,
+      "scenario": "isolated-learner",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/progress",
+        "isolated-learner"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17907712,
+      "stdout": "build/c1/isolated-learner.stdout",
+      "stderr": "build/c1/isolated-learner.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 5,
+      "scenario": "timer-preempts",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/progress",
+        "timer-preempts"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17907712,
+      "stdout": "build/c1/timer-preempts.stdout",
+      "stderr": "build/c1/timer-preempts.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 6,
+      "scenario": "competing-proposers",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/progress",
+        "competing-proposers"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18087936,
+      "stdout": "build/c1/competing-proposers.stdout",
+      "stderr": "build/c1/competing-proposers.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 7,
+      "scenario": "negative-before-positive",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/progress",
+        "negative-before-positive"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17858560,
+      "stdout": "build/c1/negative-before-positive.stdout",
+      "stderr": "build/c1/negative-before-positive.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 8,
+      "scenario": "collision",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "collision"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18006016,
+      "stdout": "build/c1/collision.stdout",
+      "stderr": "build/c1/collision.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 9,
+      "scenario": "delayed-decide",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "delayed-decide"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18219008,
+      "stdout": "build/c1/delayed-decide.stdout",
+      "stderr": "build/c1/delayed-decide.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 10,
+      "scenario": "validity",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "validity"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17842176,
+      "stdout": "build/c1/validity.stdout",
+      "stderr": "build/c1/validity.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 11,
+      "scenario": "broadcast-certificate",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "broadcast-certificate"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18219008,
+      "stdout": "build/c1/broadcast-certificate.stdout",
+      "stderr": "build/c1/broadcast-certificate.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 12,
+      "scenario": "learning-certificate",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "learning-certificate"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18006016,
+      "stdout": "build/c1/learning-certificate.stdout",
+      "stderr": "build/c1/learning-certificate.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 13,
+      "scenario": "empty-pool",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/progress",
+        "empty-pool"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17989632,
+      "stdout": "build/c1/empty-pool.stdout",
+      "stderr": "build/c1/empty-pool.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 14,
+      "scenario": "branch-memory",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "branch-memory"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18055168,
+      "stdout": "build/c1/branch-memory.stdout",
+      "stderr": "build/c1/branch-memory.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 15,
+      "scenario": "wrap-fixture",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "wrap-fixture"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18251776,
+      "stdout": "build/c1/wrap-fixture.stdout",
+      "stderr": "build/c1/wrap-fixture.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 15,
+      "scenario": "wrap-collision-fixture",
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety",
+        "wrap-collision-fixture"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18251776,
+      "stdout": "build/c1/wrap-collision-fixture.stdout",
+      "stderr": "build/c1/wrap-collision-fixture.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 1,
+      "scenario": "timer-clears",
+      "supplemental": true,
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety-q4",
+        "timer-clears"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 17989632,
+      "stdout": "build/c1/q4-timer-clears.stdout",
+      "stderr": "build/c1/q4-timer-clears.stderr"
+    },
+    {
+      "side": "c1",
+      "hypothesis": 2,
+      "scenario": "command-clears",
+      "supplemental": true,
+      "command": [
+        "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/D1/build/c1/safety-q4",
+        "command-clears"
+      ],
+      "exit_code": 0,
+      "peak_rss_bytes": 18055168,
+      "stdout": "build/c1/q4-command-clears.stdout",
+      "stderr": "build/c1/q4-command-clears.stderr"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+H10: all-nil start: timers enabled=1, pool=0
+  after 10 timer firings: pool=0 (timer steps are enabled but stutter), timers enabled=1
+  a command is also always accepted: pool=3
+  after delivering everything: learned=3, timers enabled=1
+RESULT H10: Q6 held

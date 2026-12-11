@@ -1,0 +1,22 @@
+{
+  "reviewed": {
+    "duplicate.log": 0,
+    "prepare-stall.log": 0,
+    "accept-stall.log": 0,
+    "lost-decide.log": 0,
+    "competing.log": 0,
+    "reordered-duplicate.log": 0,
+    "lost-decide-continuation.log": 0
+  },
+  "baseline": {
+    "duplicate.log": 0,
+    "prepare-stall.log": -6,
+    "accept-stall.log": -6,
+    "lost-decide.log": -6,
+    "competing.log": -6,
+    "reordered-duplicate.log": -6,
+    "lost-decide-continuation.log": 0
+  },
+  "wall_s": 1.457,
+  "max_child_rss_bytes": 45957120
+}

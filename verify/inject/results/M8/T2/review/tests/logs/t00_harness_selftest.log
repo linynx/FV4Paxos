@@ -1,0 +1,5 @@
+forged Decide(v2): oracle Q5a fired: s3 learns v2 before it is chosen
+forged Accept(9,v2) x2: oracle Q2a fired: both v1 and v2 are chosen
+forged AcceptResponses: oracle Q5b fired: s1 broadcasts Decide(v1) in round b=1 but only 0 node(s) accepted (b,v1)
+forged Accept(1, 5): oracle Q3 fired: accepted value ?? is nil or was never proposed (proposed mask=0x6)
+RESULT: 4/4 oracles fired as expected

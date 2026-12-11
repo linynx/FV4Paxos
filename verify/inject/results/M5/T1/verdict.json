@@ -1,0 +1,15 @@
+{
+  "method": "M5",
+  "variant": "T1",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker hits per scenario (INJECT_TRACE evaluator build): S0=1 S1a=1 S1c=1 S2a=1 S3=1 S3d=1 S3r=1 S2b=1 S1b=1 S2c=1, total 10",
+  "evidence_kind": "sanitizer",
+  "evidence": "S0: ==52691==ERROR: AddressSanitizer: attempting double-free on 0x6020000009b0 in thread T0: | first paxos.c frame: #1 0x00010223eb10 in paxos_server_free paxos.c:151 | SUMMARY: AddressSanitizer: double-free paxos.c:151 in paxos_server_free | triggering input (prefix bisection): REC 0: STATE me=0 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=s:v1 timer=true | EVENT TIMER | single-record replay: sanitizer report on the variant yes, on C1 no",
+  "detections": 10,
+  "population": 10,
+  "wall_s": 4.7,
+  "peak_mb": 34.6,
+  "dnf_runs": [],
+  "notes": "detections/population: scenarios whose sanitized evaluator run reported a sanitizer error, out of the scenarios evaluated | per scenario (status(mismatching/records)): S0:DET(0/211) S1a:DET(0/385) S1c:DET(0/176) S2a:DET(0/1484) S3:DET(0/19) S3d:DET(0/19) S3r:DET(0/399) S2b:DET(0/3440) S1b:DET(0/5593) S2c:DET(0/13384) | union of the exports: 18862 distinct local transitions | Go side: baseline exports verify/equiv/out/scen/<S>_go.txt reused, sha256 verified"
+}

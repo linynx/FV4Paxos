@@ -1,0 +1,10 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A4/build/reviewed/h15_q8_single_proposer_self_preemption' 1000
+H15: single proposer pre-empted by its own timer, 1000 iterations
+  state after the last iteration:
+    s1: n_p=1000 n_a=0 v_a=nil agreed=nil | proposer n=1000 phase=propose sess=1000 value=v1 succ=0 resp=0 init=v1
+    s2: n_p=1000 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    s3: n_p=1000 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    pool: 3 messages
+RESULT H15: retry livelock with a single proposer DEMONSTRATED
+
+exit=1 wall_s=0.081

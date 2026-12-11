@@ -1,0 +1,31 @@
+18:49:39 M4 T1: c_source=verify/inject/faults/T1/paxos.c header_dir=c1, 15 runs
+18:49:40 r21_mayfail          FAIL            0.61s     44 MB  [main.pointer_arithmetic.39] line 145 pointer arithmetic: deallocated dynamic object in server.attribute.proposer.responses + (signed long int)0; [main.pointer_
+18:49:41 r21_nofail           FAIL            0.51s     35 MB  [main.assertion.38] line 220 R21 successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid 
+18:49:42 r23a_mayfail         FAIL            0.75s     49 MB  [bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmeti
+18:49:43 r23a_nofail          FAIL            0.65s     39 MB  [main.assertion.19] line 70 R23a successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid 
+18:49:44 r23b_mayfail         FAIL            0.67s     42 MB  [main.assertion.11] line 48 R23b successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid 
+18:49:44 r23b_nofail          FAIL            0.60s     36 MB  [main.assertion.11] line 48 R23b successor owns its own response bits; [paxos_server_free.precondition_instance.1] line 151 free argument must be NULL or valid 
+18:49:50 r24_mayfail          FAIL            5.47s    637 MB  [bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmeti
+18:49:54 r24_nofail           FAIL            3.48s    494 MB  [bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmeti
+18:50:00 r24inv_mayfail       FAIL            5.86s    635 MB  [bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmeti
+18:50:04 r24inv_nofail        FAIL            3.49s    487 MB  [bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmeti
+18:50:05 r25start_mayfail     PASS            1.37s    116 MB  
+18:50:06 r25start_nofail      PASS            0.60s     41 MB  
+18:50:08 r25trigger_mayfail   FAIL            1.94s    143 MB  [bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmeti
+18:50:09 r25trigger_nofail    FAIL            0.90s     56 MB  [bits_are.pointer_arithmetic.3] line 165 pointer arithmetic: deallocated dynamic object in proposer->responses + (signed long int)0; [bits_are.pointer_arithmeti
+18:50:12 r22_sliced_k1        FAIL            2.12s    108 MB  [paxos_schedule_consistent.pointer_arithmetic.3] line 213 pointer arithmetic: deallocated dynamic object in p->responses + (signed long int)j; [paxos_schedule_c
+18:50:13 r21_mayfail          trace rerun: FAIL, 9 trace(s)
+18:50:14 r23a_mayfail         trace rerun: FAIL, 9 trace(s)
+18:50:15 r23b_mayfail         trace rerun: FAIL, 3 trace(s)
+18:50:22 r24_mayfail          trace rerun: FAIL, 21 trace(s)
+18:50:29 r24inv_mayfail       trace rerun: FAIL, 21 trace(s)
+18:50:32 r25trigger_mayfail   trace rerun: FAIL, 9 trace(s)
+18:50:34 r22_sliced_k1        trace rerun: FAIL, 4 trace(s)
+18:50:34 probe_r21            reachable 0.41s
+18:50:35 probe_r23a           reachable 0.44s
+18:50:35 probe_r23b           reachable 0.41s
+18:50:36 probe_r24            reachable 0.86s
+18:50:37 probe_r25start       unreachable 0.24s
+18:50:38 probe_r25trigger     reachable 0.52s
+18:50:39 probe_r22_k1         reachable 1.05s
+18:50:39 outcome DET (13 of 15 runs flagged), 59.6 s

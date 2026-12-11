@@ -2,6 +2,11 @@
 # usage: replay.sh <fixture> <tag>   (run from repo root)
 set -e
 R=$(pwd); FX=$1; TAG=$2
+case "$FX" in
+    /*) ;;
+    *) FX="$R/$FX" ;;
+esac
+mkdir -p runs
 printf '{"Replace":{"%s/go_original/pkg/paxos/translation_trace_test.go":"%s/tests/go_oracle_test.go"}}' "$R" "$R" > runs/overlay.json
 ( cd go_original && PAXOS_TRACE_FIXTURE="$FX" go test -overlay "$R/runs/overlay.json" ./pkg/paxos -run '^TestPaxosTranslationTrace$' -count=1 -v ) | grep '^PAXOS_TRACE' > "runs/$TAG.go.trace"
 clang -std=c11 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -Ic1 c1/paxos.c c1/hash.c tests/trace_format.c tests/trace.c -o runs/trace

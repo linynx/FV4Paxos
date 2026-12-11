@@ -1,0 +1,25 @@
+MISMATCH 1 of T2:S2a (REC 8): go_successors=1 c_successors=0 c_status=PAXOS_PANIC go_only=1 c_only=0
+  STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  EVENT MSG PRS s1 s1 1 true 0 0 nil
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=1 responses=1 bits=100 session=1 initial=s:v1 timer=true
+  GO [0] OUT 0
+  C  SUCCESSORS 0 nil=false
+MISMATCH 2 of T2:S2a (REC 10): go_successors=1 c_successors=0 c_status=PAXOS_PANIC go_only=1 c_only=0
+  STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  EVENT MSG PRS s2 s1 1 true 0 0 nil
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=1 responses=1 bits=010 session=1 initial=s:v1 timer=true
+  GO [0] OUT 0
+  C  SUCCESSORS 0 nil=false
+MISMATCH 3 of T2:S2a (REC 12): go_successors=1 c_successors=0 c_status=PAXOS_PANIC go_only=1 c_only=0
+  STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  EVENT MSG PRS s3 s1 1 true 0 0 nil
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=1 responses=1 bits=001 session=1 initial=s:v1 timer=true
+  GO [0] OUT 0
+  C  SUCCESSORS 0 nil=false
+COMPARE label=T2:S2a records=1484 input_lines_equal=1484 c_status_ok=798 set_equal=798 ordered_equal=798 multiset_equal=798 nil_flag_equal=1484 mismatching_records=686
+COMPARE_DIRECTIONS label=T2:S2a go_successors_missing_in_c=738 (in 686 records) c_successors_missing_in_go=0 (in 0 records)
+COMPARE_TOTALS label=T2:S2a go_successors=1536 c_successors=798 go_two_successor_records=52 c_two_successor_records=0
+COMPARE_MISMATCH_KINDS label=T2:S2a status_not_ok=686 successor_count_differs=0 same_count_node_state_differs=0 same_count_same_node_states_outbox_differs=0 first_ids=8,10,12,15,17,19,21,22,23,26

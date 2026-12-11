@@ -1,0 +1,12 @@
+{
+ "fingerprint": "e5e609c0ce289a8cb84dfedf3ac2803d6ea5cafb6519f8aad67695deef5e1d10",
+ "rec": {
+  "name": "scenario S3",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/X1/scn_S3.log",
+  "peak_mb": 6.0
+ },
+ "run": "direct"
+}

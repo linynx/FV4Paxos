@@ -1,0 +1,7 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A3/build/reviewed/t_harness_selftest'
+  ok   : forged early Decide -> Q5a: s2 learned v2 before it was chosen
+  ok   : forged Decide(v2) -> Q4: s2 agreed_value changed from v1 to v2
+  ok   : forged Accept(5, v2) at two nodes -> Q2a: more than one value chosen (mask 0x6)
+  ok   : planted success count -> Q5b: s1 sends DecideRequest(v1) in round n=1 without a majority accepting it
+RESULT: oracles for Q2a, Q4/Q2b, Q5a and Q5b fire on forged input
+exit=0 wall=0.22s peak_rss_mib=0.0 

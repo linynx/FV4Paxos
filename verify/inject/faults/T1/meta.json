@@ -1,0 +1,17 @@
+{
+  "id": "T1",
+  "group": "translation",
+  "c_source": "verify/inject/faults/T1/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "paxos_server_copy no longer allocates and copies a fresh reply bitmap: the copy keeps the original proposer.responses pointer (shared, as a plain struct assignment would) and the original responses_count; the allocation is removed. Go copy() allocates a fresh slice, so this is a value-versus-reference translation error. Go is unchanged.",
+  "activation": "paxos_server_copy is called on a node whose proposer.responses pointer is non-NULL; marker INJECT_HIT() at verify/inject/faults/T1/paxos.c:111 (guard at lines 110-112, just before out->attribute = copy). Every node built by paxos_new_server or paxos_start_propose has a non-NULL bitmap, so in practice every copy fires it: each timer at a node whose timeout is set, each handled ProposeRequest, AcceptRequest, DecideRequest, ProposeResponse or AcceptResponse (DecideResponse and unknown kinds are not copied), and twice for a reply that advances the phase (handle_reply copies the node, advance_proposer copies it again). Afterwards parent and copy alias one bitmap, so a write through one (reply bit set, memset on advance) is visible in the other, and freeing either (paxos_server_free, or the free in paxos_start_propose) leaves the other dangling.",
+  "c_marker": true,
+  "go_marker": false,
+  "scored": true,
+  "target": [
+    "Q1",
+    "Q0"
+  ],
+  "trigger": "First step of any scenario activates it. A timer at a node with a non-nil initial value frees the shared bitmap inside paxos_start_propose on the copy (variant paxos.c:261), so the parent's bitmap dangles immediately. A reply that reaches the quorum when all replies are in (advance with response_count == total) frees it inside handle_reply (paxos_server_free(&current), variant paxos.c:468), so the parent and the returned successor both dangle. Other transitions leave parent and successors sharing one bitmap (a reply bit set in a successor shows in the parent and in sibling successors) until a driver frees one of them. Under ASan this is a heap-use-after-free (or double free, depending on the driver's free order) at the first read of the surviving node's bits: smoke replay aborts at step 0 (bfs1, retries, single, even, adopt) or step 1 (basic2). Expected, not yet run: M1, M1s, M2 and M5 as sanitizer reports and M4 as pointer/deallocation check failures; without sanitizers the aliasing can also show as reply bits leaking between parent and successors (Q0 trace differences)."
+}

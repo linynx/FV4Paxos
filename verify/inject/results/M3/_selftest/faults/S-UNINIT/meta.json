@@ -1,0 +1,12 @@
+{
+  "id": "S-UNINIT",
+  "group": "selftest",
+  "c_source": "verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "new_responses uses malloc instead of calloc (bitmap not zeroed); the garbage read is reported in handle_reply, away from the change",
+  "activation": null,
+  "c_marker": false,
+  "go_marker": false,
+  "scored": false
+}

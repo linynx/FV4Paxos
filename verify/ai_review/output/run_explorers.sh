@@ -5,6 +5,7 @@
 set -uo pipefail
 OUT="$(cd "$(dirname "$0")" && pwd)"
 cd "$OUT"
+mkdir -p logs
 run() { echo "\$ $*" >> "$L"; /usr/bin/time -p "$@" >> "$L" 2>&1; echo "exit=$?" >> "$L"; echo >> "$L"; }
 if [ "${1:-}" = bfs ]; then
     L=logs/bfs_runs.log; : > "$L"

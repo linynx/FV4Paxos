@@ -1,0 +1,42 @@
+H3: decision stability
+  [1] timer s1
+  [2] timer s2
+  [3] deliver PREPARE(n=1) s1->s1 sess=1
+  [4] deliver PREPARE(n=1) s1->s2 sess=1
+  [5] deliver PREPARE(n=1) s2->s2 sess=1
+  [6] deliver PREPARE(n=1) s2->s3 sess=1
+  [7] deliver PROMISE(ok=1 n_p=0 n_a=0 v_a=nil) s1->s1 sess=1
+  [8] deliver PROMISE(ok=1 n_p=0 n_a=0 v_a=nil) s2->s1 sess=1
+    handler offered 2 successors; picking #0 (advance)
+  [9] deliver PROMISE(ok=1 n_p=1 n_a=0 v_a=nil) s2->s2 sess=1
+  [10] deliver PROMISE(ok=1 n_p=0 n_a=0 v_a=nil) s3->s2 sess=1
+    handler offered 2 successors; picking #0 (advance)
+  [11] deliver ACCEPT(n=1, v1) s1->s1 sess=1
+    s1 accepted (n=1, v1)
+  [12] deliver ACCEPT(n=1, v1) s1->s2 sess=1
+    s2 accepted (n=1, v1)
+  [13] deliver ACCEPT(n=1, v2) s2->s2 sess=1
+    s2 accepted (n=1, v2)
+  [14] deliver ACCEPT(n=1, v2) s2->s3 sess=1
+    s3 accepted (n=1, v2)
+    !! Q2a violated at step 14: both values chosen: v1 accepted by a majority at n=1, v2 at n=1 (same proposal number)
+  [15] deliver ACCEPTED(ok=1 n_p=1) s1->s1 sess=1
+  [16] deliver ACCEPTED(ok=1 n_p=1) s2->s1 sess=1
+    handler offered 2 successors; picking #0 (advance)
+    !! Q5b(current-state reading) violated at step 16: s1 sent DECIDE(v1) in round b=1 while only 1 acceptor(s) currently hold (b,v1)
+    s1 emits DECIDE(v1) for round n=1
+  [17] deliver ACCEPTED(ok=1 n_p=1) s2->s2 sess=1
+  [18] deliver ACCEPTED(ok=1 n_p=1) s3->s2 sess=1
+    handler offered 2 successors; picking #0 (advance)
+    s2 emits DECIDE(v2) for round n=1
+  [19] deliver DECIDE(v2) s2->s3 sess=1
+    s3 learns v2
+  s3 agreed=v2
+  [20] deliver DECIDE(v1) s1->s3 sess=1
+    !! Q4 violated at step 20: s3 agreed_value changed from v2 to v1
+    s3 learns v1
+  s3 agreed=v1
+  VIOLATION Q2a: both values chosen: v1 accepted by a majority at n=1, v2 at n=1 (same proposal number)
+  VIOLATION Q4: s3 agreed_value changed from v2 to v1
+  VIOLATION Q5b(current-state reading): s1 sent DECIDE(v1) in round b=1 while only 1 acceptor(s) currently hold (b,v1)
+RESULT H3: Q4 VIOLATED

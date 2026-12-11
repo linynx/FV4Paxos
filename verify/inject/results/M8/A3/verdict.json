@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "A3",
+  "reviewer": "claude",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H2 (Q7), t_successor_stall 1000: on the third Promise, A3 returns an extra waiting successor, allowing s1 to stay in prepare with response_count=3 and an empty pool. C1 returns only the advancing successor, enters accept, and queues three Accept requests. The witness exits 0 on A3 and 1 on C1. A separate one-round replay has the same exit codes and isolates the first stall assertion from the long-run harness limit.",
+  "detections": 1,
+  "population": 14,
+  "wall_s": 415.19,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "One ATTRIBUTABLE and thirteen BASELINE hypotheses. All four reviewer-confirmed hypotheses reproduced on A3. Both sides completed all 300,000 random runs. Two of the report's nine bounded-exhaustive configurations were run per tree, including its worked example. No test adaptation was needed. The 1,000-round C1 stall replay exceeded the harness acceptance-history capacity and raised a spurious Q5b alarm after the decisive first-round difference. wall_s sums wall time from the 30 successful build invocations and 34 sequential test invocations."
+}

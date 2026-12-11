@@ -1,0 +1,15 @@
+{
+ "fingerprint": "8cb911ad12785a4b936afc4ba96af6c18df8feb6f1ca9f34c067d4bc2a395ed9",
+ "rec": {
+  "name": "scenario S1b",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 170.32,
+  "log": "verify/inject/results/M6/B4/scn_S1b.log",
+  "run_capped": "finished",
+  "capped_wall_s": 170.2,
+  "peak_mb": 2345,
+  "queue_wait_s": 0.1
+ },
+ "run": "capped"
+}

@@ -1,0 +1,24 @@
+--- verify/spin/paxos.pml	2026-11-26 00:02:55
++++ verify/inject/spin_codex/C2/paxos.pml	2026-12-10 18:31:51
+@@ -420,6 +420,11 @@
+ /* ---------- timer: server.go TriggerTimer -> StartPropose ---------- */
+ inline timer(t) {
+ 	printf("X|"); DUMPG; printf("|"); p_node(t); printf("|T|0|");
++#ifdef FAULT_C2
++	if
++	:: agreed[t] != NIL -> skip  /* TriggerTimer returns an unchanged copy and sends nothing. */
++	:: else ->
++#endif
+ 	assert(INITV(t) != NIL && n_p[t] < 15 && sid[t] < 15);
+ 	pN[t] = n_p[t] + 1;           /* newN := server.n_p + 1 (no node id) */
+ 	sid[t] = sid[t] + 1;
+@@ -430,6 +435,9 @@
+ 	h_x = MK(T_PREQ, t, 0, sid[t], pN[t], 0, 0, 0, 0); send();
+ 	h_x = MK(T_PREQ, t, 1, sid[t], pN[t], 0, 0, 0, 0); send();
+ 	h_x = MK(T_PREQ, t, 2, sid[t], pN[t], 0, 0, 0, 0); send();
++#ifdef FAULT_C2
++	fi;
++#endif
+ #ifdef BUDGET0
+ 	left[t] = left[t] - 1;
+ #endif

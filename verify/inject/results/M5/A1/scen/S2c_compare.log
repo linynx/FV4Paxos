@@ -1,0 +1,31 @@
+MISMATCH 1 of A1:S2c (REC 84): go_successors=1 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=1
+  STATE me=2 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true
+  EVENT MSG DRQ s1 s3 1 s:v1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=2 np=1 na=0 va=s:v1 agreed=s:v1 n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true
+  GO [0] OUT 0
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=2 np=1 na=0 va=nil agreed=s:v1 n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true
+  C  [0] OUT 0
+MISMATCH 2 of A1:S2c (REC 115): go_successors=1 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=1
+  STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  EVENT MSG DRQ s1 s1 1 s:v1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=0 np=1 na=0 va=s:v1 agreed=s:v1 n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  GO [0] OUT 0
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=0 np=1 na=0 va=nil agreed=s:v1 n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  C  [0] OUT 0
+MISMATCH 3 of A1:S2c (REC 174): go_successors=1 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=1
+  STATE me=1 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v2 success=0 responses=0 bits=000 session=1 initial=s:v2 timer=true
+  EVENT MSG DRQ s1 s2 1 s:v1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=1 np=1 na=0 va=s:v1 agreed=s:v1 n=1 phase=propose max=0 value=s:v2 success=0 responses=0 bits=000 session=1 initial=s:v2 timer=true
+  GO [0] OUT 0
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=1 np=1 na=0 va=nil agreed=s:v1 n=1 phase=propose max=0 value=s:v2 success=0 responses=0 bits=000 session=1 initial=s:v2 timer=true
+  C  [0] OUT 0
+COMPARE label=A1:S2c records=13384 input_lines_equal=13384 c_status_ok=13384 set_equal=13088 ordered_equal=13088 multiset_equal=13088 nil_flag_equal=13384 mismatching_records=296
+COMPARE_DIRECTIONS label=A1:S2c go_successors_missing_in_c=296 (in 296 records) c_successors_missing_in_go=296 (in 296 records)
+COMPARE_TOTALS label=A1:S2c go_successors=14104 c_successors=14104 go_two_successor_records=720 c_two_successor_records=720
+COMPARE_MISMATCH_KINDS label=A1:S2c status_not_ok=0 successor_count_differs=0 same_count_node_state_differs=296 same_count_same_node_states_outbox_differs=0 first_ids=84,115,174,203,206,207,208,211,212,213

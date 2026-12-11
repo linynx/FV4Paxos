@@ -1,0 +1,11 @@
+second promise returned 2 successors; advancing one taken
+session 1 sent: AcceptRequest s1->s2 sess=1 n=1 value=v1
+s1 acceptor n_p is still 0 (its own ProposeRequest is still in the pool)
+session 2 sent: ProposeRequest s1->s2 sess=2 n=1
+OBSERVED same n in two sessions of s1 with different intended values: yes
+  s1: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=1 phase=propose value=v2 succ=0 resp=3 sess=2 init=v2
+  s2: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+AcceptRequest(1, v2) produced: no
+RESULT: n reuse across sessions OBSERVED; conflicting AcceptRequest NOT produced
+exit=0

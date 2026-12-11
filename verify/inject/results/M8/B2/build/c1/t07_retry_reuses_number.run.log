@@ -1,0 +1,18 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B2/build/c1/t07_retry_reuses_number'
+pending PrepareRequest to s1: n=1 session=1
+pending PrepareRequest to s2: n=1 session=1
+pending PrepareRequest to s3: n=1 session=1
+pending PrepareRequest to s1: n=1 session=2
+pending PrepareRequest to s2: n=1 session=2
+pending PrepareRequest to s3: n=1 session=2
+session-2 promises granted: 0 of 3
+[after all messages delivered]
+  s1: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=1 phase=propose value=v1 session=2
+  s2: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+s1 proposer: phase=propose responses=3 successes=0 -> stuck until next timeout
+[after one more timeout]
+  s1: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=2 phase=decide value=v1 session=3
+  s2: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+{"log": "c1/t07_retry_reuses_number.run.log", "exit": 0, "wall_s": 0.071, "peak_rss_bytes": 18300928}

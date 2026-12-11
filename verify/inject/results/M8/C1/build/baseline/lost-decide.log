@@ -1,0 +1,1 @@
+Assertion failed: (proposer(net, S1)->phase == PAXOS_PHASE_PROPOSE), function pair_prepares, file progress.c, line 29.

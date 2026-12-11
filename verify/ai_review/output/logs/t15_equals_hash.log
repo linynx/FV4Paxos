@@ -1,0 +1,8 @@
+s2 before DecideRequest: agreed=nil v_a=v1 n_a=1
+s2 after  DecideRequest: agreed=v1 v_a=v1 n_a=1
+paxos_server_equals(before, after) = 1 ; hashes 08b408fc7034af82 vs ddfc5000bbb59fb4
+s1 after 1 timer: n=1 session=1; after 2 timers: n=1 session=2; equals=1; hashes equal=0
+same session-1 promise delivered to both: success_count 1 vs 0
+ProposeResponse n_p=1 vs n_p=9: equals=1 hashes equal=0
+RESULT: equals ignores agreed_value: OBSERVED; equals ignores session_id: OBSERVED
+exit=0

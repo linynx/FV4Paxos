@@ -1,0 +1,5 @@
+$ timeout 460 ./build/t_bounded_exhaustive 120 3 0 0 0 24 400 1
+init s1=v1 s2=v2 s3=nil timers<=3 dups<=0 drops<=0 commands<=0
+distinct states=6881280 transitions=48403842 max depth=42 pool overflows=0 ignored replies removed=14262899 (reduction on)
+RESULT: INCOMPLETE (state table or CPU-time limit reached); no violation in the explored part
+exit=3

@@ -1,0 +1,9 @@
+init single v1
+timer 0 0 0
+deliver 1 0 0 0
+deliver 2 1 0 0
+deliver 3 2 0 0
+deliver 4 3 0 0
+deliver 5 4 0 0
+
+# A four-node majority is three. A second positive response cannot advance.

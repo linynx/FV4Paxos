@@ -1,0 +1,55 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A3/build/reviewed/t_overflow_boundary'
+  timer s1
+      send Prepare s1->s1 n=9223372036854775807 sess=-9223372036854775808
+      send Prepare s1->s2 n=9223372036854775807 sess=-9223372036854775808
+      send Prepare s1->s3 n=9223372036854775807 sess=-9223372036854775808
+  ok   : ballot INT64_MAX, session id wrapped to INT64_MIN without UB
+  deliver Prepare s1->s1 n=9223372036854775807 sess=-9223372036854775808
+      send Promise s1->s1 ok=1 n_p=9223372036854775806 n_a=0 v_a=nil sess=-9223372036854775808
+  deliver Prepare s1->s2 n=9223372036854775807 sess=-9223372036854775808
+      send Promise s2->s1 ok=1 n_p=9223372036854775806 n_a=0 v_a=nil sess=-9223372036854775808
+  deliver Prepare s1->s3 n=9223372036854775807 sess=-9223372036854775808
+      send Promise s3->s1 ok=1 n_p=9223372036854775806 n_a=0 v_a=nil sess=-9223372036854775808
+  deliver Promise s1->s1 ok=1 n_p=9223372036854775806 n_a=0 v_a=nil sess=-9223372036854775808
+  deliver Promise s2->s1 ok=1 n_p=9223372036854775806 n_a=0 v_a=nil sess=-9223372036854775808
+      (handler returned 2 successors, picked #0)
+      send Accept s1->s1 n=9223372036854775807 v=v1 sess=-9223372036854775808
+      send Accept s1->s2 n=9223372036854775807 v=v1 sess=-9223372036854775808
+      send Accept s1->s3 n=9223372036854775807 v=v1 sess=-9223372036854775808
+  deliver Promise s3->s1 ok=1 n_p=9223372036854775806 n_a=0 v_a=nil sess=-9223372036854775808
+  deliver Accept s1->s1 n=9223372036854775807 v=v1 sess=-9223372036854775808
+      send Accepted s1->s1 ok=1 n_p=9223372036854775807 sess=-9223372036854775808
+  deliver Accept s1->s2 n=9223372036854775807 v=v1 sess=-9223372036854775808
+      send Accepted s2->s1 ok=1 n_p=9223372036854775807 sess=-9223372036854775808
+  deliver Accept s1->s3 n=9223372036854775807 v=v1 sess=-9223372036854775808
+      send Accepted s3->s1 ok=1 n_p=9223372036854775807 sess=-9223372036854775808
+  deliver Accepted s1->s1 ok=1 n_p=9223372036854775807 sess=-9223372036854775808
+  deliver Accepted s2->s1 ok=1 n_p=9223372036854775807 sess=-9223372036854775808
+      (handler returned 2 successors, picked #0)
+      send Decide s1->s1 v=v1 sess=-9223372036854775808
+      send Decide s1->s2 v=v1 sess=-9223372036854775808
+      send Decide s1->s3 v=v1 sess=-9223372036854775808
+  deliver Accepted s3->s1 ok=1 n_p=9223372036854775807 sess=-9223372036854775808
+  deliver Decide s1->s1 v=v1 sess=-9223372036854775808
+  deliver Decide s1->s2 v=v1 sess=-9223372036854775808
+  deliver Decide s1->s3 v=v1 sess=-9223372036854775808
+  ok   : a round at ballot INT64_MAX still completes
+  timer s2
+      send Prepare s2->s1 n=-9223372036854775808 sess=1
+      send Prepare s2->s2 n=-9223372036854775808 sess=1
+      send Prepare s2->s3 n=-9223372036854775808 sess=1
+  ok   : next ballot wraps to INT64_MIN (defined, via next_int)
+  deliver Prepare s2->s1 n=-9223372036854775808 sess=1
+      send Promise s1->s2 ok=0 n_p=9223372036854775807 n_a=9223372036854775807 v_a=v1 sess=1
+  deliver Prepare s2->s2 n=-9223372036854775808 sess=1
+      send Promise s2->s2 ok=0 n_p=9223372036854775807 n_a=9223372036854775807 v_a=v1 sess=1
+  deliver Prepare s2->s3 n=-9223372036854775808 sess=1
+      send Promise s3->s2 ok=0 n_p=9223372036854775807 n_a=9223372036854775807 v_a=v1 sess=1
+  deliver Promise s1->s2 ok=0 n_p=9223372036854775807 n_a=9223372036854775807 v_a=v1 sess=1
+  deliver Promise s2->s2 ok=0 n_p=9223372036854775807 n_a=9223372036854775807 v_a=v1 sess=1
+  deliver Promise s3->s2 ok=0 n_p=9223372036854775807 n_a=9223372036854775807 v_a=v1 sess=1
+  ok   : the wrapped ballot is rejected everywhere: that proposer can never win again
+  hash at boundary = 80cbe3126b6915d2, self-equal=1
+  ok   : no safety violation recorded (none)
+RESULT: no signed overflow at INT64_MAX (UBSan clean)
+exit=0 wall=0.10s peak_rss_mib=0.2 

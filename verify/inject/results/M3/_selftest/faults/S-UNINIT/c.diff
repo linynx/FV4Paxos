@@ -1,0 +1,11 @@
+--- c1/paxos.c
++++ verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c
+@@ -68,7 +68,7 @@
+ static bool *new_responses(size_t count)
+ {
+     /* Even make([]bool, 0) is a non-nil slice. */
+-    return calloc(count == 0 ? 1 : count, sizeof(bool));
++    return malloc((count == 0 ? 1 : count) * sizeof(bool));
+ }
+ 
+ PaxosStatus paxos_new_server(PaxosServer *out, const PaxosAddress *peers,

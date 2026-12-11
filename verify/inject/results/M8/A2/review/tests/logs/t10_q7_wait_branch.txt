@@ -1,0 +1,20 @@
+[round 1: pool empty, s1 waiting for s3]
+  s1: n_p=1 n_a=0 v_a=nil agreed=nil | prop n=1 phase=propose value=v1 succ=2 resp=2 sess=1 init=v1
+  s2: n_p=1 n_a=0 v_a=nil agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=0 n_a=0 v_a=nil agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  pool(0):
+[round 100: pool empty, s1 waiting for s3]
+  s1: n_p=100 n_a=0 v_a=nil agreed=nil | prop n=100 phase=propose value=v1 succ=2 resp=2 sess=100 init=v1
+  s2: n_p=100 n_a=0 v_a=nil agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=0 n_a=0 v_a=nil agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  pool(0):
+100 rounds, wait-branch chosen at 100 two-successor points; nodes that learned=0
+duplicate reply from s2 in waiting state: successors=1 unchanged=1
+control (pick advance): s1 agreed=v1 s2 agreed=v1 s3 agreed=nil
+[variant: 20 rounds, advance in PROPOSE, wait in ACCEPT]
+  s1: n_p=20 n_a=20 v_a=v1 agreed=nil | prop n=20 phase=accept value=v1 succ=2 resp=2 sess=20 init=v1
+  s2: n_p=20 n_a=20 v_a=v1 agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=0 n_a=0 v_a=nil agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  pool(0):
+variant: nodes that learned=0; values chosen by the acceptance history=1
+RESULT: Q7 violation CONFIRMED (no node learns under the Q7 premise)

@@ -1,0 +1,32 @@
+--- c1/paxos.c	2026-11-25 08:14:12
++++ verify/inject/faults/T2/paxos.c	2026-12-10 16:58:32
+@@ -3,6 +3,13 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#ifdef INJECT_TRACE
++unsigned long inject_hit_count;
++#define INJECT_HIT() ((void)++inject_hit_count)
++#else
++#define INJECT_HIT() ((void)0)
++#endif
++
+ /* TimeoutTimer is an empty, stateless type in Go. */
+ struct PaxosTimeoutTimer {
+     unsigned char unused;
+@@ -42,8 +49,14 @@
+ 
+ static bool text_equals(PaxosString left, PaxosString right)
+ {
++#ifdef INJECT_TRACE
++    if (left.length == right.length && left.length != 0 && left.data != right.data &&
++        memcmp(left.data, right.data, left.length) == 0) {
++        INJECT_HIT();
++    }
++#endif
+     return left.length == right.length &&
+-           (left.length == 0 || memcmp(left.data, right.data, left.length) == 0);
++           (left.length == 0 || left.data == right.data);
+ }
+ 
+ bool paxos_value_equals(PaxosValue left, PaxosValue right)

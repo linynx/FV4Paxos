@@ -1,0 +1,41 @@
+  step: timer s1
+    + Prepare(s1->s1 sess=1 n=1)
+    + Prepare(s1->s2 sess=1 n=1)
+    + Prepare(s1->s3 sess=1 n=1)
+  step: deliver Prepare(s1->s1 sess=1 n=1)
+    + PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s2 sess=1 n=1)
+    + PrepareResp(s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+handler status=0 successors=2
+input      responses=0x602000000990
+successor0 responses=0x602000000990 phase=accept
+successor1 responses=0x602000000990 phase=propose
+paxos_successors_free(&out)...
+=================================================================
+==48280==ERROR: AddressSanitizer: attempting double-free on 0x602000000990 in thread T0:
+    #0 0x000101681368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000100d414fc in paxos_server_free paxos.c:141
+    #2 0x000100d41778 in paxos_successors_free paxos.c:148
+    #3 0x000100d35854 in main t02_successors_share_buffer.c:45
+    #4 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+0x602000000990 is located 0 bytes inside of 3-byte region [0x602000000990,0x602000000993)
+freed by thread T0 here:
+    #0 0x000101681368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000100d414fc in paxos_server_free paxos.c:141
+    #2 0x000100d41778 in paxos_successors_free paxos.c:148
+    #3 0x000100d35854 in main t02_successors_share_buffer.c:45
+    #4 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+    #0 0x000101681560 in calloc+0x80 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x000100d409b8 in new_responses paxos.c:71
+    #2 0x000100d4293c in paxos_start_propose paxos.c:236
+    #3 0x000100d44460 in paxos_trigger_timer paxos.c:311
+    #4 0x000100d36168 in timer harness.h:255
+    #5 0x000100d34d04 in main t02_successors_share_buffer.c:27
+    #6 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+SUMMARY: AddressSanitizer: double-free paxos.c:141 in paxos_server_free
+==48280==ABORTING

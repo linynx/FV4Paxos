@@ -1,0 +1,8 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B2/build/reviewed/t09_nil_proposer_stutter'
+all-nil system, s1 timer: successors=1 is_nil=0 outbox=0 equal_to_current=1 same_hash=1
+all-nil system, s2 timer: successors=1 is_nil=0 outbox=0 equal_to_current=1 same_hash=1
+all-nil system, s3 timer: successors=1 is_nil=0 outbox=0 equal_to_current=1 same_hash=1
+after send_command(s1, nil): messages sent=0 initial_value=nil
+after 5 timer rounds of s1: pending=0 s1.agreed=nil s1.n_p=0
+counters: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=0 decides=0
+{"log": "reviewed/t09_nil_proposer_stutter.run.log", "exit": 0, "wall_s": 0.073, "peak_rss_bytes": 17940480}

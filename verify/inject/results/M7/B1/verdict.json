@@ -1,0 +1,15 @@
+{
+  "method": "M7",
+  "variant": "B1",
+  "outcome": "INEXP",
+  "activated": null,
+  "activation_detail": "The B1 marker requires a current-session AcceptResponse in the accept phase from a peer whose response bit is already set. The M7 scheduler permits only consuming delivery and timers as protocol events. One AcceptRequest per peer per proposer session can produce at most one AcceptResponse from that peer. The S1a duplicate event is outside this abstraction.",
+  "evidence_kind": "none",
+  "evidence": "Static evidence: verify/spin/RESULTS.md section 7 item 7 excludes duplication. In verify/spin/paxos.pml, deliver removes the selected message (445-448), entering accept sends one request per peer (507-512), and handling each request emits one reply (458-476). The removed guard in verify/inject/faults/B1/go.diff can therefore change behavior only outside the modeled scheduler.",
+  "detections": 0,
+  "population": 0,
+  "wall_s": 0.0,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "Expressibility decided by source inspection. No activation measurement, Go export, conformance comparison, pan execution, or trail replay was performed. Wall time and population count verifier executions. Claude's partial artifacts were not used as execution evidence."
+}

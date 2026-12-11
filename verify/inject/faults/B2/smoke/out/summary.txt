@@ -1,0 +1,17 @@
+date: 2026-12-10T22:00:59Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+fixture: tests/scenarios.txt sha256=bffea794b031d45f
+B2 paxos.c sha256=2f0699c9ecd25a2e server.go sha256=bc2ec74a7da63635
+C BASE vs Go BASE: go_lines=642 c_lines=642 IDENTICAL sanitizer=CLEAN
+C B2 vs Go B2: go_lines=642 c_lines=642 IDENTICAL sanitizer=CLEAN
+Go B2 vs Go BASE (fault effect on Go): DIFFER(first_line=621)
+C B2 vs C BASE (fault effect on C): DIFFER(first_line=621)
+Go B2 marker (all six cases, one process): FIRED
+C B2 traced build (all six cases): rc=0 marker_hits=1
+  case bfs1: GoB2_vs_CB2 IDENTICAL GoB2_vs_GoBASE IDENTICAL CB2_vs_CBASE IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case basic2: GoB2_vs_CB2 IDENTICAL GoB2_vs_GoBASE IDENTICAL CB2_vs_CBASE IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case retries: GoB2_vs_CB2 IDENTICAL GoB2_vs_GoBASE IDENTICAL CB2_vs_CBASE IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case single: GoB2_vs_CB2 IDENTICAL GoB2_vs_GoBASE IDENTICAL CB2_vs_CBASE IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case even: GoB2_vs_CB2 IDENTICAL GoB2_vs_GoBASE IDENTICAL CB2_vs_CBASE IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case adopt: GoB2_vs_CB2 IDENTICAL GoB2_vs_GoBASE DIFFER(first_line=79) CB2_vs_CBASE DIFFER(first_line=79) c_marker_hits=1 go_marker=FIRED

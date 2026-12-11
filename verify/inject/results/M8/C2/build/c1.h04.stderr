@@ -1,0 +1,2 @@
+Assertion failed: (s.pending_count == 0), function validity_and_stability, file h04.c, line 47.
+0.07s wall, 17328 KiB max RSS

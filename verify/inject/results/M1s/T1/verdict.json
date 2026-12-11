@@ -1,0 +1,15 @@
+{
+  "method": "M1s",
+  "variant": "T1",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker (INJECT_HIT, built with -DINJECT_TRACE) fired on 5072 of 5123 inputs; first retained:1",
+  "evidence_kind": "sanitizer",
+  "evidence": "input retained:1 (global index 0), step 0: AddressSanitizer double-free; symbolized rerun: ERROR: AddressSanitizer: attempting double-free on 0x602000000930 in thread T0: | #0 free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368) | #1 paxos_server_free paxos.c:151 | #2 install_successor schedule.c:126 | #3 paxos_schedule_step schedule.c:180 | #4 LLVMFuzzerTestOneInput snapshot_target.c:169 | #5 main replay_main.c:221 | freed by: | #0 free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368) | #1 paxos_start_propose paxos.c:261 | #2 paxos_trigger_timer paxos.c:321",
+  "detections": 5072,
+  "population": 5123,
+  "wall_s": 89.38,
+  "peak_mb": 41.0,
+  "dnf_runs": [],
+  "notes": "Target replay/snapshot_target.c; variant verify/inject/faults/T1/paxos.c compiled against c1/paxos.h; 5123 inputs (retained 1,027 + random 4,096) replayed in 5072 process(es). Crashing inputs by set: retained 1004, random 4068; by kind: AddressSanitizer double-free x3192; AddressSanitizer heap-use-after-free x1880. Snapshots taken: 20559 (one per node before each step, read after it, then freed). Inputs on which the marker fired and that crashed: 5072. Build 0.3 s; capped replay wall 89.0 s (run_capped, 8 GB / 600 s); queued 0.3 s for the run_capped lock (not in wall_s). LeakSanitizer is not supported on this platform, so leaks are not observed."
+}

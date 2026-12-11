@@ -1,0 +1,13 @@
+memory reserved: 417.6 MB (states 3000000 x 120 B, table 8388608)
+bfs init=1-- timers=200 cmds=0: states=3000000 expanded=1634806 transitions=28445712 messages=72 complete=no
+all states reachable in <= 18 steps were generated and checked; states at depth < 18 fully expanded
+states where all 3 nodes decided: 25894
+  Q2a violations: 0
+  Q2b violations: 0
+  Q3 violations: 0
+  Q4 violations: 0
+  Q5a violations: 0
+  Q5b violations: 0
+  Q6 violations: 0
+  range violations: 0
+RESULT: no violation

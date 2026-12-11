@@ -1,0 +1,7 @@
+command [./reviewed/h15_decide_loss]
+  A: after 20 s1 rounds with s3 isolated: agreed s1=v1 s2=v1 s3=nil, DecideResp ever handled: no
+  B: after one more s1 round with s3 reconnected: s3=v1
+[H15] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=v1 s2=v1 s3=v1
+RESULT: confirmed (minority node does not learn until it is reachable again; recovers by retry)
+wall_s=0.077 sampled_group_rss_bytes=32768 child_maxrss_bytes=17842176
+exit=0

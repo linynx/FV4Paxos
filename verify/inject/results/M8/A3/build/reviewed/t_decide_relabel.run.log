@@ -1,0 +1,104 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A3/build/reviewed/t_decide_relabel'
+  timer s1
+      send Prepare s1->s1 n=1 sess=1
+      send Prepare s1->s2 n=1 sess=1
+      send Prepare s1->s3 n=1 sess=1
+  deliver Prepare s1->s1 n=1 sess=1
+      send Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s3 n=1 sess=1
+      send Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s2 n=1 sess=1
+      send Promise s2->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+      (handler returned 2 successors, picked #0)
+      send Accept s1->s1 n=1 v=v1 sess=1
+      send Accept s1->s2 n=1 v=v1 sess=1
+      send Accept s1->s3 n=1 v=v1 sess=1
+  deliver Accept s1->s3 n=1 v=v1 sess=1
+      send Accepted s3->s1 ok=1 n_p=1 sess=1
+  drop Accept s1->s2 n=1 v=v1 sess=1
+  timer s2
+      send Prepare s2->s1 n=2 sess=1
+      send Prepare s2->s2 n=2 sess=1
+      send Prepare s2->s3 n=2 sess=1
+  deliver Prepare s2->s2 n=2 sess=1
+      send Promise s2->s2 ok=1 n_p=1 n_a=0 v_a=nil sess=1
+  deliver Prepare s2->s1 n=2 sess=1
+      send Promise s1->s2 ok=1 n_p=1 n_a=0 v_a=nil sess=1
+  deliver Promise s2->s2 ok=1 n_p=1 n_a=0 v_a=nil sess=1
+  deliver Promise s1->s2 ok=1 n_p=1 n_a=0 v_a=nil sess=1
+      (handler returned 2 successors, picked #0)
+      send Accept s2->s1 n=2 v=v2 sess=1
+      send Accept s2->s2 n=2 v=v2 sess=1
+      send Accept s2->s3 n=2 v=v2 sess=1
+  deliver Accept s2->s1 n=2 v=v2 sess=1
+      send Accepted s1->s2 ok=1 n_p=2 sess=1
+  deliver Accept s2->s2 n=2 v=v2 sess=1
+      send Accepted s2->s2 ok=1 n_p=2 sess=1
+  deliver Accepted s1->s2 ok=1 n_p=2 sess=1
+  deliver Accepted s2->s2 ok=1 n_p=2 sess=1
+      (handler returned 2 successors, picked #0)
+      send Decide s2->s1 v=v2 sess=1
+      send Decide s2->s2 v=v2 sess=1
+      send Decide s2->s3 v=v2 sess=1
+  deliver Accept s1->s1 n=1 v=v1 sess=1
+      send Accepted s1->s1 ok=0 n_p=2 sess=1
+  ok   : v2 is chosen at ballot 2 by {s1,s2}
+  before Decide at s3: n_a=1 v_a=v1
+  deliver Decide s2->s3 v=v2 sess=1
+  after  Decide at s3: n_a=1 v_a=v2
+  ok   : s3 now reports (n_a=1, v_a=v2), a pair no AcceptRequest ever carried [behaviour confirmed]
+  timer s1
+      send Prepare s1->s1 n=3 sess=2
+      send Prepare s1->s2 n=3 sess=2
+      send Prepare s1->s3 n=3 sess=2
+  deliver Prepare s1->s3 n=3 sess=2
+      send Promise s3->s1 ok=1 n_p=1 n_a=1 v_a=v2 sess=2
+  deliver Prepare s1->s1 n=3 sess=2
+      send Promise s1->s1 ok=1 n_p=2 n_a=2 v_a=v2 sess=2
+  deliver Promise s3->s1 ok=1 n_p=1 n_a=1 v_a=v2 sess=2
+  deliver Promise s1->s1 ok=1 n_p=2 n_a=2 v_a=v2 sess=2
+      (handler returned 2 successors, picked #0)
+      send Accept s1->s1 n=3 v=v2 sess=2
+      send Accept s1->s2 n=3 v=v2 sess=2
+      send Accept s1->s3 n=3 v=v2 sess=2
+  ok   : s1 (ballot 3) adopts v2, the chosen value, not its own v1
+  deliver Promise s2->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Accepted s3->s1 ok=1 n_p=1 sess=1
+  deliver Prepare s2->s3 n=2 sess=1
+      send Promise s3->s2 ok=0 n_p=3 n_a=1 v_a=v2 sess=1
+  deliver Accept s2->s3 n=2 v=v2 sess=1
+      send Accepted s3->s2 ok=0 n_p=3 sess=1
+  deliver Decide s2->s1 v=v2 sess=1
+  deliver Decide s2->s2 v=v2 sess=1
+  deliver Accepted s1->s1 ok=0 n_p=2 sess=1
+  deliver Prepare s1->s2 n=3 sess=2
+      send Promise s2->s1 ok=1 n_p=2 n_a=2 v_a=v2 sess=2
+  deliver Accept s1->s1 n=3 v=v2 sess=2
+      send Accepted s1->s1 ok=1 n_p=3 sess=2
+  deliver Accept s1->s2 n=3 v=v2 sess=2
+      send Accepted s2->s1 ok=1 n_p=3 sess=2
+  deliver Accept s1->s3 n=3 v=v2 sess=2
+      send Accepted s3->s1 ok=1 n_p=3 sess=2
+  deliver Promise s3->s2 ok=0 n_p=3 n_a=1 v_a=v2 sess=1
+  deliver Accepted s3->s2 ok=0 n_p=3 sess=1
+  deliver Promise s2->s1 ok=1 n_p=2 n_a=2 v_a=v2 sess=2
+  deliver Accepted s1->s1 ok=1 n_p=3 sess=2
+  deliver Accepted s2->s1 ok=1 n_p=3 sess=2
+      (handler returned 2 successors, picked #0)
+      send Decide s1->s1 v=v2 sess=2
+      send Decide s1->s2 v=v2 sess=2
+      send Decide s1->s3 v=v2 sess=2
+  deliver Accepted s3->s1 ok=1 n_p=3 sess=2
+  deliver Decide s1->s1 v=v2 sess=2
+  deliver Decide s1->s2 v=v2 sess=2
+  deliver Decide s1->s3 v=v2 sess=2
+    s1: n_p=3 n_a=3 v_a=v2 agreed=v2 | proposer n=3 phase=decide sess=2 value=v2 init=v1 succ=0 resp=0
+    s2: n_p=3 n_a=3 v_a=v2 agreed=v2 | proposer n=2 phase=decide sess=1 value=v2 init=v2 succ=0 resp=0
+    s3: n_p=3 n_a=3 v_a=v2 agreed=v2 | proposer n=0 phase=none sess=0 value=nil init=nil succ=0 resp=0
+    pool (0):
+  ok   : every node ends with v2
+  ok   : no safety violation recorded (none)
+RESULT: v_a relabelled without n_a; no property violated
+exit=0 wall=0.10s peak_rss_mib=0.0 

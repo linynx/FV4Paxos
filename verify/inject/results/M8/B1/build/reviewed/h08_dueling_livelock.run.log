@@ -1,0 +1,10 @@
+command [./reviewed/h08_dueling_livelock] [200]
+  round 0: s1 n=1 phase=accept | n_p = 1 1 1 | accepts so far=0 pool=3
+  round 1: s3 n=2 phase=accept | n_p = 2 2 2 | accepts so far=0 pool=3
+  round 2: s1 n=3 phase=accept | n_p = 3 3 3 | accepts so far=0 pool=3
+  round 199: s3 n=200 phase=accept | n_p = 200 200 200 | accepts so far=0 pool=3
+[H8] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=nil s2=nil s3=nil
+rounds=200 accepted=0 nodes_learned=0
+RESULT: confirmed (dueling proposers livelock with reliable delivery)
+wall_s=0.102 sampled_group_rss_bytes=18219008 child_maxrss_bytes=18219008
+exit=0

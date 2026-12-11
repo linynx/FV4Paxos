@@ -1,0 +1,11 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A4/build/reviewed/h14_q8_dueling_proposers' 1000
+H14: dueling proposers, 1000 half-rounds
+  state after the last half-round:
+    s1: n_p=1000 n_a=0 v_a=nil agreed=nil | proposer n=999 phase=accept sess=500 value=v1 succ=0 resp=3 init=v1
+    s2: n_p=1000 n_a=0 v_a=nil agreed=nil | proposer n=1000 phase=accept sess=500 value=v2 succ=0 resp=0 init=v2
+    s3: n_p=1000 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    pool: 3 messages
+  accepted values ever: 0, learned: 0, repeating shape held for all half-rounds: yes
+RESULT H14: Q8 livelock DEMONSTRATED (competing proposers can retry forever, nobody learns)
+
+exit=1 wall_s=0.090

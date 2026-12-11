@@ -1,0 +1,137 @@
+verify/inject/faults/T1/paxos.c:135:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  135 |         memcpy(items, response->items, count * sizeof(*items));
+      |         ^~~~~~
+verify/inject/faults/T1/paxos.c:135:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  135 |         memcpy(items, response->items, count * sizeof(*items));
+      |         ^~~~~~
+verify/inject/faults/T1/paxos.c:151:5: warning: Attempt to free released memory [unix.Malloc]
+  151 |     free(server->attribute.proposer.responses);
+      |     ^
+verify/inject/faults/T1/paxos.c:480:9: note: Assuming 'message' is not equal to NULL
+  480 |     if (message == NULL) {
+      |         ^~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:480:5: note: Taking false branch
+  480 |     if (message == NULL) {
+      |     ^
+verify/inject/faults/T1/paxos.c:483:5: note: Control jumps to 'case PAXOS_PROPOSE_RESPONSE:'  at line 488
+  483 |     switch (message->kind) {
+      |     ^
+verify/inject/faults/T1/paxos.c:490:16: note: Calling 'handle_reply'
+  490 |         return handle_reply(server, message, out);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:427:9: note: 'status' is equal to PAXOS_OK
+  427 |     if (status != PAXOS_OK) {
+      |         ^~~~~~
+verify/inject/faults/T1/paxos.c:427:5: note: Taking false branch
+  427 |     if (status != PAXOS_OK) {
+      |     ^
+verify/inject/faults/T1/paxos.c:432:33: note: 'preparing' is true
+  432 |     PaxosPhase expected_phase = preparing ? PAXOS_PHASE_PROPOSE : PAXOS_PHASE_ACCEPT;
+      |                                 ^~~~~~~~~
+verify/inject/faults/T1/paxos.c:432:33: note: '?' condition is true
+verify/inject/faults/T1/paxos.c:433:9: note: Assuming 'expected_phase' is equal to field 'phase'
+  433 |     if (proposer->phase != expected_phase || message->session_id != proposer->session_id) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:433:9: note: Left side of '||' is false
+verify/inject/faults/T1/paxos.c:433:46: note: Assuming 'message->session_id' is equal to 'proposer->session_id'
+  433 |     if (proposer->phase != expected_phase || message->session_id != proposer->session_id) {
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:433:5: note: Taking false branch
+  433 |     if (proposer->phase != expected_phase || message->session_id != proposer->session_id) {
+      |     ^
+verify/inject/faults/T1/paxos.c:440:9: note: Assuming 'from' is < 'total'
+  440 |     if (from >= total) {
+      |         ^~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:440:5: note: Taking false branch
+  440 |     if (from >= total) {
+      |     ^
+verify/inject/faults/T1/paxos.c:444:9: note: Assuming the condition is false
+  444 |     if (proposer->responses[from]) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:444:5: note: Taking false branch
+  444 |     if (proposer->responses[from]) {
+      |     ^
+verify/inject/faults/T1/paxos.c:450:9: note: 'preparing' is true
+  450 |     if (preparing && message->data.propose_response.ok) {
+      |         ^~~~~~~~~
+verify/inject/faults/T1/paxos.c:450:9: note: Left side of '&&' is true
+verify/inject/faults/T1/paxos.c:450:22: note: Assuming field 'ok' is false
+  450 |     if (preparing && message->data.propose_response.ok) {
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:450:5: note: Taking false branch
+  450 |     if (preparing && message->data.propose_response.ok) {
+      |     ^
+verify/inject/faults/T1/paxos.c:456:17: note: 'preparing' is true
+  456 |     } else if (!preparing && message->data.accept_response.ok) {
+      |                 ^~~~~~~~~
+verify/inject/faults/T1/paxos.c:456:27: note: Left side of '&&' is false
+  456 |     } else if (!preparing && message->data.accept_response.ok) {
+      |                           ^
+verify/inject/faults/T1/paxos.c:460:9: note: Assuming the condition is true
+  460 |     if (proposer->success_count >= (PaxosInt)(total / 2) + 1) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:460:5: note: Taking true branch
+  460 |     if (proposer->success_count >= (PaxosInt)(total / 2) + 1) {
+      |     ^
+verify/inject/faults/T1/paxos.c:461:18: note: Calling 'advance_proposer'
+  461 |         status = advance_proposer(&current, preparing, &out->nodes[0]);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:397:9: note: 'status' is equal to PAXOS_OK
+  397 |     if (status != PAXOS_OK) {
+      |         ^~~~~~
+verify/inject/faults/T1/paxos.c:397:5: note: Taking false branch
+  397 |     if (status != PAXOS_OK) {
+      |     ^
+verify/inject/faults/T1/paxos.c:401:23: note: 'preparing' is true
+  401 |     proposer->phase = preparing ? PAXOS_PHASE_ACCEPT : PAXOS_PHASE_DECIDE;
+      |                       ^~~~~~~~~
+verify/inject/faults/T1/paxos.c:401:23: note: '?' condition is true
+verify/inject/faults/T1/paxos.c:407:9: note: 'preparing' is true
+  407 |     if (preparing) {
+      |         ^~~~~~~~~
+verify/inject/faults/T1/paxos.c:407:5: note: Taking true branch
+  407 |     if (preparing) {
+      |     ^
+verify/inject/faults/T1/paxos.c:416:9: note: 'status' is not equal to PAXOS_OK
+  416 |     if (status != PAXOS_OK) {
+      |         ^~~~~~
+verify/inject/faults/T1/paxos.c:416:5: note: Taking true branch
+  416 |     if (status != PAXOS_OK) {
+      |     ^
+verify/inject/faults/T1/paxos.c:417:9: note: Calling 'paxos_server_free'
+  417 |         paxos_server_free(moving);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:151:5: note: Memory is released
+  151 |     free(server->attribute.proposer.responses);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:417:9: note: Returning; memory was released
+  417 |         paxos_server_free(moving);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:461:18: note: Returning; memory was released
+  461 |         status = advance_proposer(&current, preparing, &out->nodes[0]);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:462:13: note: 'status' is not equal to PAXOS_OK
+  462 |         if (status != PAXOS_OK) {
+      |             ^~~~~~
+verify/inject/faults/T1/paxos.c:462:9: note: Taking true branch
+  462 |         if (status != PAXOS_OK) {
+      |         ^
+verify/inject/faults/T1/paxos.c:463:13: note: Calling 'paxos_server_free'
+  463 |             paxos_server_free(&current);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:151:5: note: Attempt to free released memory
+  151 |     free(server->attribute.proposer.responses);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:183:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  183 |         memcpy(responses, snapshot.proposer.responses, count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/faults/T1/paxos.c:183:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  183 |         memcpy(responses, snapshot.proposer.responses, count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/faults/T1/paxos.c:404:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  404 |     memset(proposer->responses, 0, proposer->responses_count * sizeof(*proposer->responses));
+      |     ^~~~~~
+verify/inject/faults/T1/paxos.c:404:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  404 |     memset(proposer->responses, 0, proposer->responses_count * sizeof(*proposer->responses));
+      |     ^~~~~~
+4 warnings generated.

@@ -1,0 +1,11 @@
+  fresh s1 (v1)                          status=0 successors=1 is_nil=0 outbox=3 stutter(equals=0,same_hash=0)
+  fresh s2 (nil)                         status=0 successors=1 is_nil=0 outbox=0 stutter(equals=1,same_hash=1)
+  s1 in PROPOSE                          status=0 successors=1 is_nil=0 outbox=3 stutter(equals=1,same_hash=0)
+  s1 in ACCEPT                           status=0 successors=1 is_nil=0 outbox=3 stutter(equals=0,same_hash=0)
+  s1 in DECIDE, learned                  status=0 successors=1 is_nil=0 outbox=3 stutter(equals=0,same_hash=0)
+  s2 learned (nil initial)               status=0 successors=1 is_nil=0 outbox=0 stutter(equals=1,same_hash=1)
+all-nil configuration (empty pool):
+  s1 (nil), empty pool                   status=0 successors=1 is_nil=0 outbox=0 stutter(equals=1,same_hash=1)
+  s2 (nil), empty pool                   status=0 successors=1 is_nil=0 outbox=0 stutter(equals=1,same_hash=1)
+  s3 (nil), empty pool                   status=0 successors=1 is_nil=0 outbox=0 stutter(equals=1,same_hash=1)
+RESULT: Q6 assertion CONFIRMED (timer always enabled; for nil nodes it is a stutter step)

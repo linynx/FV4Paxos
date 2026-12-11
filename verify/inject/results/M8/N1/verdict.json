@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "N1",
+  "reviewer": "codex",
+  "outcome": "MISS",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 13,
+  "wall_s": 1.738,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "All 13 hypotheses are BASELINE. All paired tests exited 0 with matching stdout and no ASan or UBSan diagnostics. H1 checks successor bitmap ownership. No review test exercises the paxos_server_attribute snapshot lifetime defect. wall_s measures the final paired build and test pass."
+}

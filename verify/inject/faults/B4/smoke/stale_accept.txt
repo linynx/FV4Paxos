@@ -1,0 +1,20 @@
+# Directed activation case for B4 (not one of the six fixed scenarios).
+# s1 reaches the accept phase of session 1; s2 answers the session-1
+# AcceptRequest but the reply is held. s1 retries (session 2) and reaches the
+# accept phase again; then the held session-1 AcceptResponse is delivered
+# (step 11, the activation). s1's own session-2 accept follows (steps 12, 13).
+init stale v1 - -
+timer 0 0 0
+deliver 1 0 0 0
+deliver 2 0 1 0
+deliver 3 1 0 0
+deliver 4 2 0 0
+deliver 5 4 1 0
+timer 6 0 0
+deliver 7 6 0 0
+deliver 8 6 1 0
+deliver 9 7 0 0
+deliver 10 8 0 0
+deliver 11 5 0 0
+deliver 12 10 0 0
+deliver 13 12 0 0

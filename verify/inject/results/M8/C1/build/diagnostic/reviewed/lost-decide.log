@@ -1,0 +1,3 @@
+advance to Accept on the third reply with 3 queued requests
+advance to Decide on the third reply with 3 queued requests
+s3 accepted v1, missed its Decide, and remained undecided through 6 retries.

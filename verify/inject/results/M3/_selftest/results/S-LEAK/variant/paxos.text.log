@@ -1,0 +1,77 @@
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:108:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  108 |         memcpy(responses, copy.proposer.responses, original_count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:108:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  108 |         memcpy(responses, copy.proposer.responses, original_count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:134:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  134 |         memcpy(items, response->items, count * sizeof(*items));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:134:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  134 |         memcpy(items, response->items, count * sizeof(*items));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:182:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  182 |         memcpy(responses, snapshot.proposer.responses, count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:182:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  182 |         memcpy(responses, snapshot.proposer.responses, count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:256:16: warning: Potential leak of memory pointed to by 'responses' [unix.Malloc]
+  256 |         return status;
+      |                ^
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:310:9: note: Assuming field 'timeout' is not equal to NULL
+  310 |     if (server->attribute.timeout == NULL) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:310:5: note: Taking false branch
+  310 |     if (server->attribute.timeout == NULL) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:315:9: note: 'status' is equal to PAXOS_OK
+  315 |     if (status != PAXOS_OK) {
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:315:5: note: Taking false branch
+  315 |     if (status != PAXOS_OK) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:319:14: note: Calling 'paxos_start_propose'
+  319 |     status = paxos_start_propose(&out->nodes[0]);
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:240:9: note: Assuming field 'kind' is not equal to PAXOS_VALUE_NIL
+  240 |     if (proposer->initial_value.kind == PAXOS_VALUE_NIL) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:240:5: note: Taking false branch
+  240 |     if (proposer->initial_value.kind == PAXOS_VALUE_NIL) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:245:23: note: Calling 'new_responses'
+  245 |     bool *responses = new_responses(server->attribute.peer_count);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:71:19: note: 'count' is equal to 0
+   71 |     return calloc(count == 0 ? 1 : count, sizeof(bool));
+      |                   ^~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:71:19: note: '?' condition is true
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:71:12: note: Memory is allocated
+   71 |     return calloc(count == 0 ? 1 : count, sizeof(bool));
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:245:23: note: Returned allocated memory
+  245 |     bool *responses = new_responses(server->attribute.peer_count);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:246:9: note: Assuming 'responses' is not equal to NULL
+  246 |     if (responses == NULL) {
+      |         ^~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:246:5: note: Taking false branch
+  246 |     if (responses == NULL) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:255:9: note: Assuming 'status' is equal to PAXOS_NO_MEMORY
+  255 |     if (status == PAXOS_NO_MEMORY) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:255:5: note: Taking true branch
+  255 |     if (status == PAXOS_NO_MEMORY) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:256:16: note: Potential leak of memory pointed to by 'responses'
+  256 |         return status;
+      |                ^
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:402:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  402 |     memset(proposer->responses, 0, proposer->responses_count * sizeof(*proposer->responses));
+      |     ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c:402:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  402 |     memset(proposer->responses, 0, proposer->responses_count * sizeof(*proposer->responses));
+      |     ^~~~~~
+5 warnings generated.

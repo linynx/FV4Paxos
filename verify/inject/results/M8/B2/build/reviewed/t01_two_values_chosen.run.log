@@ -1,0 +1,18 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B2/build/reviewed/t01_two_values_chosen'
+v1 chosen at n=1: 1
+[after s1 decides v1 at s1,s2 (s1's messages to s3 still pending)]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=0 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+PromiseResponse s2->s3: ok=1 n_a=1 v_a=v1
+AcceptRequest s3->s2: n=2 value=v2 (s3 proposer n_a_max=0)
+v2 chosen at n=2: 1
+[after s3 learns v2]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=2 n_a=2 v_a=v2 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=2 n_a=2 v_a=v2 agreed=v2 | proposer n=2 phase=decide value=v2 session=2
+Q2b: s1.agreed=v1 s3.agreed=v2 -> VIOLATED
+  Q4 VIOLATION at s2: agreed_value v1 -> v2
+counters: Q2a=5 Q2b=2 Q3=0 Q4=1 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=4 decides=2
+RESULT: Q2a VIOLATED, Q2b VIOLATED, Q4 VIOLATED
+{"log": "reviewed/t01_two_values_chosen.run.log", "exit": 0, "wall_s": 0.156, "peak_rss_bytes": 18677760}

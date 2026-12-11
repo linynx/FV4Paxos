@@ -1,0 +1,3 @@
+advance to Accept with 2 successes, 2 replies and 3 queued requests
+advance to Decide with 2 successes, 2 replies and 3 queued requests
+Assertion failed: (proposer(&net, S1)->phase == PAXOS_PHASE_ACCEPT), function accept_stall, file progress.c, line 60.

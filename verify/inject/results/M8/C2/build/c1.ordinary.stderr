@@ -1,0 +1,2 @@
+Assertion failed: (s.pending_count == 0), function validity_and_stability, file ordinary.c, line 47.
+0.06s wall, 17792 KiB max RSS

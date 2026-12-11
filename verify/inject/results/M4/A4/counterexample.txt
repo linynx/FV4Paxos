@@ -1,0 +1,3 @@
+r21_mayfail / main.assertion.21
+  pre-state and input: me=0, n_p=-4860958423509913600, n_a=0, v_a=nil, agreed_value=nil, proposer.n=0, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=0, proposer.value=nil, proposer.success_count=0, proposer.response_count=0, proposer.session_id=0, proposer.initial_value=nil, bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE, msg.kind=PAXOS_PROPOSE_REQUEST, msg.from="s3", msg.to="s1", msg.session_id=0, msg.n=-4860958423509913600; handler status PAXOS_OK; violated: R21 reply.ok == (msg.n > pre n_p) (file verify/cbmc/r21_prepare.c function main line 190; byte_extract_little_endian(reply->data.propose_request, 0l, const struct).ok == grant)
+

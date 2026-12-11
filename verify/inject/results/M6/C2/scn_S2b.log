@@ -1,0 +1,67 @@
+# cwd: /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/go_original
+# env: INJECT_TRACE_FILE=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C2/act_S2b.hit M6_BASE_CLASSES=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C2/base_classes_S2b.txt M6_BASE_MAXLEARN=3 M6_BASE_MINLEARN=3 MON_SCENARIOS=S2b
+# cmd: /opt/homebrew/opt/python@3.15/bin/python3.15 /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/tools/run_capped.py --mem-gb 8 --time-s 900 -- go test -vet=off -timeout 30m -overlay /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C2/overlay_search.json ./pkg/paxos -run ^TestM6Search$ -count=1 -v
+=== RUN   TestM6Search
+MON mode=m6 monitor_quorum=2
+MON S2b scenario: init=[v1 v2 <nil>] prefix_timers=[0] any_time_timers=[0 1 0] s2_guard=true dup=0 drop=0 isolate_s3=false from_S0_terminal=false lean=true
+MON S2b/with-history progress: depth=1 states=2 edges=1 next_frontier=1 elapsed=0s peak_rss=6MB
+MON S2b/with-history progress: depth=2 states=5 edges=4 next_frontier=3 elapsed=0s peak_rss=6MB
+MON S2b/with-history progress: depth=3 states=11 edges=13 next_frontier=6 elapsed=0s peak_rss=6MB
+MON S2b/with-history progress: depth=4 states=18 edges=28 next_frontier=7 elapsed=0s peak_rss=6MB
+MON S2b/with-history progress: depth=5 states=27 edges=49 next_frontier=9 elapsed=0s peak_rss=6MB
+MON S2b/with-history progress: depth=6 states=42 edges=76 next_frontier=15 elapsed=0s peak_rss=6MB
+MON S2b/with-history progress: depth=7 states=73 edges=127 next_frontier=31 elapsed=0s peak_rss=6MB
+MON S2b/with-history progress: depth=8 states=136 edges=250 next_frontier=63 elapsed=0s peak_rss=7MB
+MON S2b/with-history progress: depth=9 states=276 edges=547 next_frontier=140 elapsed=0s peak_rss=8MB
+MON S2b/with-history progress: depth=10 states=651 edges=1359 next_frontier=375 elapsed=0s peak_rss=10MB
+MON S2b/with-history progress: depth=11 states=1599 edges=3710 next_frontier=948 elapsed=0s peak_rss=11MB
+MON S2b/with-history progress: depth=12 states=3674 edges=9762 next_frontier=2075 elapsed=0s peak_rss=15MB
+MON S2b/with-history progress: depth=13 states=7678 edges=23030 next_frontier=4004 elapsed=0s peak_rss=21MB
+MON S2b/with-history progress: depth=14 states=14820 edges=48683 next_frontier=7142 elapsed=0s peak_rss=29MB
+MON S2b/with-history progress: depth=15 states=27084 edges=94826 next_frontier=12264 elapsed=1s peak_rss=45MB
+MON S2b/with-history progress: depth=16 states=47737 edges=175444 next_frontier=20653 elapsed=1s peak_rss=71MB
+MON S2b/with-history progress: depth=17 states=81979 edges=314632 next_frontier=34242 elapsed=2s peak_rss=114MB
+MON S2b/with-history progress: depth=18 states=137948 edges=551791 next_frontier=55969 elapsed=4s peak_rss=186MB
+MON S2b/with-history progress: depth=19 states=227453 edges=948216 next_frontier=89505 elapsed=6s peak_rss=286MB
+MON S2b/with-history progress: depth=20 states=364176 edges=1588967 next_frontier=136723 elapsed=11s peak_rss=437MB
+MON S2b/with-history progress: depth=21 states=557957 edges=2563630 next_frontier=193781 elapsed=18s peak_rss=646MB
+MON S2b/with-history progress: depth=22 states=807399 edges=3918847 next_frontier=249442 elapsed=27s peak_rss=839MB
+MON S2b/with-history progress: depth=23 states=1095921 edges=5611917 next_frontier=288522 elapsed=39s peak_rss=1040MB
+MON S2b/with-history progress: depth=24 states=1392155 edges=7495527 next_frontier=296234 elapsed=52s peak_rss=1102MB
+MON S2b/with-history progress: depth=25 states=1655522 edges=9333119 next_frontier=263367 elapsed=64s peak_rss=1107MB
+MON S2b/with-history progress: depth=26 states=1850657 edges=10855351 next_frontier=195135 elapsed=74s peak_rss=1123MB
+MON S2b/with-history progress: depth=27 states=1965571 edges=11876664 next_frontier=114914 elapsed=79s peak_rss=1133MB
+MON S2b/with-history progress: depth=28 states=2016445 edges=12400377 next_frontier=50874 elapsed=82s peak_rss=1133MB
+MON S2b/with-history progress: depth=29 states=2032265 edges=12592103 next_frontier=15820 elapsed=83s peak_rss=1133MB
+MON S2b/with-history progress: depth=30 states=2035408 edges=12637954 next_frontier=3143 elapsed=83s peak_rss=1133MB
+MON S2b/with-history progress: depth=31 states=2035746 edges=12644153 next_frontier=338 elapsed=83s peak_rss=1133MB
+MON S2b/with-history progress: depth=32 states=2035759 edges=12644491 next_frontier=13 elapsed=83s peak_rss=1133MB
+MON S2b/with-history progress: depth=33 states=2035759 edges=12644491 next_frontier=0 elapsed=83s peak_rss=1133MB
+MON S2b/with-history FINISHED states=2035759 edges=12644491 max_depth=32 max_frontier=296234 max_pending=10 zero_successor_deliveries=0 time=83.28s peak_rss=1133MB mode=lean (hashed visited set only)
+MON S2b/with-history projection: protocol_states=1611357 (DIFFERS from pilot 1625356) protocol_edges=10327696 (DIFFERS from pilot 10412009) distinct_monitor_histories=1022
+MON S2b/with-history events: timer=799 deliver=12643692 duplicate=0 drop=0
+MON S2b/with-history terminal states: total=16 by_number_of_learned_nodes: 0=0 1=0 2=0 3=16
+MON S2b/with-history   terminal class x13 (first at depth 32): learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=decide,sid=1,N=2,ok=0/0 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0
+MON S2b/with-history   terminal class x1 (first at depth 17): learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=idle,sid=0,N=0,ok=0/0 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0
+MON S2b/with-history   terminal class x1 (first at depth 23): learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=0/3 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0
+MON S2b/with-history   terminal class x1 (first at depth 23): learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=1/3 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0
+MON S2b/with-history alarm_edges=0
+MON S2b/with-history ALARMS: none (Q2a Q2b Q3 Q4 Q5a Q5b accept-evidence-mismatch H1 H2 H3)
+MON S2b/with-history antecedents (edges): Q5a learn_transitions=2737734 | Q5b decide_emissions=805993 | Q4 handler_already_learned=6066244 (decide_redelivered=1539744 timer=304) | votes: accept_requests_handled=1512351 answered_ok=1037007 new_votes=1037007 answered_not_ok=475344 | H1: n_p_increased=202211 accept_request_below_promise=475344 | H2: accept_emissions=28558 of_which_ballot_already_used_by_other_sender_or_session=0 | H3: accept_emissions=28558 of_which_promise_log_had_accepted_value=28543 ok_promises_with_accepted_ballot_logged=457784 ok_promises_with_va_but_na_zero_delivered=106412
+MON S2b/with-history antecedents (states): Q2a some_value_chosen=2035674 two_values_activated=2034572 | Q2b at_least_two_nodes_learned=1304386 | W9 s1_and_s2_learned=801667
+MON S2b/with-history witness counts: W1 chosen_states=2035674 W2 learned_states=1752859 W3 two_successor_deliveries=583304 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=28543 W8a edges=0 states=0 W10 states=147708 prepare_rejected_edges=795951
+M6 SCN S2b finished=true states=2035759 edges=12644491 protocol_states=1611357 protocol_edges=10327696 max_depth=32 time=83.28s peak_rss=1133MB mode=lean
+M6 GOAL S2b goal=all3_learned goal_states=554153 s1s2_states=801667 all3_states=554153
+M6 TERMINALS S2b total=16 l0=0 l1=0 l2=0 l3=16 deficit=0 new_deficient=0 base_min_learners=3 base_max_learners=3 base_classes_loaded=true
+M6 TCLASS S2b count=13 depth=32 new_deficient=false class=learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=decide,sid=1,N=2,ok=0/0 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0
+M6 TCLASS S2b count=1 depth=17 new_deficient=false class=learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=idle,sid=0,N=0,ok=0/0 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0
+M6 TCLASS S2b count=1 depth=23 new_deficient=false class=learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=0/3 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0
+M6 TCLASS S2b count=1 depth=23 new_deficient=false class=learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=1/3 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0
+M6 ALARMS S2b edges=0 props=-
+MON S2b process peak_rss=1133MB
+M6 SCENARIO_DONE S2b peak_rss=1133MB
+--- PASS: TestM6Search (83.28s)
+PASS
+ok  	coms4113/hw5/pkg/paxos	83.363s
+run_capped: finished wall=83.6s peak_rss=1.14GB cap=8GB limit=900s
+exit=0

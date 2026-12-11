@@ -1,0 +1,10 @@
+A: after nil command: pool=3 session 1->1 value=v1 initial=nil
+[A: after drain]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | prop n=1 phase=decide value=v1 succ=0 resp=0 sess=1 init=nil
+  s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=1 n_a=1 v_a=v1 agreed=v1 | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  pool(0):
+A: nil acceptances=0, violations=0
+B: after nil command and 50 timer rounds on s1: messages produced=0, learned=0
+B: after a later command v2: s1 agreed=v2
+RESULT: Q3 hypothesis REFUTED; nil command silences the proposer (Q7 side effect) CONFIRMED

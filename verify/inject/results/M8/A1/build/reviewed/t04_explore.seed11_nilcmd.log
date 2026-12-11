@@ -1,0 +1,6 @@
+t04_explore seed=11 nilcmd=1 walks=60000 depth=300 steps=18000000 elapsed=130s
+actions: deliver=12074623 (two successors=352034) dup=1342045 drop=590898 timer=2940074 command=757000 max_pool=54
+walks with some node decided=25605, all three decided=24323
+stats: status_err=0 Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b(history)=0 Q6=0
+info: decides_sent=107257 learn_events=326713 accept_events=508294 q5b_current_state_short=1884 same_n_distinct_rounds=1395203 same_n_distinct_values=421315 cross_accepts=15793
+RESULT: no violation of Q1-Q6 checks (0 violation(s))

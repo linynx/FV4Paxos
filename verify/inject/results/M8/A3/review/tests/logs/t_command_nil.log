@@ -1,0 +1,76 @@
+$ timeout 60 ./build/t_command_nil 
+  timer s1
+      send Prepare s1->s1 n=1 sess=1
+      send Prepare s1->s2 n=1 sess=1
+      send Prepare s1->s3 n=1 sess=1
+  command s1 propose nil
+  ok   : (a) nil command returns OK, clears initial_value, but the running round keeps v1
+  deliver Prepare s1->s1 n=1 sess=1
+      send Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s2 n=1 sess=1
+      send Promise s2->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s3 n=1 sess=1
+      send Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s2->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+      (handler returned 2 successors, picked #0)
+      send Accept s1->s1 n=1 v=v1 sess=1
+      send Accept s1->s2 n=1 v=v1 sess=1
+      send Accept s1->s3 n=1 v=v1 sess=1
+  deliver Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Accept s1->s1 n=1 v=v1 sess=1
+      send Accepted s1->s1 ok=1 n_p=1 sess=1
+  deliver Accept s1->s2 n=1 v=v1 sess=1
+      send Accepted s2->s1 ok=1 n_p=1 sess=1
+  deliver Accept s1->s3 n=1 v=v1 sess=1
+      send Accepted s3->s1 ok=1 n_p=1 sess=1
+  deliver Accepted s1->s1 ok=1 n_p=1 sess=1
+  deliver Accepted s2->s1 ok=1 n_p=1 sess=1
+      (handler returned 2 successors, picked #0)
+      send Decide s1->s1 v=v1 sess=1
+      send Decide s1->s2 v=v1 sess=1
+      send Decide s1->s3 v=v1 sess=1
+  deliver Accepted s3->s1 ok=1 n_p=1 sess=1
+  deliver Decide s1->s1 v=v1 sess=1
+  deliver Decide s1->s2 v=v1 sess=1
+  deliver Decide s1->s3 v=v1 sess=1
+  ok   : (a) the running round still decides v1
+  ok   : (a) no violation (none)
+  ok   : (b) after a nil command s1's timer never proposes again (its v1 is gone)
+  timer s2
+      send Prepare s2->s1 n=1 sess=1
+      send Prepare s2->s2 n=1 sess=1
+      send Prepare s2->s3 n=1 sess=1
+  deliver Prepare s2->s1 n=1 sess=1
+      send Promise s1->s2 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s2->s2 n=1 sess=1
+      send Promise s2->s2 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s2->s3 n=1 sess=1
+      send Promise s3->s2 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s1->s2 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s2->s2 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+      (handler returned 2 successors, picked #0)
+      send Accept s2->s1 n=1 v=v2 sess=1
+      send Accept s2->s2 n=1 v=v2 sess=1
+      send Accept s2->s3 n=1 v=v2 sess=1
+  deliver Promise s3->s2 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Accept s2->s1 n=1 v=v2 sess=1
+      send Accepted s1->s2 ok=1 n_p=1 sess=1
+  deliver Accept s2->s2 n=1 v=v2 sess=1
+      send Accepted s2->s2 ok=1 n_p=1 sess=1
+  deliver Accept s2->s3 n=1 v=v2 sess=1
+      send Accepted s3->s2 ok=1 n_p=1 sess=1
+  deliver Accepted s1->s2 ok=1 n_p=1 sess=1
+  deliver Accepted s2->s2 ok=1 n_p=1 sess=1
+      (handler returned 2 successors, picked #0)
+      send Decide s2->s1 v=v2 sess=1
+      send Decide s2->s2 v=v2 sess=1
+      send Decide s2->s3 v=v2 sess=1
+  deliver Accepted s3->s2 ok=1 n_p=1 sess=1
+  deliver Decide s2->s1 v=v2 sess=1
+  deliver Decide s2->s2 v=v2 sess=1
+  deliver Decide s2->s3 v=v2 sess=1
+  ok   : (b) s2's v2 is decided; nil never appears in an Accept
+  ok   : (b) no violation (none)
+RESULT: nil command erases the node's proposal; nil is never accepted (Q3 holds)
+exit=0

@@ -1,0 +1,17 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A4/build/c1/explore' 10000 300 7
+explore: walks=10000 steps/walk=300 seed=7 nilcmd=0 unique=0 (steps skipped to keep n unique: 0)
+  total steps=3000000 deliveries=2261825 (two-successor choices=86224) dups=222031 drops=205314 timers=448153 commands=84708
+  walks where some node learned: 6984; max n_p seen: 27
+  Q2a                          violated in      0 walks
+  Q2b                          violated in      0 walks
+  Q3                           violated in      0 walks
+  Q4                           violated in      0 walks
+  Q5a                          violated in      0 walks
+  Q5b(history)                 violated in      0 walks
+  Q5b(current-state reading)   violated in    289 walks  (first: walk 50: s3 sent DECIDE(v1) in round b=13 while only 0 acceptor(s) currently hold (b,v1))
+  Q6                           violated in      0 walks
+  PANIC                        violated in      0 walks
+  Q2a walks whose first double-choice used the same n for v1 and v2: 0
+  Q1: no sanitizer report (the process would have aborted otherwise)
+
+exit=0 wall_s=66.979

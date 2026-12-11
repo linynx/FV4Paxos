@@ -1,0 +1,53 @@
+--- c1/paxos.c	2026-11-25 08:14:12
++++ verify/inject/faults/T4/paxos.c	2026-12-10 17:06:56
+@@ -2,6 +2,13 @@
+ 
+ #include <stdlib.h>
+ #include <string.h>
++
++#ifdef INJECT_TRACE
++unsigned long inject_hit_count;
++#define INJECT_HIT() ((void)++inject_hit_count)
++#else
++#define INJECT_HIT() ((void)0)
++#endif
+ 
+ /* TimeoutTimer is an empty, stateless type in Go. */
+ struct PaxosTimeoutTimer {
+@@ -242,10 +249,6 @@
+     }
+     PaxosInt new_n = next_int(server->attribute.n_p);
+     PaxosInt new_session = next_int(proposer->session_id);
+-    bool *responses = new_responses(server->attribute.peer_count);
+-    if (responses == NULL) {
+-        return PAXOS_NO_MEMORY;
+-    }
+     PaxosMessage request = {
+         .kind = PAXOS_PROPOSE_REQUEST,
+         .session_id = new_session,
+@@ -253,17 +256,21 @@
+     };
+     PaxosStatus status = broadcast(server, request);
+     if (status == PAXOS_NO_MEMORY) {
+-        free(responses);
+         return status;
+     }
+     /* Go updates the proposer even when its address lookup then panics. */
+-    free(proposer->responses);
++#ifdef INJECT_TRACE
++    for (size_t i = 0; i < proposer->responses_count; ++i) {
++        if (proposer->responses[i]) {
++            INJECT_HIT();
++            break;
++        }
++    }
++#endif
+     proposer->n = new_n;
+     proposer->phase = PAXOS_PHASE_PROPOSE;
+     proposer->success_count = 0;
+     proposer->response_count = 0;
+-    proposer->responses = responses;
+-    proposer->responses_count = server->attribute.peer_count;
+     proposer->session_id = new_session;
+     proposer->n_a_max = 0;
+     proposer->value = proposer->initial_value;

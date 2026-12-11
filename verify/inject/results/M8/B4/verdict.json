@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "B4",
+  "reviewer": "codex",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "Hypothesis 1 (Q5b), stale_certificate. Reviewed exit 0: two positive session-1 AcceptResponses caused three ballot-2 DecideRequests for v1 with zero ballot-2 acceptances. Unmodified c1 discarded the stale replies and the test received SIGABRT at the expected-broadcast assertion (line 359).",
+  "detections": 5,
+  "population": 13,
+  "wall_s": 1.99893,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "Hypothesis 1 directly detects B4. Hypotheses 2–5 reproduce downstream safety effects that depend on the same stale-reply acceptance. Eight rows are BASELINE. All nine reviewer-confirmed checks reproduced on the reviewed sources. No reviewer-confirmed safety claim reproduced on c1. The build copy changes only the header include path. Wall time covers both sequential builds and all 26 check invocations, with log collection."
+}

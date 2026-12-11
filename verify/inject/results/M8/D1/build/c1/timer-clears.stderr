@@ -1,0 +1,1 @@
+Assertion failed: (s.node[S1].attribute.agreed_value.kind == PAXOS_VALUE_NIL), function timer_clears, file safety.c, line 16.

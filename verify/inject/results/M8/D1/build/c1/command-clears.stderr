@@ -1,0 +1,1 @@
+Assertion failed: (s.node[S3].attribute.agreed_value.kind == PAXOS_VALUE_NIL), function command_clears, file safety.c, line 29.

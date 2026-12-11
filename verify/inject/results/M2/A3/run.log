@@ -1,0 +1,3 @@
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/tools/run_capped.py' --mem-gb 8 --time-s 600 -- /opt/homebrew/opt/python@3.15/bin/python3.15 '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/methods/replay/m2.py' --inner '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/A3'
+run_capped: finished wall=9.7s peak_rss=0.08GB cap=8GB limit=600s
+[exit 0, 9.8s including any wait for the lock]

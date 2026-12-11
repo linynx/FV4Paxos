@@ -1,0 +1,15 @@
+{
+  "method": "M7",
+  "variant": "C1",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "On both R52 trails, event 5 counts s1's current-session positive self-promise after s2's positive promise. s1 reaches success=responses=2 and stays in prepare with one successor and an empty outbox. The faulty Go marker fired during both replays and in all three conformance exports.",
+  "evidence_kind": "progress-loss",
+  "evidence": "R52 D+Q+W with two retries finds an acceptance cycle after a five-event prefix. Only the prepare to isolated s3 is pending. s1 and s2 have learned nothing, two retries remain, and the cycle is two Env idle steps. The weaker learn-or-exhaust goal fails on the same prefix and idle cycle. Both faulty Go handler replays passed all five steps with zero successor-state differences.",
+  "detections": 1,
+  "population": 7,
+  "wall_s": 4.7,
+  "peak_mb": 286.72,
+  "dnf_runs": [],
+  "notes": "Faulty Go conformance passed S0, S1c and S3 before all six R51 safety searches passed. The scored R52 row uses the inherited W premise with MAJ=3 and no retry fairness premise T. Both depth-24 searches found real model steps in their acceptance cycles. The weaker goal is diagnostic, so the population counts six safety scenarios and one liveness row. Resource metrics cover eleven capped pan searches and two capped Go replays. Wall excludes lock waiting, verifier compilation and direct exports. Peak is approximate sampled group RSS in MiB."
+}

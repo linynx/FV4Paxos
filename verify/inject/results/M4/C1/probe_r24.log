@@ -1,0 +1,75 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Type-checking m4_probe
+Type-checking paxos
+Type-checking r24_reply
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Dropping 30 of 78 functions (48 used)
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop memcmp.0 iteration 1 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 2 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 3 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Not unwinding loop memcmp.0 iteration 4 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop server_index.0 iteration 1 file verify/inject/faults/C1/paxos.c line 391 function server_index thread 0
+Unwinding loop memcmp.0 iteration 1 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 2 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 3 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Not unwinding loop memcmp.0 iteration 4 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop server_index.0 iteration 2 file verify/inject/faults/C1/paxos.c line 391 function server_index thread 0
+Unwinding loop memcmp.0 iteration 1 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 2 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 3 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Not unwinding loop memcmp.0 iteration 4 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop server_index.0 iteration 3 file verify/inject/faults/C1/paxos.c line 391 function server_index thread 0
+Unwinding loop memcmp.0 iteration 1 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 2 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 3 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Not unwinding loop memcmp.0 iteration 4 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Not unwinding loop server_index.0 iteration 4 file verify/inject/faults/C1/paxos.c line 391 function server_index thread 0
+Unwinding loop broadcast.0 iteration 1 file verify/inject/faults/C1/paxos.c line 236 function broadcast thread 0
+Unwinding loop broadcast.0 iteration 2 file verify/inject/faults/C1/paxos.c line 236 function broadcast thread 0
+Unwinding loop broadcast.0 iteration 3 file verify/inject/faults/C1/paxos.c line 236 function broadcast thread 0
+Not unwinding loop broadcast.0 iteration 4 file verify/inject/faults/C1/paxos.c line 236 function broadcast thread 0
+Unwinding loop paxos_successors_free.0 iteration 1 file verify/inject/faults/C1/paxos.c line 163 function paxos_successors_free thread 0
+Unwinding loop paxos_successors_free.0 iteration 2 file verify/inject/faults/C1/paxos.c line 163 function paxos_successors_free thread 0
+Unwinding loop paxos_successors_free.0 iteration 3 file verify/inject/faults/C1/paxos.c line 163 function paxos_successors_free thread 0
+Runtime Symex: 0.317949s
+size of program expression: 20737 steps
+simple slicing removed 12136 assignments
+Generated 7 VCC(s), 7 remaining after simplification
+Runtime Postprocess Equation: 0.00178854s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0417428s
+Running propositional reduction
+Runtime Post-process: 0.0222369s
+168729 variables, 257213 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.150713s
+Runtime decision procedure: 0.192699s
+Running propositional reduction
+168730 variables, 21646 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 9.7625e-05s
+Runtime decision procedure: 0.000109791s
+
+** Results:
+<builtin-library-memcmp> function memcmp
+[memcmp.unwind.0] line 25 unwinding assertion loop 0: SUCCESS
+
+verify/inject/faults/C1/paxos.c function broadcast
+[broadcast.unwind.0] line 236 unwinding assertion loop 0: SUCCESS
+
+verify/inject/faults/C1/paxos.c function server_index
+[server_index.unwind.0] line 391 unwinding assertion loop 0: SUCCESS
+
+verify/inject/methods/m4/m4_probe.c function m4_inject_probe
+[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached: FAILURE
+
+** 1 of 4 failed (2 iterations)
+VERIFICATION FAILED
+run_capped: finished wall=0.9s peak_rss=0.07GB cap=4GB limit=300s

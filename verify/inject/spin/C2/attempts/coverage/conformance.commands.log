@@ -1,0 +1,68 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-10T23:32:08Z
++ git rev-parse HEAD
+a73e7e8c679149272b3d5d1d40b487bb4389d9d7
++ git branch --show-current
+yuxuan/part-c-verify
++ go version
+go version go1.25.1 darwin/arm64
++ spin -V
+Spin Version 6.5.2 -- 6 December 2019
++ cc --version
+2026-12-10 18:32:08.326 xcodebuild[83897:23205217]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-10 18:32:08.454 xcodebuild[83897:23205214] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
++ python3 --version
+Python 3.15.2
++ uname -srm
+Darwin 27.2.0 arm64
++ shasum -a 256 verify/spin/paxos.pml verify/inject/spin_codex/C2/paxos.pml verify/inject/faults/C2/server.go
+9e19bbc99f29caea33cf151b68cb8e4f56d30c9cf30c8e0f313a6edcbd72b3d1  verify/spin/paxos.pml
+2b594b15ee443a1384f5140bca834b284e447d82a7d5d3c153d92f362232dfc2  verify/inject/spin_codex/C2/paxos.pml
+952b4084459734a4903cede4da11c1a3dd3295089b791018b403a711abe569b9  verify/inject/faults/C2/server.go
++ printf '{"Replace":{"%s/go_original/pkg/paxos/zz_equiv_s0_test.go":"%s/verify/equiv/equiv_s0_test.go","%s/go_original/pkg/paxos/zz_equiv_scen_test.go":"%s/verify/equiv/equiv_scen_test.go","%s/go_original/pkg/paxos/server.go":"%s/verify/inject/faults/C2/server.go"}}\n' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc'
++ for s in S0 S1c S3 S3r
++ EQUIV_SCENARIO=S0
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S0_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S0.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/equiv.test' -test.run '^TestEquivScenario$' -test.v
++ rg '^EQUIV_SCN .*finished=true' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S0.search.log'
+EQUIV_SCN name=S0 mode=full finished=true states=883 edges=2842 expanded=883 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2697 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=211 local_two_successors=26 local_TIMER=1 local_PRQ=27 local_PRS=106 local_ARQ=20 local_ARS=48 local_DRQ=9 node_states=45 messages=24 seconds=0.0 maxrss_mb=14
++ for s in S0 S1c S3 S3r
++ EQUIV_SCENARIO=S1c
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S1c_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S1c.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/equiv.test' -test.run '^TestEquivScenario$' -test.v
++ rg '^EQUIV_SCN .*finished=true' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S1c.search.log'
+EQUIV_SCN name=S1c mode=full finished=true states=847 edges=2746 expanded=847 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2601 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=176 local_two_successors=26 local_TIMER=1 local_PRQ=21 local_PRS=89 local_ARQ=14 local_ARS=42 local_DRQ=9 node_states=36 messages=21 seconds=0.0 maxrss_mb=14
++ for s in S0 S1c S3 S3r
++ EQUIV_SCENARIO=S3
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/equiv.test' -test.run '^TestEquivScenario$' -test.v
++ rg '^EQUIV_SCN .*finished=true' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3.search.log'
+EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6
++ for s in S0 S1c S3 S3r
++ EQUIV_SCENARIO=S3r
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3r_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3r.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/equiv.test' -test.run '^TestEquivScenario$' -test.v
++ rg '^EQUIV_SCN .*finished=true' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3r.search.log'
+EQUIV_SCN name=S3r mode=full finished=true states=1114 edges=2989 expanded=1114 frontier=0 max_depth=22 max_pending=10 terminal=19 deliveries=2766 duplicates=0 drops=0 timer_events=23 two_successor_handler_events=200 distinct_local=399 local_two_successors=25 local_TIMER=15 local_PRQ=46 local_PRS=153 local_ARQ=45 local_ARS=114 local_DRQ=26 node_states=91 messages=48 seconds=0.0 maxrss_mb=14
++ for s in S0 S1c S3 S3r
+++ printf %s S0
+++ tr '[:lower:]' '[:upper:]'
++ model_s=S0
++ name=r50_S0_dump
++ DUMP=1
++ sh verify/inject/spin_codex/C2/tools/one.sh r50_S0_dump '-DS0 -DFAULT_C2 -DDUMP' '-DSAFETY -DPRINTF' -m10000
+[r50_S0_dump] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r50_S0_dump] # exit status: 143
++ rg -q '^run_capped: finished ' verify/inject/spin_codex/C2/out/r50_S0_dump.log

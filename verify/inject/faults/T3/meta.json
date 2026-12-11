@@ -1,0 +1,16 @@
+{
+  "id": "T3",
+  "group": "translation",
+  "c_source": "verify/inject/faults/T3/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "integer semantics: next_int returns number + 1 with no wraparound at INT64_MAX (Go int wraps to MinInt64; C signed overflow is undefined). Go reference unchanged.",
+  "activation": "next_int (verify/inject/faults/T3/paxos.c:213-220) is called with number == INT64_MAX; INJECT_HIT() at paxos.c:217 fires before the addition at paxos.c:219. Call sites: paxos_start_propose (next_int(n_p) and next_int(proposer.session_id), reached from paxos_trigger_timer and paxos_send_command) and handle_reply (next_int(response_count), next_int(success_count)).",
+  "c_marker": true,
+  "go_marker": false,
+  "scored": true,
+  "target": [
+    "Q1"
+  ],
+  "trigger": "M4 CBMC with --signed-overflow-check: R25 (start: its COVER goals reach n_p == INT64_MAX and session_id == INT64_MAX; trigger: n_p == INT64_MAX) and plain R24 (COVER reaches response_count == INT64_MAX). R24 with -DR24_INVARIANTS assumes I1/I2, which bound both counters by the peer count, so the wrap goal is unreachable there (verify/cbmc/RESULTS.md: r24_reply_inv_cover 18 of 19). R21, R23a, R23b do not call next_int; R22 is one step from the initial state. Concrete runs need a counter at INT64_MAX, e.g. a prepare request with n = INT64_MAX delivered to a node with a value, then a timer at that node. Not reachable in the ten scenarios, the six fixed replay scenarios or the fuzz schedules (fuzzing/schedule.c only delivers messages the nodes produced, from the initial state, within a bounded number of steps), so M1, M1s, M2 and M5 are expected NOT-ACT. Measured (Apple clang 21, arm64): smoke_replay.sh on the six scenarios of tests/scenarios.txt gives Go and C traces identical (642 lines, sha256 prefix 92bf8644b3ccb90c), ASan/UBSan clean, marker 0. A direct driver hitting each call path (n_p via prepare n = INT64_MAX then timer; session_id and response_count set to INT64_MAX in the public struct) gives marker 1 per path; with -fsanitize=address,undefined -fno-sanitize-recover=undefined UBSan aborts with 'paxos.c:219:19: runtime error: signed integer overflow' (exit 134), C1 is clean; without UBSan at -O0, -O2 and -O3 the result is INT64_MIN, the same as C1 and Go, so only an overflow check can show the fault. Driver note: the UBSan abort exits before destructors run, so a destructor that writes inject_hit_count to INJECT_TRACE_FILE writes nothing in that run; a missing count file after a UBSan report is an activation, not NOT-ACT."
+}

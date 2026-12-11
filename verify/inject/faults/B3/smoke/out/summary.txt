@@ -1,0 +1,12 @@
+B3 smoke fixture=tests/scenarios.txt 2026-12-10T22:02:30Z head=a73e7e8 go1.25.1 Apple clang version 21.0.0 (clang-2100.4.1.1)
+B3-Go all exit=0 go_marker_fired=no
+BASE-Go all exit=0 go_marker_fired=no
+B3-C all exit=0 sanitizer=clean c_hits=0
+BASE-C all exit=0 sanitizer=clean c_hits=none
+all: b3go_lines=642 b3c_lines=642 b3go_vs_b3c=IDENTICAL basego_vs_basec=IDENTICAL b3go_vs_basego=IDENTICAL
+case bfs1: exit=0 go_marker_fired=no exit=0 sanitizer=clean c_hits=0 b3go_vs_b3c=IDENTICAL b3c_vs_basec=IDENTICAL
+case basic2: exit=0 go_marker_fired=no exit=0 sanitizer=clean c_hits=0 b3go_vs_b3c=IDENTICAL b3c_vs_basec=IDENTICAL
+case retries: exit=0 go_marker_fired=no exit=0 sanitizer=clean c_hits=0 b3go_vs_b3c=IDENTICAL b3c_vs_basec=IDENTICAL
+case single: exit=0 go_marker_fired=no exit=0 sanitizer=clean c_hits=0 b3go_vs_b3c=IDENTICAL b3c_vs_basec=IDENTICAL
+case even: exit=0 go_marker_fired=no exit=0 sanitizer=clean c_hits=0 b3go_vs_b3c=IDENTICAL b3c_vs_basec=IDENTICAL
+case adopt: exit=0 go_marker_fired=no exit=0 sanitizer=clean c_hits=0 b3go_vs_b3c=IDENTICAL b3c_vs_basec=IDENTICAL

@@ -1,0 +1,5 @@
+# run: r50_S0_dump
+# generate: spin -o2 -a -DS0 -DFAULT_C2 -DDUMP paxos.pml
+# compile:  cc -O2 -w -DMEMLIM=4096 -DNOREDUCE -DSAFETY -DPRINTF -o pan pan.c
+# execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+# exit status: 143

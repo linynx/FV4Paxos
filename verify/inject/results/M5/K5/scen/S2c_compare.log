@@ -1,0 +1,55 @@
+MISMATCH 1 of K5:S2c (REC 14): go_successors=2 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=0
+  STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=1 responses=1 bits=001 session=1 initial=s:v1 timer=true
+  EVENT MSG PRS s2 s1 1 true 0 0 nil
+  GO SUCCESSORS 2 nil=false
+  GO [0] SUCC me=0 np=0 na=0 va=nil agreed=nil n=1 phase=accept max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  GO [0] OUT 3
+  GO [0]   MSG ARQ s1 s1 1 1 s:v1
+  GO [0]   MSG ARQ s1 s2 1 1 s:v1
+  GO [0]   MSG ARQ s1 s3 1 1 s:v1
+  GO [1] SUCC me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=2 responses=2 bits=011 session=1 initial=s:v1 timer=true
+  GO [1] OUT 0
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=0 np=0 na=0 va=nil agreed=nil n=1 phase=accept max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  C  [0] OUT 3
+  C  [0]   MSG ARQ s1 s1 1 1 s:v1
+  C  [0]   MSG ARQ s1 s2 1 1 s:v1
+  C  [0]   MSG ARQ s1 s3 1 1 s:v1
+MISMATCH 2 of K5:S2c (REC 28): go_successors=2 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=0
+  STATE me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=accept max=0 value=s:v1 success=1 responses=1 bits=010 session=1 initial=s:v1 timer=true
+  EVENT MSG ARS s1 s1 1 true 1
+  GO SUCCESSORS 2 nil=false
+  GO [0] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  GO [0] OUT 3
+  GO [0]   MSG DRQ s1 s1 1 s:v1
+  GO [0]   MSG DRQ s1 s2 1 s:v1
+  GO [0]   MSG DRQ s1 s3 1 s:v1
+  GO [1] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=accept max=0 value=s:v1 success=2 responses=2 bits=110 session=1 initial=s:v1 timer=true
+  GO [1] OUT 0
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  C  [0] OUT 3
+  C  [0]   MSG DRQ s1 s1 1 s:v1
+  C  [0]   MSG DRQ s1 s2 1 s:v1
+  C  [0]   MSG DRQ s1 s3 1 s:v1
+MISMATCH 3 of K5:S2c (REC 97): go_successors=2 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=0
+  STATE me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=accept max=0 value=s:v1 success=1 responses=1 bits=010 session=1 initial=s:v1 timer=true
+  EVENT MSG ARS s3 s1 1 true 1
+  GO SUCCESSORS 2 nil=false
+  GO [0] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  GO [0] OUT 3
+  GO [0]   MSG DRQ s1 s1 1 s:v1
+  GO [0]   MSG DRQ s1 s2 1 s:v1
+  GO [0]   MSG DRQ s1 s3 1 s:v1
+  GO [1] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=accept max=0 value=s:v1 success=2 responses=2 bits=011 session=1 initial=s:v1 timer=true
+  GO [1] OUT 0
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=0 np=1 na=1 va=s:v1 agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  C  [0] OUT 3
+  C  [0]   MSG DRQ s1 s1 1 s:v1
+  C  [0]   MSG DRQ s1 s2 1 s:v1
+  C  [0]   MSG DRQ s1 s3 1 s:v1
+COMPARE label=K5:S2c records=13384 input_lines_equal=13384 c_status_ok=13384 set_equal=12664 ordered_equal=12664 multiset_equal=12664 nil_flag_equal=13384 mismatching_records=720
+COMPARE_DIRECTIONS label=K5:S2c go_successors_missing_in_c=720 (in 720 records) c_successors_missing_in_go=0 (in 0 records)
+COMPARE_TOTALS label=K5:S2c go_successors=14104 c_successors=13384 go_two_successor_records=720 c_two_successor_records=0
+COMPARE_MISMATCH_KINDS label=K5:S2c status_not_ok=0 successor_count_differs=720 same_count_node_state_differs=0 same_count_same_node_states_outbox_differs=0 first_ids=14,28,97,102,130,131,138,139,142,316

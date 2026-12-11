@@ -1,0 +1,32 @@
+# input 0 replayed alone on the M1 binary, symbolized; exit 1
+=================================================================
+==90687==ERROR: AddressSanitizer: attempting double-free on 0x602000000930 in thread T0:
+    #0 0x0001051f1368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000104792b58 in paxos_server_free paxos.c:151
+    #2 0x0001047a5980 in install_successor schedule.c:126
+    #3 0x0001047a4550 in paxos_schedule_step schedule.c:180
+    #4 0x0001047aa234 in LLVMFuzzerTestOneInput fuzz.c:20
+    #5 0x0001047a813c in main replay_main.c:221
+    #6 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+0x602000000930 is located 0 bytes inside of 3-byte region [0x602000000930,0x602000000933)
+freed by thread T0 here:
+    #0 0x0001051f1368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000104794120 in paxos_start_propose paxos.c:261
+    #2 0x000104795abc in paxos_trigger_timer paxos.c:321
+    #3 0x0001047a445c in paxos_schedule_step schedule.c:175
+    #4 0x0001047aa234 in LLVMFuzzerTestOneInput fuzz.c:20
+    #5 0x0001047a813c in main replay_main.c:221
+    #6 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+    #0 0x0001051f1560 in calloc+0x80 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x000104791f54 in new_responses paxos.c:78
+    #2 0x000104791774 in paxos_new_server paxos.c:88
+    #3 0x0001047a2718 in paxos_schedule_init schedule.c:19
+    #4 0x0001047a9eec in LLVMFuzzerTestOneInput fuzz.c:8
+    #5 0x0001047a813c in main replay_main.c:221
+    #6 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+SUMMARY: AddressSanitizer: double-free paxos.c:151 in paxos_server_free
+==90687==ABORTING

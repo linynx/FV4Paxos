@@ -1,0 +1,15 @@
+  step: timer s1
+    + Prepare(s1->s1 sess=1 n=1)
+    + Prepare(s1->s2 sess=1 n=1)
+    + Prepare(s1->s3 sess=1 n=1)
+  step: deliver Prepare(s1->s1 sess=1 n=1)
+    + PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s2 sess=1 n=1)
+    + PrepareResp(s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+handler status=0 successors=2
+input      responses=0x602000000bd0
+successor0 responses=0x602000000c10 phase=accept
+successor1 responses=0x602000000bf0 phase=propose
+paxos_successors_free(&out)...
+not reached under ASan

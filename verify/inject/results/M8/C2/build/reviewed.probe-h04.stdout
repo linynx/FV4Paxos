@@ -1,0 +1,4 @@
+enabled: all 3 timers returned one successor with an empty outbox
+learned timer queued 0 messages
+v2 command ran at ballot 2 and all 3 accepted v1
+stability: after a learned timer and a v2 command, all 3 still learned v1

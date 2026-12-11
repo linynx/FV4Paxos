@@ -1,0 +1,178 @@
++ set -eu
++++ dirname verify/inject/spin_codex/B3/run_conformance.sh
+++ cd verify/inject/spin_codex/B3
+++ pwd
++ HERE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3'
+++ cd '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/../../../..'
+++ pwd
++ ROOT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc'
++ BUILD='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build'
++ OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out'
++ export 'TMPDIR=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/tmp' 'GOCACHE=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-cache' 'GOTELEMETRYDIR=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-telemetry'
++ TMPDIR='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/tmp'
++ GOCACHE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-cache'
++ GOTELEMETRYDIR='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-telemetry'
++ mkdir -p '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/tmp' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-cache' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/go-telemetry' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out'
++ printf '{"Replace":{"%s/go_original/pkg/paxos/zz_equiv_s0_test.go":"%s/verify/equiv/equiv_s0_test.go","%s/go_original/pkg/paxos/zz_equiv_scen_test.go":"%s/verify/equiv/equiv_scen_test.go","%s/go_original/pkg/paxos/server.go":"%s/verify/inject/faults/B3/server.go"}}\n' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc'
++ for scenario in S0 S1c S3
++ rm -f '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.hit'
++ EQUIV_SCENARIO=S0
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/equiv.test' -test.run '^TestEquivScenario$' -test.count=1 -test.timeout=20m
++ grep '^EQUIV_SCN name=S0 .* finished=true ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.log'
+EQUIV_SCN name=S0 mode=full finished=true states=883 edges=2842 expanded=883 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2697 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=211 local_two_successors=26 local_TIMER=1 local_PRQ=27 local_PRS=106 local_ARQ=20 local_ARS=48 local_DRQ=9 node_states=45 messages=24 seconds=0.0 maxrss_mb=13
++ for scenario in S0 S1c S3
++ rm -f '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.hit'
++ EQUIV_SCENARIO=S1c
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/equiv.test' -test.run '^TestEquivScenario$' -test.count=1 -test.timeout=20m
++ grep '^EQUIV_SCN name=S1c .* finished=true ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.log'
+EQUIV_SCN name=S1c mode=full finished=true states=847 edges=2746 expanded=847 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2601 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=176 local_two_successors=26 local_TIMER=1 local_PRQ=21 local_PRS=89 local_ARQ=14 local_ARS=42 local_DRQ=9 node_states=36 messages=21 seconds=0.1 maxrss_mb=13
++ for scenario in S0 S1c S3
++ rm -f '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.hit'
++ EQUIV_SCENARIO=S3
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/equiv.test' -test.run '^TestEquivScenario$' -test.count=1 -test.timeout=20m
++ grep '^EQUIV_SCN name=S3 .* finished=true ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.log'
+EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6
++ for scenario in S0 S1c S3
++ case "$scenario" in
++ flag=S0
++ set -- --expect-depth 16 --expect-terminals 1 --expect-two 144
++ name=r50_S0
++ DUMP=1
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r50_S0 '-DS0 -DFAULT_B3 -DDUMP' '-DSAFETY -DPRINTF' -m10000
+[r50_S0] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r50_S0] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r50_S0] State-vector 84 byte, depth reached 16, errors: 0
+[r50_S0]       883 states, stored
+[r50_S0]      2843 transitions (= stored+matched)
+[r50_S0] pan: elapsed time 0.01 seconds
+[r50_S0] # exit status: 0
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S0.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S0.log'
++ grep -q '^# exit status: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S0.log'
++ grep -Eq 'depth reached [0-9]+, errors: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S0.log'
++ grep -Eq 'max search depth too small|out of memory|Search not completed' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S0.log'
+++ grep '^EQUIV_SCN name=S0 ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.log'
++ go_summary='EQUIV_SCN name=S0 mode=full finished=true states=883 edges=2842 expanded=883 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2697 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=211 local_two_successors=26 local_TIMER=1 local_PRQ=27 local_PRS=106 local_ARQ=20 local_ARS=48 local_DRQ=9 node_states=45 messages=24 seconds=0.0 maxrss_mb=13'
+++ printf '%s\n' 'EQUIV_SCN name=S0 mode=full finished=true states=883 edges=2842 expanded=883 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2697 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=211 local_two_successors=26 local_TIMER=1 local_PRQ=27 local_PRS=106 local_ARQ=20 local_ARS=48 local_DRQ=9 node_states=45 messages=24 seconds=0.0 maxrss_mb=13'
+++ sed -E 's/.* states=([0-9]+) .*/\1/'
++ states=883
+++ printf '%s\n' 'EQUIV_SCN name=S0 mode=full finished=true states=883 edges=2842 expanded=883 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2697 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=211 local_two_successors=26 local_TIMER=1 local_PRQ=27 local_PRS=106 local_ARQ=20 local_ARS=48 local_DRQ=9 node_states=45 messages=24 seconds=0.0 maxrss_mb=13'
+++ sed -E 's/.* edges=([0-9]+) .*/\1/'
++ edges=2842
++ python3 '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/conformance.py' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/r50_S0/dump.txt' --go '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S0_go.txt' --expect-states 883 --expect-edges 2842 --list-terminals --expect-depth 16 --expect-terminals 1 --expect-two 144
++ cat '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S0.conf.txt'
+distinct global states (printed keys): 883 (reference 883) MATCH
+edges (printed transitions): 2842 (reference 2842) MATCH
+max BFS depth from the root: 16 (reference 16) MATCH
+root states (never a target): 1
+terminal states (no outgoing edge): 1 (reference 1) MATCH
+(global state, delivery) pairs: 2697 = 2553 with one successor + 144 with two + 0 other
+deliveries with two successors: 144 (reference 144) MATCH
+distinct (node state, event) local transitions: 211
+local transitions by event: ARQ=20 ARS=48 DRQ=9 PRQ=27 PRS=106 TIMER=1
+local transitions with two successors: 26; successors in total: 237
+terminal: 0,1,1,1,1,1,3,0,1,0,0,0,1;1,1,1,1,1,0,0,0,0,0,0,0,0;2,1,1,1,1,0,0,0,0,0,0,0,0#0,0,0,0,0,0,0,0,#
+Go export: 211 records; model: 211 local transitions
+records only in Go: 0; only in the model: 0; same (state,event) but different successor set: 0
+local transition relation identical to the Go export (states, events, successor sets, ordered outboxes): True
+RESULT: ALL CHECKS PASSED
++ for scenario in S0 S1c S3
++ case "$scenario" in
++ flag=S1C
++ set -- --expect-depth 16 --expect-terminals 1 --expect-two 144 --root-equals-terminal-of '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/r50_S0/dump.txt'
++ name=r50_S1C
++ DUMP=1
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r50_S1C '-DS1C -DFAULT_B3 -DDUMP' '-DSAFETY -DPRINTF' -m10000
+[r50_S1C] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r50_S1C] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r50_S1C] State-vector 84 byte, depth reached 16, errors: 0
+[r50_S1C]       847 states, stored
+[r50_S1C]      2747 transitions (= stored+matched)
+[r50_S1C] pan: elapsed time 0.01 seconds
+[r50_S1C] # exit status: 0
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S1C.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S1C.log'
++ grep -q '^# exit status: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S1C.log'
++ grep -Eq 'depth reached [0-9]+, errors: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S1C.log'
++ grep -Eq 'max search depth too small|out of memory|Search not completed' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S1C.log'
+++ grep '^EQUIV_SCN name=S1c ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.log'
++ go_summary='EQUIV_SCN name=S1c mode=full finished=true states=847 edges=2746 expanded=847 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2601 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=176 local_two_successors=26 local_TIMER=1 local_PRQ=21 local_PRS=89 local_ARQ=14 local_ARS=42 local_DRQ=9 node_states=36 messages=21 seconds=0.1 maxrss_mb=13'
+++ printf '%s\n' 'EQUIV_SCN name=S1c mode=full finished=true states=847 edges=2746 expanded=847 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2601 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=176 local_two_successors=26 local_TIMER=1 local_PRQ=21 local_PRS=89 local_ARQ=14 local_ARS=42 local_DRQ=9 node_states=36 messages=21 seconds=0.1 maxrss_mb=13'
+++ sed -E 's/.* states=([0-9]+) .*/\1/'
++ states=847
+++ printf '%s\n' 'EQUIV_SCN name=S1c mode=full finished=true states=847 edges=2746 expanded=847 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2601 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=176 local_two_successors=26 local_TIMER=1 local_PRQ=21 local_PRS=89 local_ARQ=14 local_ARS=42 local_DRQ=9 node_states=36 messages=21 seconds=0.1 maxrss_mb=13'
+++ sed -E 's/.* edges=([0-9]+) .*/\1/'
++ edges=2746
++ python3 '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/conformance.py' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/r50_S1C/dump.txt' --go '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S1c_go.txt' --expect-states 847 --expect-edges 2746 --list-terminals --expect-depth 16 --expect-terminals 1 --expect-two 144 --root-equals-terminal-of '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/r50_S0/dump.txt'
++ cat '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S1C.conf.txt'
+distinct global states (printed keys): 847 (reference 847) MATCH
+edges (printed transitions): 2746 (reference 2746) MATCH
+max BFS depth from the root: 16 (reference 16) MATCH
+root states (never a target): 1
+terminal states (no outgoing edge): 1 (reference 1) MATCH
+(global state, delivery) pairs: 2601 = 2457 with one successor + 144 with two + 0 other
+deliveries with two successors: 144 (reference 144) MATCH
+distinct (node state, event) local transitions: 176
+local transitions by event: ARQ=14 ARS=42 DRQ=9 PRQ=21 PRS=89 TIMER=1
+local transitions with two successors: 26; successors in total: 202
+terminal: 0,2,2,1,1,2,3,1,1,0,0,0,2;1,2,2,1,1,0,0,0,0,0,0,0,0;2,2,2,1,1,0,0,0,0,0,0,0,0#0,0,0,0,0,0,0,0,#
+root state equals the unique terminal state of /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/r50_S0/dump.txt: True
+Go export: 176 records; model: 176 local transitions
+records only in Go: 0; only in the model: 0; same (state,event) but different successor set: 0
+local transition relation identical to the Go export (states, events, successor sets, ordered outboxes): True
+RESULT: ALL CHECKS PASSED
++ for scenario in S0 S1c S3
++ case "$scenario" in
++ flag=S3
++ set -- --expect-depth 11 --expect-terminals 3 --expect-two 4
++ name=r50_S3
++ DUMP=1
++ sh '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/one.sh' r50_S3 '-DS3 -DFAULT_B3 -DDUMP' '-DSAFETY -DPRINTF' -m10000
+[r50_S3] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r50_S3] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r50_S3] State-vector 84 byte, depth reached 11, errors: 0
+[r50_S3]        23 states, stored
+[r50_S3]        34 transitions (= stored+matched)
+[r50_S3] pan: elapsed time 0 seconds
+[r50_S3] # exit status: 0
++ log='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S3.log'
++ grep -q '^run_capped: finished ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S3.log'
++ grep -q '^# exit status: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S3.log'
++ grep -Eq 'depth reached [0-9]+, errors: 0$' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S3.log'
++ grep -Eq 'max search depth too small|out of memory|Search not completed' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S3.log'
+++ grep '^EQUIV_SCN name=S3 ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.log'
++ go_summary='EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6'
+++ printf '%s\n' 'EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6'
+++ sed -E 's/.* states=([0-9]+) .*/\1/'
++ states=23
+++ printf '%s\n' 'EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6'
+++ sed -E 's/.* edges=([0-9]+) .*/\1/'
++ edges=33
++ python3 '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/tools/conformance.py' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/r50_S3/dump.txt' --go '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/S3_go.txt' --expect-states 23 --expect-edges 33 --list-terminals --expect-depth 11 --expect-terminals 3 --expect-two 4
++ cat '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/out/r50_S3.conf.txt'
+distinct global states (printed keys): 23 (reference 23) MATCH
+edges (printed transitions): 33 (reference 33) MATCH
+max BFS depth from the root: 11 (reference 11) MATCH
+root states (never a target): 1
+terminal states (no outgoing edge): 3 (reference 3) MATCH
+(global state, delivery) pairs: 28 = 24 with one successor + 4 with two + 0 other
+deliveries with two successors: 4 (reference 4) MATCH
+distinct (node state, event) local transitions: 19
+local transitions by event: ARQ=3 ARS=5 DRQ=2 PRQ=3 PRS=5 TIMER=1
+local transitions with two successors: 4; successors in total: 23
+terminal: 0,1,1,1,0,1,2,0,1,2,2,3,1;1,1,1,1,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26249217,9472000,0,0,0,0,0,0,#
+terminal: 0,1,1,1,1,1,3,0,1,0,0,0,1;1,1,1,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43024385,26249217,9472000,0,0,0,0,0,#
+terminal: 0,1,0,0,0,1,1,0,1,2,2,3,1;1,1,0,0,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#9472000,0,0,0,0,0,0,0,#
+Go export: 19 records; model: 19 local transitions
+records only in Go: 0; only in the model: 0; same (state,event) but different successor set: 0
+local transition relation identical to the Go export (states, events, successor sets, ordered outboxes): True
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,2 @@
+$ clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined session.c ../../input/paxos.c ../../input/hash.c -o session
+{"exit": 0, "stop": "", "wall_s": 0.192, "sampled_group_peak_kb": 58384}

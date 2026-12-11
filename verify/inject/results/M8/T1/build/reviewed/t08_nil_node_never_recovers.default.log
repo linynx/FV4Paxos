@@ -1,0 +1,317 @@
+=== s2 initial value: nil
+v1 chosen: 1
+pending messages after drops: 0
+  s1: n_p=1 n_a=1 v_a=v1 agreed=nil | prop n=1 phase=accept val=v1 succ=1 resp=1 sess=1 init=v1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=nil | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=0 n_a=0 v_a=nil agreed=nil | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=nil
+after 100 timeouts of s2: messages sent by s2's timer=0, s2 state hash unchanged=yes
+majority nodes {s2,s3} that learned: 0 of 2
+=== s2 initial value: v2
+v1 chosen: 1
+pending messages after drops: 0
+  [Q5b] s2 broadcasts Decide(v1) in round n=2; acceptors that accepted (2,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=3; acceptors that accepted (3,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=4; acceptors that accepted (4,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=5; acceptors that accepted (5,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=6; acceptors that accepted (6,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=7; acceptors that accepted (7,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=8; acceptors that accepted (8,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=9; acceptors that accepted (9,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=10; acceptors that accepted (10,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=11; acceptors that accepted (11,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=12; acceptors that accepted (12,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=13; acceptors that accepted (13,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=14; acceptors that accepted (14,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=15; acceptors that accepted (15,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=16; acceptors that accepted (16,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=17; acceptors that accepted (17,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=18; acceptors that accepted (18,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=19; acceptors that accepted (19,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=20; acceptors that accepted (20,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=21; acceptors that accepted (21,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=22; acceptors that accepted (22,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=23; acceptors that accepted (23,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=24; acceptors that accepted (24,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=25; acceptors that accepted (25,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=26; acceptors that accepted (26,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=27; acceptors that accepted (27,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=28; acceptors that accepted (28,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=29; acceptors that accepted (29,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=30; acceptors that accepted (30,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=31; acceptors that accepted (31,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=32; acceptors that accepted (32,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=33; acceptors that accepted (33,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=34; acceptors that accepted (34,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=35; acceptors that accepted (35,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=36; acceptors that accepted (36,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=37; acceptors that accepted (37,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=38; acceptors that accepted (38,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=39; acceptors that accepted (39,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=40; acceptors that accepted (40,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=41; acceptors that accepted (41,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=42; acceptors that accepted (42,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=43; acceptors that accepted (43,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=44; acceptors that accepted (44,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=45; acceptors that accepted (45,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=46; acceptors that accepted (46,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=47; acceptors that accepted (47,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=48; acceptors that accepted (48,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=49; acceptors that accepted (49,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=50; acceptors that accepted (50,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=51; acceptors that accepted (51,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=52; acceptors that accepted (52,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=53; acceptors that accepted (53,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=54; acceptors that accepted (54,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=55; acceptors that accepted (55,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=56; acceptors that accepted (56,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=57; acceptors that accepted (57,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=58; acceptors that accepted (58,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=59; acceptors that accepted (59,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=60; acceptors that accepted (60,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=61; acceptors that accepted (61,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=62; acceptors that accepted (62,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=63; acceptors that accepted (63,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=64; acceptors that accepted (64,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=65; acceptors that accepted (65,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=66; acceptors that accepted (66,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=67; acceptors that accepted (67,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=68; acceptors that accepted (68,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=69; acceptors that accepted (69,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=70; acceptors that accepted (70,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=71; acceptors that accepted (71,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=72; acceptors that accepted (72,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=73; acceptors that accepted (73,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=74; acceptors that accepted (74,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=75; acceptors that accepted (75,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=76; acceptors that accepted (76,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=77; acceptors that accepted (77,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=78; acceptors that accepted (78,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=79; acceptors that accepted (79,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=80; acceptors that accepted (80,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=81; acceptors that accepted (81,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=82; acceptors that accepted (82,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=83; acceptors that accepted (83,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=84; acceptors that accepted (84,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=85; acceptors that accepted (85,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=86; acceptors that accepted (86,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=87; acceptors that accepted (87,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=88; acceptors that accepted (88,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=89; acceptors that accepted (89,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=90; acceptors that accepted (90,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=91; acceptors that accepted (91,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=92; acceptors that accepted (92,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=93; acceptors that accepted (93,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=94; acceptors that accepted (94,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=95; acceptors that accepted (95,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=96; acceptors that accepted (96,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=97; acceptors that accepted (97,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=98; acceptors that accepted (98,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=99; acceptors that accepted (99,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=100; acceptors that accepted (100,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5b] s2 broadcasts Decide(v1) in round n=101; acceptors that accepted (101,v1): 2 of 3
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+  s1: n_p=1 n_a=1 v_a=v1 agreed=nil | prop n=1 phase=accept val=v1 succ=1 resp=1 sess=1 init=v1
+  s2: n_p=101 n_a=101 v_a=v1 agreed=v1 | prop n=101 phase=decide val=v1 succ=0 resp=0 sess=100 init=v2
+  s3: n_p=101 n_a=101 v_a=v1 agreed=v1 | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=nil
+after 100 timeouts of s2: messages sent by s2's timer=300, s2 state hash unchanged=no
+majority nodes {s2,s3} that learned: 2 of 2
+RESULT: nil-valued s2 -> 0 of {s2,s3} learn; v2-valued s2 -> 2 of {s2,s3} learn

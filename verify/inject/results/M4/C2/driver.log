@@ -1,0 +1,25 @@
+18:56:46 M4 C2: c_source=verify/inject/faults/C2/paxos.c header_dir=c1, 15 runs
+18:56:47 r21_mayfail          PASS            0.62s     47 MB  
+18:56:47 r21_nofail           PASS            0.50s     35 MB  
+18:56:48 r23a_mayfail         PASS            0.76s     51 MB  
+18:56:49 r23a_nofail          PASS            0.64s     39 MB  
+18:56:50 r23b_mayfail         PASS            0.72s     43 MB  
+18:56:51 r23b_nofail          PASS            0.61s     37 MB  
+18:56:57 r24_mayfail          PASS            5.91s    596 MB  
+18:57:01 r24_nofail           PASS            3.69s    494 MB  
+18:57:07 r24inv_mayfail       PASS            5.55s    608 MB  
+18:57:10 r24inv_nofail        PASS            3.51s    489 MB  
+18:57:12 r25start_mayfail     PASS            1.37s    115 MB  
+18:57:13 r25start_nofail      PASS            0.58s     41 MB  
+18:57:15 r25trigger_mayfail   FAIL            1.75s    136 MB  [check_started.assertion.1] line 27 R25 started: proposer.n == next_int(old n_p); [check_started.assertion.2] line 28 R25 started: session id == next_int(old se
+18:57:16 r25trigger_nofail    FAIL            0.90s     55 MB  [check_started.assertion.1] line 27 R25 started: proposer.n == next_int(old n_p); [check_started.assertion.2] line 28 R25 started: session id == next_int(old se
+18:57:18 r22_sliced_k1        PASS            1.97s    111 MB  
+18:57:20 r25trigger_mayfail   trace rerun: FAIL, 7 trace(s)
+18:57:20 probe_r21            unreachable 0.33s
+18:57:21 probe_r23a           unreachable 0.33s
+18:57:21 probe_r23b           unreachable 0.33s
+18:57:22 probe_r24            unreachable 0.36s
+18:57:22 probe_r25start       unreachable 0.25s
+18:57:23 probe_r25trigger     reachable 0.55s
+18:57:24 probe_r22_k1         unreachable 1.05s
+18:57:24 outcome DET (2 of 15 runs flagged), 38.8 s

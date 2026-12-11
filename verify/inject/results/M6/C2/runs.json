@@ -1,0 +1,99 @@
+[
+ {
+  "name": "compile check",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.2,
+  "log": "verify/inject/results/M6/C2/compile.log",
+  "peak_mb": null
+ },
+ {
+  "name": "scenario S3",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C2/scn_S3.log",
+  "peak_mb": 6.0
+ },
+ {
+  "name": "scenario S3d",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C2/scn_S3d.log",
+  "peak_mb": 6.0
+ },
+ {
+  "name": "scenario S1c",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.21,
+  "log": "verify/inject/results/M6/C2/scn_S1c.log",
+  "peak_mb": 13.0
+ },
+ {
+  "name": "scenario S0",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.21,
+  "log": "verify/inject/results/M6/C2/scn_S0.log",
+  "peak_mb": 12.0
+ },
+ {
+  "name": "scenario S3r",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.21,
+  "log": "verify/inject/results/M6/C2/scn_S3r.log",
+  "peak_mb": 12.0
+ },
+ {
+  "name": "scenario S1a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 1.04,
+  "log": "verify/inject/results/M6/C2/scn_S1a.log",
+  "peak_mb": 50.0
+ },
+ {
+  "name": "scenario S2a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 7.26,
+  "log": "verify/inject/results/M6/C2/scn_S2a.log",
+  "peak_mb": 228.0
+ },
+ {
+  "name": "scenario S2b",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 83.61,
+  "log": "verify/inject/results/M6/C2/scn_S2b.log",
+  "run_capped": "finished",
+  "capped_wall_s": 83.6,
+  "peak_mb": 1167,
+  "queue_wait_s": 0.0
+ },
+ {
+  "name": "scenario S1b",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 113.08,
+  "log": "verify/inject/results/M6/C2/scn_S1b.log",
+  "run_capped": "finished",
+  "capped_wall_s": 113.0,
+  "peak_mb": 1577,
+  "queue_wait_s": 0.1
+ },
+ {
+  "name": "scenario S2c",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 231.09,
+  "log": "verify/inject/results/M6/C2/scn_S2c.log",
+  "run_capped": "finished",
+  "capped_wall_s": 231.0,
+  "peak_mb": 3113,
+  "queue_wait_s": 0.1
+ }
+]

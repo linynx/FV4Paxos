@@ -1,0 +1,53 @@
+--- go_original/pkg/paxos/server.go	2026-11-25 08:14:12
++++ verify/inject/faults/B4/server.go	2026-12-10 17:00:22
+@@ -3,7 +3,22 @@
+ import (
+ 	"coms4113/hw5/pkg/base"
+ 	"log"
++	"os"
++	"sync"
++	"sync/atomic"
+ )
++
++var injectHitCount uint64
++var injectOnce sync.Once
++
++func injectHit() {
++	atomic.AddUint64(&injectHitCount, 1)
++	injectOnce.Do(func() {
++		if p := os.Getenv("INJECT_TRACE_FILE"); p != "" {
++			_ = os.WriteFile(p, []byte("hit\n"), 0o644)
++		}
++	})
++}
+ 
+ const (
+ 	Propose = "propose"
+@@ -221,7 +236,10 @@
+ 	if acceptRes != nil {
+ 		DPrintf("accept response is %v\n", acceptRes)
+ 	}
+-	if ok && server.proposer.Phase == Accept && acceptRes.SessionId == server.proposer.SessionId {
++	if ok && server.proposer.Phase == Accept {
++		if acceptRes.SessionId != server.proposer.SessionId {
++			injectHit()
++		}
+ 		cur := server.copy()
+ 		total := len(cur.proposer.Responses)
+ 
+@@ -270,14 +288,10 @@
+ 			newNodes = append(newNodes, staticNode)
+ 		}
+ 	}
+-	if ok && server.proposer.Phase != Accept && acceptRes.SessionId == server.proposer.SessionId {
++	if ok && server.proposer.Phase != Accept {
+ 		movedOnNode := server.copy()
+ 		newNodes = append(newNodes, movedOnNode)
+ 	}
+-	if ok && acceptRes.SessionId != server.proposer.SessionId {
+-		wrongIdNode := server.copy()
+-		newNodes = append(newNodes, wrongIdNode)
+-	}
+ 
+ 	return newNodes
+ }

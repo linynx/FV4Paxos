@@ -1,0 +1,3 @@
+S0 timer_target=s1
+S1C timer_target=s1
+S3 timer_target=s1

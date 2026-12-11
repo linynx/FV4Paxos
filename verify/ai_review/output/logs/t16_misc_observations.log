@@ -1,0 +1,9 @@
+(a) send_command(s1, nil): new messages=0, initial_value=nil, running round keeps value=v1 phase=propose
+    later timer on s1 produces 0 messages (the node no longer retries)
+(b) outbox of original=3 messages, outbox of paxos_server_copy()=0
+(c) paxos_server_hash of a fresh proposing s1 in this process: 1e4e2e211dc0c233 (timer at 0x102ee27a0)
+(d) full run, messages sent per kind: ProposeRequest=6 ProposeResponse=6 AcceptRequest=3 AcceptResponse=3 DecideRequest=3 DecideResponse=0
+(e) s1 has broadcast DecideRequest(v1): proposer phase=decide, its own agreed_value=nil
+exit=0
+--- second process:
+(c) paxos_server_hash of a fresh proposing s1 in this process: 85e0d8fd153f72a1 (timer at 0x102d9e7a0)

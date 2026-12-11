@@ -1,0 +1,4 @@
+$ ./progress_oracle h7_progress
+H7 set bits immediately after retry=3; ballot 2 chose v1=0; all learned v1=0
+Assertion failed: (chosen && all_learned), function stale_votes, file progress_oracle.c, line 37.
+{"exit": -6, "stop": "", "wall_s": 0.076, "sampled_group_peak_kb": 32}

@@ -1,0 +1,15 @@
+{
+  "method": "M1",
+  "variant": "N1",
+  "outcome": "NOT-ACT",
+  "activated": false,
+  "activation_detail": "no marker; activation is the snapshot-lifetime condition. The M1 harness objects (fuzz.o, schedule.o, replay_main.o) do not reference paxos_server_attribute (nm -u), so no snapshot is ever taken and the condition cannot occur",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 5123,
+  "wall_s": 0.99,
+  "peak_mb": 61.4,
+  "dnf_runs": [],
+  "notes": "Target fuzzing/fuzz.c; variant c0/paxos.c compiled against c0/paxos.h; 5123 inputs (retained 1,027 + random 4,096) replayed in 1 process(es). Build 0.3 s; capped replay wall 0.7 s (run_capped, 8 GB / 600 s); queued 0.1 s for the run_capped lock (not in wall_s). LeakSanitizer is not supported on this platform, so leaks are not observed."
+}

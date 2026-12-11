@@ -1,0 +1,15 @@
+{
+ "fingerprint": "6ff996586c7940ec4b9c57add522823c819921726d787ca7527a3ffd74006df9",
+ "rec": {
+  "name": "scenario S2b",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 84.85,
+  "log": "verify/inject/results/M6/X1/scn_S2b.log",
+  "run_capped": "finished",
+  "capped_wall_s": 84.8,
+  "peak_mb": 1167,
+  "queue_wait_s": 0.1
+ },
+ "run": "capped"
+}

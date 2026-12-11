@@ -1,0 +1,13 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B2/build/reviewed/t05_single_proposer_liveness' 50
+handler successors at majority: 2 (picked index 1 = stay in phase 1)
+[after s3's preparatory rounds]
+  s1: n_p=0 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s2: n_p=50 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=50 n_a=0 v_a=nil agreed=nil | proposer n=50 phase=propose value=v2 session=50
+[after s1 retries]
+  s1: n_p=51 n_a=51 v_a=v1 agreed=v1 | proposer n=51 phase=decide value=v1 session=51
+  s2: n_p=51 n_a=51 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=51 n_a=51 v_a=v1 agreed=v1 | proposer n=50 phase=propose value=v2 session=50
+gap=50: s1 needed 51 timer rounds; all nodes learned: 1
+counters: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=3 decides=1
+{"log": "reviewed/t05_single_proposer_liveness-50.run.log", "exit": 0, "wall_s": 0.014, "peak_rss_bytes": 18333696}

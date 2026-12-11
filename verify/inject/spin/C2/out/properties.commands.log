@@ -1,0 +1,128 @@
++ for s in S0 S1C S3 S3R
++ rg -q '^RESULT: ALL CHECKS PASSED$' verify/inject/spin_codex/C2/out/r50_S0_dump.conf.txt
++ for s in S0 S1C S3 S3R
++ rg -q '^RESULT: ALL CHECKS PASSED$' verify/inject/spin_codex/C2/out/r50_S1C_dump.conf.txt
++ for s in S0 S1C S3 S3R
++ rg -q '^RESULT: ALL CHECKS PASSED$' verify/inject/spin_codex/C2/out/r50_S3_dump.conf.txt
++ for s in S0 S1C S3 S3R
++ rg -q '^RESULT: ALL CHECKS PASSED$' verify/inject/spin_codex/C2/out/r50_S3R_dump.conf.txt
++ for s in S0 S1C S2A S3R
++ safety S0
++ sh verify/inject/spin_codex/C2/tools/one.sh r51_S0_all '-DS0 -DHIST -DFAULT_C2' -DSAFETY -m10000
+[r51_S0_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S0_all] State-vector 100 byte, depth reached 16, errors: 0
+[r51_S0_all]       883 states, stored
+[r51_S0_all]      2843 transitions (= stored+matched)
+[r51_S0_all] pan: elapsed time 0 seconds
+[r51_S0_all] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r51_S0_all] # exit status: 0
++ for s in S0 S1C S2A S3R
++ safety S1C
++ sh verify/inject/spin_codex/C2/tools/one.sh r51_S1C_all '-DS1C -DHIST -DFAULT_C2' -DSAFETY -m10000
+[r51_S1C_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S1C_all] State-vector 100 byte, depth reached 1, errors: 0
+[r51_S1C_all]         2 states, stored
+[r51_S1C_all]         2 transitions (= stored+matched)
+[r51_S1C_all] pan: elapsed time 0 seconds
+[r51_S1C_all] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r51_S1C_all] # exit status: 0
++ for s in S0 S1C S2A S3R
++ safety S2A
++ sh verify/inject/spin_codex/C2/tools/one.sh r51_S2A_all '-DS2A -DHIST -DFAULT_C2' -DSAFETY -m10000
+[r51_S2A_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S2A_all] State-vector 116 byte, depth reached 23, errors: 0
+[r51_S2A_all]    152462 states, stored
+[r51_S2A_all]    796737 transitions (= stored+matched)
+[r51_S2A_all] pan: elapsed time 0.17 seconds
+[r51_S2A_all] pan: rate 896835.29 states/second
+[r51_S2A_all] run_capped: finished wall=0.5s peak_rss=0.15GB cap=6GB limit=600s
+[r51_S2A_all] # exit status: 0
++ for s in S0 S1C S2A S3R
++ safety S3R
++ sh verify/inject/spin_codex/C2/tools/one.sh r51_S3R_all '-DS3R -DHIST -DFAULT_C2' -DSAFETY -m10000
+[r51_S3R_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S3R_all] State-vector 124 byte, depth reached 22, errors: 0
+[r51_S3R_all]      1156 states, stored
+[r51_S3R_all]      3063 transitions (= stored+matched)
+[r51_S3R_all] pan: elapsed time 0 seconds
+[r51_S3R_all] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r51_S3R_all] # exit status: 0
++ passed S0
++ log=verify/inject/spin_codex/C2/out/r51_S0_all.log
++ rg -q '^# exit status: 0$' verify/inject/spin_codex/C2/out/r51_S0_all.log
++ rg -q '^run_capped: finished ' verify/inject/spin_codex/C2/out/r51_S0_all.log
++ rg -q 'errors: 0$' verify/inject/spin_codex/C2/out/r51_S0_all.log
++ rg -q 'max search depth too small|reached -DMEMLIM bound|out of memory' verify/inject/spin_codex/C2/out/r51_S0_all.log
++ passed S1C
++ log=verify/inject/spin_codex/C2/out/r51_S1C_all.log
++ rg -q '^# exit status: 0$' verify/inject/spin_codex/C2/out/r51_S1C_all.log
++ rg -q '^run_capped: finished ' verify/inject/spin_codex/C2/out/r51_S1C_all.log
++ rg -q 'errors: 0$' verify/inject/spin_codex/C2/out/r51_S1C_all.log
++ rg -q 'max search depth too small|reached -DMEMLIM bound|out of memory' verify/inject/spin_codex/C2/out/r51_S1C_all.log
++ passed S2A
++ log=verify/inject/spin_codex/C2/out/r51_S2A_all.log
++ rg -q '^# exit status: 0$' verify/inject/spin_codex/C2/out/r51_S2A_all.log
++ rg -q '^run_capped: finished ' verify/inject/spin_codex/C2/out/r51_S2A_all.log
++ rg -q 'errors: 0$' verify/inject/spin_codex/C2/out/r51_S2A_all.log
++ rg -q 'max search depth too small|reached -DMEMLIM bound|out of memory' verify/inject/spin_codex/C2/out/r51_S2A_all.log
++ passed S3R
++ log=verify/inject/spin_codex/C2/out/r51_S3R_all.log
++ rg -q '^# exit status: 0$' verify/inject/spin_codex/C2/out/r51_S3R_all.log
++ rg -q '^run_capped: finished ' verify/inject/spin_codex/C2/out/r51_S3R_all.log
++ rg -q 'errors: 0$' verify/inject/spin_codex/C2/out/r51_S3R_all.log
++ rg -q 'max search depth too small|reached -DMEMLIM bound|out of memory' verify/inject/spin_codex/C2/out/r51_S3R_all.log
++ for s in S1B S2C
++ safety S1B
++ sh verify/inject/spin_codex/C2/tools/one.sh r51_S1B_all '-DS1B -DHIST -DFAULT_C2' -DSAFETY -m10000
+[r51_S1B_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S1B_all] State-vector 124 byte, depth reached 32, errors: 0
+[r51_S1B_all]   2774941 states, stored
+[r51_S1B_all]  16797562 transitions (= stored+matched)
+[r51_S1B_all] pan: elapsed time 4.09 seconds
+[r51_S1B_all] pan: rate 678469.68 states/second
+[r51_S1B_all] run_capped: finished wall=4.2s peak_rss=0.50GB cap=6GB limit=600s
+[r51_S1B_all] # exit status: 0
++ for s in S1B S2C
++ safety S2C
++ sh verify/inject/spin_codex/C2/tools/one.sh r51_S2C_all '-DS2C -DHIST -DFAULT_C2' -DSAFETY -m10000
+[r51_S2C_all] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r51_S2C_all] State-vector 124 byte, depth reached 32, errors: 0
+[r51_S2C_all]   5561561 states, stored
+[r51_S2C_all]  34174045 transitions (= stored+matched)
+[r51_S2C_all] pan: elapsed time 8.28 seconds
+[r51_S2C_all] pan: rate 671686.11 states/second
+[r51_S2C_all] run_capped: finished wall=8.6s peak_rss=0.92GB cap=6GB limit=600s
+[r51_S2C_all] # exit status: 0
++ python3 - verify/inject/spin_codex/C2/tools
+[r52_r2_DQW_m24] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -a -f -m24
+[r52_r2_DQW_m24] error: max search depth too small
+[r52_r2_DQW_m24] State-vector 164 byte, depth reached 23, errors: 0
+[r52_r2_DQW_m24]       139 states, stored (734 visited)
+[r52_r2_DQW_m24]      3178 transitions (= visited+matched)
+[r52_r2_DQW_m24] pan: elapsed time 0 seconds
+[r52_r2_DQW_m24] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r52_r2_DQW_m24] # exit status: 0
+[r52_r2_DQW_m36] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -a -f -m36
+[r52_r2_DQW_m36] error: max search depth too small
+[r52_r2_DQW_m36] State-vector 164 byte, depth reached 35, errors: 0
+[r52_r2_DQW_m36]       331 states, stored (1812 visited)
+[r52_r2_DQW_m36]      7708 transitions (= visited+matched)
+[r52_r2_DQW_m36] pan: elapsed time 0 seconds
+[r52_r2_DQW_m36] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r52_r2_DQW_m36] # exit status: 0
+[r52_r2_DQW_m52] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -a -f -m52
+[r52_r2_DQW_m52] error: max search depth too small
+[r52_r2_DQW_m52] State-vector 164 byte, depth reached 51, errors: 0
+[r52_r2_DQW_m52]       579 states, stored (3496 visited)
+[r52_r2_DQW_m52]     14531 transitions (= visited+matched)
+[r52_r2_DQW_m52] pan: elapsed time 0 seconds
+[r52_r2_DQW_m52] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r52_r2_DQW_m52] # exit status: 0
+[r52_r2_DQW] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -a -f -m100000
+[r52_r2_DQW] State-vector 164 byte, depth reached 67, errors: 0
+[r52_r2_DQW]       617 states, stored (3948 visited)
+[r52_r2_DQW]     16231 transitions (= visited+matched)
+[r52_r2_DQW] pan: elapsed time 0 seconds
+[r52_r2_DQW] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r52_r2_DQW] # exit status: 0
+r52_r2_DQW holds {'errors': 0, 'finished': True, 'truncated': False, 'stored': '617', 'trans': '16231', 'depth': '67'} r52_r2_DQW

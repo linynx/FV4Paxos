@@ -1,0 +1,44 @@
+command [./c1/h04_two_chosen.continuation]
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s2
+deliver Prepare s1->s1
+deliver Prepare s1->s3
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver PrepareResp s3->s1
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+drop Accept s1->s3
+deliver(dup) AcceptResp s2->s1
+deliver AcceptResp s2->s1
+timer s3 -> proposer n=2 session=1 value=v2
+deliver Prepare s3->s3
+deliver Prepare s3->s1
+deliver PrepareResp s3->s3
+deliver PrepareResp s1->s3
+deliver Accept s3->s3
+  s3 accepted (2,v2)
+deliver Accept s3->s1
+  s1 accepted (2,v2)
+deliver Accept s1->s1
+deliver AcceptResp s3->s3
+deliver AcceptResp s1->s3
+  s3 broadcasts Decide(v2) in round b=2; acceptors holding (b,v): 2
+  before round 3: s1 (n_a=2,v_a=v2) s3 (n_a=2,v_a=v2)
+timer s3 -> proposer n=3 session=2 value=v2
+deliver Prepare s3->s3
+deliver Prepare s3->s1
+deliver PrepareResp s3->s3
+deliver PrepareResp s1->s3
+  s3 round-3 value: v2
+deliver Accept s3->s3
+  s3 accepted (3,v2)
+deliver Accept s3->s1
+  s1 accepted (3,v2)
+[H4 with bogus Decide] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=nil s2=nil s3=nil
+  before round 3: s1 (n_a=2,v_a=v2) s3 (n_a=2,v_a=v2)
+  s3 round-3 value: v2
+[H4 control] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=nil s2=nil s3=nil
+RESULT: refuted
+wall_s=0.077 sampled_group_rss_bytes=32768 child_maxrss_bytes=19333120
+exit=0

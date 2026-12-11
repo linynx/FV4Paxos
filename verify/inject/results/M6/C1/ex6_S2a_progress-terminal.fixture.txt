@@ -1,0 +1,19 @@
+# M6 example ex6_S2a_progress-terminal: progress-terminal in scenario S2a (variant C1)
+# path: timer s1; timer s2; prepare s1->s1; promise s1->s1; prepare s2->s3; promise s3->s2; prepare s2->s2; promise
+# s2->s2; prepare s2->s1; promise s1->s2; prepare s1->s3; promise s3->s1; prepare s1->s2; promise s2->s1
+# Format: see the header of tests/scenarios.txt.
+init m6_S2a_progress-terminal v1 v2 -
+timer 0 0 0
+timer 1 1 0
+deliver 2 0 0 0
+deliver 3 2 0 0
+deliver 4 1 2 0
+deliver 5 4 0 0
+deliver 6 1 1 0
+deliver 7 6 0 0
+deliver 8 1 0 0
+deliver 9 8 0 0
+deliver 10 0 2 0
+deliver 11 10 0 0
+deliver 12 0 1 0
+deliver 13 12 0 0

@@ -1,0 +1,47 @@
+--- ballot 1 by s1
+  step: timer s1
+    + Prepare(s1->s1 sess=1 n=1)
+    + Prepare(s1->s2 sess=1 n=1)
+    + Prepare(s1->s3 sess=1 n=1)
+  step: deliver Prepare(s1->s1 sess=1 n=1)
+    + PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s2 sess=1 n=1)
+    + PrepareResp(s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+    + Accept(s1->s1 sess=1 n=1 v=v1)
+    + Accept(s1->s2 sess=1 n=1 v=v1)
+    + Accept(s1->s3 sess=1 n=1 v=v1)
+  step: deliver Accept(s1->s1 sess=1 n=1 v=v1)
+    + AcceptResp(s1->s1 sess=1 ok=1 n_p=1)
+  step: deliver Accept(s1->s2 sess=1 n=1 v=v1)
+    + AcceptResp(s2->s1 sess=1 ok=1 n_p=1)
+v1 chosen after ballot 1: 1
+  step: deliver AcceptResp(s1->s1 sess=1 ok=1 n_p=1)
+  step: deliver AcceptResp(s2->s1 sess=1 ok=1 n_p=1)
+    + Decide(s1->s1 sess=1 v=v1)
+  [Q5b] s1 broadcasts Decide(v1) in round n=1; acceptors that accepted (1,v1): 2 of 3
+    + Decide(s1->s2 sess=1 v=v1)
+    + Decide(s1->s3 sess=1 v=v1)
+  step: deliver Decide(s1->s1 sess=1 v=v1)
+  [Q5a] s1 learns v1; chosen already: yes
+--- ballot 2 by s2
+  step: timer s2
+    + Prepare(s2->s1 sess=1 n=2)
+    + Prepare(s2->s2 sess=1 n=2)
+    + Prepare(s2->s3 sess=1 n=2)
+  step: deliver Prepare(s2->s3 sess=1 n=2)
+    + PrepareResp(s3->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s2->s1 sess=1 n=2)
+    + PrepareResp(s1->s2 sess=1 ok=1 n_p=1 n_a=1 v_a=v1)
+  step: deliver(dup) PrepareResp(s3->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+--- branch A (explored first, then abandoned)
+  step: deliver PrepareResp(s1->s2 sess=1 ok=1 n_p=1 n_a=1 v_a=v1)
+    + Accept(s2->s1 sess=1 n=2 v=v1)
+    + Accept(s2->s2 sess=1 n=2 v=v1)
+    + Accept(s2->s3 sess=1 n=2 v=v1)
+branch A: s2 proposes value v1 in ballot 2 (adopted from s1)
+--- branch B (from the same stored G)
+  step: deliver PrepareResp(s3->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+branch B: s2 proposes value v2 in ballot 2
+missing message at line 70

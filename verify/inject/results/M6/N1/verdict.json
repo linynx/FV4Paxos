@@ -1,0 +1,15 @@
+{
+  "method": "M6",
+  "variant": "N1",
+  "outcome": "N/A",
+  "activated": null,
+  "activation_detail": "not observed: the variant changes only C, and M6 observes the Go code only",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 0,
+  "wall_s": 0.0,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "N/A by design (EXPECTATIONS.md section 4): no run was started."
+}

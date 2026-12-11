@@ -1,0 +1,4 @@
+EQUIV_SCN_ROOT S1c starts from the S0 terminal state (S0: states=883 edges=2842)
+EQUIV_SCN name=S1c mode=full finished=true states=2 edges=1 expanded=2 frontier=0 max_depth=1 max_pending=0 terminal=1 deliveries=0 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=0 distinct_local=1 local_two_successors=0 local_TIMER=1 local_PRQ=0 local_PRS=0 local_ARQ=0 local_ARS=0 local_DRQ=0 node_states=3 messages=0 seconds=0.0 maxrss_mb=13
+PASS
+run_capped: finished wall=0.2s peak_rss=0.00GB cap=8GB limit=900s

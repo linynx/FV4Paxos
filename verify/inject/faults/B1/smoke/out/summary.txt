@@ -1,0 +1,17 @@
+B1 smoke 2026-12-10T22:01:45Z head=a73e7e8 go1.25.1 Apple clang version 21.0.0 (clang-2100.4.1.1)
+B1 all go_exit=0 go_hit=no
+BASE all go_exit=0 go_hit=no
+B1 all c_exit=0 sanitizer=clean c_hits=0
+BASE all c_exit=0 sanitizer=clean c_hits=none
+all: b1go_lines=642 b1c_lines=642 b1go_vs_b1c=IDENTICAL b1go_vs_basego=IDENTICAL b1c_vs_basec=IDENTICAL basego_vs_basec=IDENTICAL
+case bfs1: go_exit=0 go_hit=no c_exit=0 sanitizer=clean c_hits=0 b1go_vs_b1c=IDENTICAL b1c_vs_basec=IDENTICAL
+case basic2: go_exit=0 go_hit=no c_exit=0 sanitizer=clean c_hits=0 b1go_vs_b1c=IDENTICAL b1c_vs_basec=IDENTICAL
+case retries: go_exit=0 go_hit=no c_exit=0 sanitizer=clean c_hits=0 b1go_vs_b1c=IDENTICAL b1c_vs_basec=IDENTICAL
+case single: go_exit=0 go_hit=no c_exit=0 sanitizer=clean c_hits=0 b1go_vs_b1c=IDENTICAL b1c_vs_basec=IDENTICAL
+case even: go_exit=0 go_hit=no c_exit=0 sanitizer=clean c_hits=0 b1go_vs_b1c=IDENTICAL b1c_vs_basec=IDENTICAL
+case adopt: go_exit=0 go_hit=no c_exit=0 sanitizer=clean c_hits=0 b1go_vs_b1c=IDENTICAL b1c_vs_basec=IDENTICAL
+B1 activation go_exit=0 go_hit=yes
+BASE activation go_exit=0 go_hit=no
+B1 activation c_exit=0 sanitizer=clean c_hits=1
+BASE activation c_exit=0 sanitizer=clean c_hits=none
+activation: b1go_vs_b1c=IDENTICAL basego_vs_basec=IDENTICAL b1c_vs_basec=DIFFER first_diff_line=69 b1_step7_successors=2 base_step7_successors=1

@@ -1,0 +1,4 @@
+=== RUN   TestEquivScenario
+EQUIV_SCN name=S0 mode=full finished=true states=883 edges=2842 expanded=883 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2697 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=211 local_two_successors=26 local_TIMER=1 local_PRQ=27 local_PRS=106 local_ARQ=20 local_ARS=48 local_DRQ=9 node_states=45 messages=24 seconds=0.0 maxrss_mb=13
+--- PASS: TestEquivScenario (0.04s)
+PASS

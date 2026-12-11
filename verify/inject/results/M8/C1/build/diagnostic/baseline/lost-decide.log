@@ -1,0 +1,4 @@
+advance to Accept with 2 successes, 2 replies and 3 queued requests
+advance to Decide with 2 successes, 2 replies and 3 queued requests
+advance to Accept with 2 successes, 2 replies and 3 queued requests
+Assertion failed: (proposer(net, S1)->phase == PAXOS_PHASE_PROPOSE), function pair_prepares, file progress.c, line 29.

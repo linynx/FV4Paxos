@@ -1,0 +1,25 @@
+=================================================================
+==15511==ERROR: AddressSanitizer: attempting double-free on 0x602000000930 in thread T0:
+    #0 0x000103739368  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000102d25594  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x100001594)
+    #2 0x000102d2d18c  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x10000918c)
+    #3 0x000102d2cb1c  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x100008b1c)
+    #4 0x000102d2e0c0  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x10000a0c0)
+    #5 0x0001987ccd78  (/usr/lib/dyld:arm64e+0x31d78)
+
+0x602000000930 is located 0 bytes inside of 3-byte region [0x602000000930,0x602000000933)
+freed by thread T0 here:
+    #0 0x000103739368  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000102d25688  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x100001688)
+    #2 0x000102d2e070  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x10000a070)
+    #3 0x0001987ccd78  (/usr/lib/dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+    #0 0x000103739560  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x000102d24f14  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x100000f14)
+    #2 0x000102d2bf50  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x100007f50)
+    #3 0x000102d2dce8  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x100009ce8)
+    #4 0x0001987ccd78  (/usr/lib/dyld:arm64e+0x31d78)
+
+SUMMARY: AddressSanitizer: double-free (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/T1/build/corpus:arm64+0x100001594) 
+==15511==ABORTING

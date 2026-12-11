@@ -1,0 +1,181 @@
+$ ./build/explore_rand rand 120 12 3 20000 800 101
+config inits=120 timers=12 cmds=3 episodes=20000 steps=800 seed=101 duplication=on reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=11951401
+handler_steps=16000000 steps_with_two_successors=78962 episodes_with_a_learner=9621 episodes_all_learned=7455 max_proposal_n=14 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 25.13
+user 24.60
+sys 0.14
+exit=0
+
+$ ./build/explore_rand randp 120 12 3 20000 800 102
+config inits=120 timers=12 cmds=3 episodes=20000 steps=800 seed=102 duplication=on reply_canonicalisation=off dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+handler_steps=16000000 steps_with_two_successors=104378 episodes_with_a_learner=16688 episodes_all_learned=16049 max_proposal_n=15 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 43.12
+user 42.57
+sys 0.16
+exit=0
+
+$ ./build/explore_rand rand1 120 12 3 20000 800 103
+config inits=120 timers=12 cmds=3 episodes=20000 steps=800 seed=103 duplication=off reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=399061
+handler_steps=3767094 steps_with_two_successors=349790 episodes_with_a_learner=19994 episodes_all_learned=19994 max_proposal_n=15 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 8.67
+user 8.51
+sys 0.08
+exit=0
+
+$ ./build/explore_rand rand 121 12 3 20000 800 104
+config inits=121 timers=12 cmds=3 episodes=20000 steps=800 seed=104 duplication=on reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=11924572
+handler_steps=16000000 steps_with_two_successors=83362 episodes_with_a_learner=10056 episodes_all_learned=7889 max_proposal_n=14 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 27.51
+user 26.16
+sys 0.21
+exit=0
+
+$ ./build/explore_rand randp 121 12 3 20000 800 105
+config inits=121 timers=12 cmds=3 episodes=20000 steps=800 seed=105 duplication=on reply_canonicalisation=off dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+handler_steps=16000000 steps_with_two_successors=108575 episodes_with_a_learner=16996 episodes_all_learned=16301 max_proposal_n=15 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 47.51
+user 45.88
+sys 0.18
+exit=0
+
+$ ./build/explore_rand rand1 121 12 3 20000 800 106
+config inits=121 timers=12 cmds=3 episodes=20000 steps=800 seed=106 duplication=off reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=382686
+handler_steps=3790632 steps_with_two_successors=353223 episodes_with_a_learner=19993 episodes_all_learned=19993 max_proposal_n=15 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 9.75
+user 9.05
+sys 0.25
+exit=0
+
+$ ./build/explore_rand rand 122 12 3 20000 800 107
+config inits=122 timers=12 cmds=3 episodes=20000 steps=800 seed=107 duplication=on reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=11923110
+handler_steps=16000000 steps_with_two_successors=83875 episodes_with_a_learner=10176 episodes_all_learned=7977 max_proposal_n=14 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 28.95
+user 27.21
+sys 0.44
+exit=0
+
+$ ./build/explore_rand randp 122 12 3 20000 800 108
+config inits=122 timers=12 cmds=3 episodes=20000 steps=800 seed=108 duplication=on reply_canonicalisation=off dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+handler_steps=16000000 steps_with_two_successors=108672 episodes_with_a_learner=16985 episodes_all_learned=16327 max_proposal_n=15 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 43.99
+user 43.15
+sys 0.21
+exit=0
+
+$ ./build/explore_rand rand1 122 12 3 20000 800 109
+config inits=122 timers=12 cmds=3 episodes=20000 steps=800 seed=109 duplication=off reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=383243
+handler_steps=3790632 steps_with_two_successors=353257 episodes_with_a_learner=19990 episodes_all_learned=19990 max_proposal_n=15 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 8.80
+user 8.55
+sys 0.09
+exit=0
+
+$ ./build/explore_rand rand 112 12 3 20000 800 110
+config inits=112 timers=12 cmds=3 episodes=20000 steps=800 seed=110 duplication=on reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=11929125
+handler_steps=16000000 steps_with_two_successors=82907 episodes_with_a_learner=9980 episodes_all_learned=7764 max_proposal_n=14 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 25.84
+user 25.18
+sys 0.16
+exit=0
+
+$ ./build/explore_rand randp 112 12 3 20000 800 111
+config inits=112 timers=12 cmds=3 episodes=20000 steps=800 seed=111 duplication=on reply_canonicalisation=off dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+handler_steps=16000000 steps_with_two_successors=108801 episodes_with_a_learner=17009 episodes_all_learned=16287 max_proposal_n=14 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 45.55
+user 44.37
+sys 0.32
+exit=0
+
+$ ./build/explore_rand rand1 112 12 3 20000 800 112
+config inits=112 timers=12 cmds=3 episodes=20000 steps=800 seed=112 duplication=off reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=382480
+handler_steps=3795414 steps_with_two_successors=354155 episodes_with_a_learner=19995 episodes_all_learned=19995 max_proposal_n=15 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 9.45
+user 9.28
+sys 0.11
+exit=0
+
+$ ./build/explore_rand rand 100 12 3 20000 800 113
+config inits=100 timers=12 cmds=3 episodes=20000 steps=800 seed=113 duplication=on reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=11968885
+handler_steps=16000000 steps_with_two_successors=73939 episodes_with_a_learner=9129 episodes_all_learned=7130 max_proposal_n=14 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 27.22
+user 26.65
+sys 0.24
+exit=0
+
+$ ./build/explore_rand randp 100 12 3 20000 800 114
+config inits=100 timers=12 cmds=3 episodes=20000 steps=800 seed=114 duplication=on reply_canonicalisation=off dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+handler_steps=16000000 steps_with_two_successors=97410 episodes_with_a_learner=16189 episodes_all_learned=15550 max_proposal_n=14 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 47.21
+user 45.99
+sys 0.32
+exit=0
+
+$ ./build/explore_rand rand1 100 12 3 20000 800 115
+config inits=100 timers=12 cmds=3 episodes=20000 steps=800 seed=115 duplication=off reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=417036
+handler_steps=3737043 steps_with_two_successors=344758 episodes_with_a_learner=19987 episodes_all_learned=19987 max_proposal_n=15 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 9.42
+user 9.17
+sys 0.12
+exit=0
+
+$ ./build/explore_rand rand 102 12 3 20000 800 116
+config inits=102 timers=12 cmds=3 episodes=20000 steps=800 seed=116 duplication=on reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=11950275
+handler_steps=16000000 steps_with_two_successors=79183 episodes_with_a_learner=9630 episodes_all_learned=7457 max_proposal_n=14 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 28.28
+user 27.55
+sys 0.24
+exit=0
+
+$ ./build/explore_rand randp 102 12 3 20000 800 117
+config inits=102 timers=12 cmds=3 episodes=20000 steps=800 seed=117 duplication=on reply_canonicalisation=off dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+handler_steps=16000000 steps_with_two_successors=104088 episodes_with_a_learner=16721 episodes_all_learned=16058 max_proposal_n=14 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 48.31
+user 47.15
+sys 0.33
+exit=0
+
+$ ./build/explore_rand rand1 102 12 3 20000 800 118
+config inits=102 timers=12 cmds=3 episodes=20000 steps=800 seed=118 duplication=off reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=399486
+handler_steps=3771885 steps_with_two_successors=350633 episodes_with_a_learner=19993 episodes_all_learned=19993 max_proposal_n=15 episodes_cut_by_message_table=0
+RESULT: RANDOM WALK, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 9.60
+user 9.31
+sys 0.12
+exit=0
+
+finished

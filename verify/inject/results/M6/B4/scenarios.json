@@ -1,0 +1,1592 @@
+{
+ "variant": "B4",
+ "meta": {
+  "id": "B4",
+  "group": "reference",
+  "c_source": "verify/inject/faults/B4/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": "verify/inject/faults/B4/server.go",
+  "description": "reference fault (Go and C changed identically): AcceptResponses are no longer checked against the proposer's session. Go (server.go, AcceptResponse handling): the SessionId condition is dropped from the 'Phase == Accept' block (now line 239) and from the 'Phase != Accept' block (now line 291), and the 'acceptRes.SessionId != server.proposer.SessionId' block (wrongIdNode) is deleted, so every AcceptResponse goes to exactly one block: processed (dedup, count, possible advance to decide) in the accept phase whatever its session, an unchanged copy otherwise. ProposeResponse handling unchanged. C: handle_reply guard (c1/paxos.c:432, now verify/inject/faults/B4/paxos.c:439) becomes if (proposer->phase != expected_phase || (preparing && message->session_id != proposer->session_id)); prepare replies still checked",
+  "activation": "an AcceptResponse is handled while the proposer is in the accept phase and the reply's session id differs from the proposer's current session id (a reply from an older session, since session ids only grow). Markers: C INJECT_HIT() at verify/inject/faults/B4/paxos.c:444 (if (!preparing && message->session_id != proposer->session_id), just after the guard); Go injectHit() at verify/inject/faults/B4/server.go:241 (if acceptRes.SessionId != server.proposer.SessionId, first statement of the 'Phase == Accept' block)",
+  "c_marker": true,
+  "go_marker": true,
+  "scored": true,
+  "target": [
+   "Q5b"
+  ],
+  "trigger": "S1b (s1 timer at most twice): s1 reaches the accept phase of session 1, some acceptor's session-1 AcceptResponse stays in the network, s1 retries and reaches the accept phase of session 2, then the stale reply is delivered and counted for session 2; s1 can then emit DecideRequest for ballot 2 with fewer than a majority of ballot-2 acceptances (Q5b: chosenAt(ballot, value) false). Needs a pending session-k AcceptResponse while its proposer is in the accept phase of a later session, so the scenarios with at most one timer per node (S0, S1a, S2a, S2b, S2c, S3, S3d) cannot activate it, nor can S1c (it starts from S0's terminal state, where no AcceptResponse can be pending because delivering one is always enabled); besides S1b only S3r can (s1 twice, s3 cut off: s1 and s2 suffice). Reasoned from the scenario definitions, not run. Expected to show in M6 on S1b; M2 and M5 compare Go with C and are blind by construction. Smoke: the six fixed scenarios of tests/scenarios.txt never activate it (markers 0 / not fired, Go and C traces identical and equal to BASE, C ASan/UBSan clean). Directed case smoke/stale_accept.txt (a path of S1b): both markers fire once at step 11, where the stale session-1 reply is counted (bits=010); Go and C B4 traces identical (128 lines each); at step 13 s1's own ballot-2 accept brings the count to two (bits=110: s1's ballot-2 accept plus s2's stale ballot-1 accept), so the handler returns two successors, a decide node that sends DecideRequest(v1) with session 2 and an accept node that keeps waiting, where BASE returns one accept node with one response (bits=100)"
+ },
+ "results": {
+  "S3": {
+   "classes": {
+    "learned=0 s1:phase=accept,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=2": {
+     "count": 1,
+     "depth": 9,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=1": {
+     "count": 1,
+     "depth": 5,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=3": {
+     "count": 1,
+     "depth": 11,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": null,
+   "alarm_texts": [],
+   "progress_lines": [
+    "PROGRESS goal=both s1 and s2 learned: states=23 goal_states=1 live_states=21 dead_states=2 (dead and terminal=2)",
+    "PROGRESS dead states by remaining budget: retry_timer_budget_left=0 retry_timer_budget_exhausted=2 | drop_budget_left=0",
+    "PROGRESS edges from a live state into a dead state: 4 (distinct dead states entered: 2)",
+    "PROGRESS   entry by keep-waiting successor (successor 1 of 2): 4 edges",
+    "PROGRESS   entry by drop: 0 edges",
+    "PROGRESS   entry by timer: 0 edges",
+    "PROGRESS   entry by other delivery: 0 edges"
+   ],
+   "crosscheck": true,
+   "witness": "W1 chosen_states=8 W2 learned_states=3 W3 two_successor_deliveries=4 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=0 prepare_rejected_edges=0",
+   "finished": true,
+   "states": 23,
+   "edges": 33,
+   "protocol_states": 23,
+   "protocol_edges": 33,
+   "max_depth": 11,
+   "search_s": 0.0,
+   "mode": "full",
+   "goal": {
+    "name": "s1+s2_learned",
+    "goal_states": 1,
+    "s1s2_states": 1,
+    "all3_states": 0
+   },
+   "terminals": [
+    2,
+    0,
+    1,
+    0
+   ],
+   "new_deficient": 0,
+   "deficit": 0,
+   "alarm_edges": 0,
+   "alarm_props": {},
+   "dead": {
+    "goal": "s1+s2_learned",
+    "states": 23,
+    "goal_states": 1,
+    "dead_states": 2,
+    "dead_terminal": 2,
+    "dead_with_retry_budget_left": 0,
+    "ref_loaded": "true",
+    "dead_live_on_base": 0,
+    "dead_live_on_base_protocol_keys": 0,
+    "dead_not_on_base": 0,
+    "dead_also_dead_on_base": 2
+   },
+   "done": true,
+   "examples": [],
+   "run": "direct",
+   "exit": 0,
+   "wall_s": 0.2,
+   "peak_mb": 6.0,
+   "status": "finished",
+   "activated": false,
+   "diagnostics": [],
+   "progress_loss": [],
+   "flags": [],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      2,
+      0,
+      1,
+      0
+     ],
+     "base": [
+      2,
+      0,
+      1,
+      0
+     ]
+    },
+    "goal_states": {
+     "variant": 1,
+     "base": 1,
+     "base_source": "baseline log (W9)"
+    },
+    "s1s2_states": {
+     "variant": 1,
+     "base": 1
+    },
+    "dead_states": {
+     "variant": 2,
+     "base": 2
+    },
+    "with_history_states_edges": {
+     "variant": [
+      23,
+      33
+     ],
+     "base": [
+      23,
+      33
+     ]
+    }
+   }
+  },
+  "S3d": {
+   "classes": {
+    "learned=0 s1:phase=accept,sid=1,N=1,ok=1/1 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=2": {
+     "count": 2,
+     "depth": 8,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=accept,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=2": {
+     "count": 1,
+     "depth": 9,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=1,N=1,ok=1/1 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=1": {
+     "count": 2,
+     "depth": 4,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=1": {
+     "count": 1,
+     "depth": 5,
+     "new_deficient": false
+    },
+    "learned=1 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=3": {
+     "count": 1,
+     "depth": 11,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=3": {
+     "count": 1,
+     "depth": 11,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": null,
+   "alarm_texts": [],
+   "progress_lines": [
+    "PROGRESS goal=both s1 and s2 learned: states=37 goal_states=1 live_states=21 dead_states=16 (dead and terminal=7)",
+    "PROGRESS dead states by remaining budget: retry_timer_budget_left=0 retry_timer_budget_exhausted=16 | drop_budget_left=2",
+    "PROGRESS edges from a live state into a dead state: 18 (distinct dead states entered: 16)",
+    "PROGRESS   entry by keep-waiting successor (successor 1 of 2): 4 edges",
+    "PROGRESS   entry by drop: 14 edges",
+    "PROGRESS   entry by timer: 0 edges",
+    "PROGRESS   entry by other delivery: 0 edges"
+   ],
+   "crosscheck": true,
+   "witness": "W1 chosen_states=12 W2 learned_states=4 W3 two_successor_deliveries=4 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=0 prepare_rejected_edges=0",
+   "finished": true,
+   "states": 37,
+   "edges": 56,
+   "protocol_states": 37,
+   "protocol_edges": 56,
+   "max_depth": 11,
+   "search_s": 0.0,
+   "mode": "full",
+   "goal": {
+    "name": "s1+s2_learned",
+    "goal_states": 1,
+    "s1s2_states": 1,
+    "all3_states": 0
+   },
+   "terminals": [
+    6,
+    1,
+    1,
+    0
+   ],
+   "new_deficient": 0,
+   "deficit": 0,
+   "alarm_edges": 0,
+   "alarm_props": {},
+   "dead": {
+    "goal": "s1+s2_learned",
+    "states": 37,
+    "goal_states": 1,
+    "dead_states": 16,
+    "dead_terminal": 7,
+    "dead_with_retry_budget_left": 0,
+    "ref_loaded": "true",
+    "dead_live_on_base": 0,
+    "dead_live_on_base_protocol_keys": 0,
+    "dead_not_on_base": 0,
+    "dead_also_dead_on_base": 16
+   },
+   "done": true,
+   "examples": [],
+   "run": "direct",
+   "exit": 0,
+   "wall_s": 0.19,
+   "peak_mb": 7.0,
+   "status": "finished",
+   "activated": false,
+   "diagnostics": [],
+   "progress_loss": [],
+   "flags": [],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      6,
+      1,
+      1,
+      0
+     ],
+     "base": [
+      6,
+      1,
+      1,
+      0
+     ]
+    },
+    "goal_states": {
+     "variant": 1,
+     "base": 1,
+     "base_source": "baseline log (W9)"
+    },
+    "s1s2_states": {
+     "variant": 1,
+     "base": 1
+    },
+    "dead_states": {
+     "variant": 16,
+     "base": 16
+    },
+    "with_history_states_edges": {
+     "variant": [
+      37,
+      56
+     ],
+     "base": [
+      37,
+      56
+     ]
+    }
+   }
+  },
+  "S1c": {
+   "classes": {
+    "learned=3 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 4,
+     "depth": 16,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": null,
+   "alarm_texts": [],
+   "progress_lines": [],
+   "crosscheck": true,
+   "witness": "W1 chosen_states=991 W2 learned_states=991 W3 two_successor_deliveries=156 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=0 prepare_rejected_edges=195",
+   "finished": true,
+   "states": 991,
+   "edges": 3070,
+   "protocol_states": 847,
+   "protocol_edges": 2746,
+   "max_depth": 16,
+   "search_s": 0.02,
+   "mode": "full",
+   "goal": {
+    "name": "all3_learned",
+    "goal_states": 991,
+    "s1s2_states": 991,
+    "all3_states": 991
+   },
+   "terminals": [
+    0,
+    0,
+    0,
+    4
+   ],
+   "new_deficient": 0,
+   "deficit": 0,
+   "alarm_edges": 0,
+   "alarm_props": {},
+   "dead": {
+    "goal": "all3_learned",
+    "states": 991,
+    "goal_states": 991,
+    "dead_states": 0,
+    "dead_terminal": 0,
+    "dead_with_retry_budget_left": 0,
+    "ref_loaded": "true",
+    "dead_live_on_base": 0,
+    "dead_live_on_base_protocol_keys": 0,
+    "dead_not_on_base": 0,
+    "dead_also_dead_on_base": 0
+   },
+   "done": true,
+   "examples": [],
+   "run": "direct",
+   "exit": 0,
+   "wall_s": 0.24,
+   "peak_mb": 13.0,
+   "status": "finished",
+   "activated": false,
+   "diagnostics": [],
+   "progress_loss": [],
+   "flags": [],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "base": [
+      0,
+      0,
+      0,
+      4
+     ]
+    },
+    "goal_states": {
+     "variant": 991,
+     "base": 991,
+     "base_source": "m6/base_ref manifest (lean: not available)"
+    },
+    "s1s2_states": {
+     "variant": 991,
+     "base": 991
+    },
+    "dead_states": {
+     "variant": 0,
+     "base": 0
+    },
+    "with_history_states_edges": {
+     "variant": [
+      991,
+      3070
+     ],
+     "base": [
+      991,
+      3070
+     ]
+    }
+   }
+  },
+  "S0": {
+   "classes": {
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 16,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": null,
+   "alarm_texts": [],
+   "progress_lines": [],
+   "crosscheck": true,
+   "witness": "W1 chosen_states=798 W2 learned_states=526 W3 two_successor_deliveries=144 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=120 prepare_rejected_edges=195",
+   "finished": true,
+   "states": 883,
+   "edges": 2842,
+   "protocol_states": 883,
+   "protocol_edges": 2842,
+   "max_depth": 16,
+   "search_s": 0.02,
+   "mode": "full",
+   "goal": {
+    "name": "all3_learned",
+    "goal_states": 79,
+    "s1s2_states": 155,
+    "all3_states": 79
+   },
+   "terminals": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "new_deficient": 0,
+   "deficit": 0,
+   "alarm_edges": 0,
+   "alarm_props": {},
+   "dead": {
+    "goal": "all3_learned",
+    "states": 883,
+    "goal_states": 79,
+    "dead_states": 0,
+    "dead_terminal": 0,
+    "dead_with_retry_budget_left": 0,
+    "ref_loaded": "true",
+    "dead_live_on_base": 0,
+    "dead_live_on_base_protocol_keys": 0,
+    "dead_not_on_base": 0,
+    "dead_also_dead_on_base": 0
+   },
+   "done": true,
+   "examples": [],
+   "run": "direct",
+   "exit": 0,
+   "wall_s": 0.21,
+   "peak_mb": 13.0,
+   "status": "finished",
+   "activated": false,
+   "diagnostics": [],
+   "progress_loss": [],
+   "flags": [],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "base": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "goal_states": {
+     "variant": 79,
+     "base": 79,
+     "base_source": "m6/base_ref manifest (lean: not available)"
+    },
+    "s1s2_states": {
+     "variant": 155,
+     "base": 155
+    },
+    "dead_states": {
+     "variant": 0,
+     "base": 0
+    },
+    "with_history_states_edges": {
+     "variant": [
+      883,
+      2842
+     ],
+     "base": [
+      883,
+      2842
+     ]
+    }
+   }
+  },
+  "S3r": {
+   "classes": {
+    "learned=0 s1:phase=accept,sid=2,N=1,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=3": {
+     "count": 1,
+     "depth": 14,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=accept,sid=2,N=2,ok=0/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4": {
+     "count": 1,
+     "depth": 18,
+     "new_deficient": true
+    },
+    "learned=0 s1:phase=accept,sid=2,N=2,ok=1/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4": {
+     "count": 3,
+     "depth": 18,
+     "new_deficient": true
+    },
+    "learned=0 s1:phase=accept,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=3": {
+     "count": 1,
+     "depth": 14,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=accept,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4": {
+     "count": 4,
+     "depth": 18,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=2,N=1,ok=0/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=2": {
+     "count": 1,
+     "depth": 10,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=2,N=1,ok=1/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=2": {
+     "count": 1,
+     "depth": 10,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=2,N=1,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=2": {
+     "count": 1,
+     "depth": 10,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=2": {
+     "count": 1,
+     "depth": 10,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=3": {
+     "count": 4,
+     "depth": 14,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=accept,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=5": {
+     "count": 1,
+     "depth": 20,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=decide,sid=2,N=1,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4": {
+     "count": 1,
+     "depth": 16,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4": {
+     "count": 1,
+     "depth": 16,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=5": {
+     "count": 4,
+     "depth": 20,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=6": {
+     "count": 1,
+     "depth": 22,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=propose,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4": {
+     "count": 1,
+     "depth": 16,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": {
+    "depth": 14,
+    "props": [
+     "Q5b"
+    ],
+    "text": [
+     "Q5b: s1 emitted DecideRequest(\"v1\") sid=2, ballot 2, but chosenAt(2,\"v1\") is false; votes={(s1,1,\"v1\") (s2,1,\"v1\")}"
+    ]
+   },
+   "alarm_texts": [
+    "Q5b: s1 emitted DecideRequest(\"v1\") sid=2, ballot 2, but chosenAt(2,\"v1\") is false; votes={(s1,1,\"v1\") (s2,1,\"v1\")}"
+   ],
+   "progress_lines": [
+    "PROGRESS goal=both s1 and s2 learned: states=1424 goal_states=103 live_states=1078 dead_states=346 (dead and terminal=18)",
+    "PROGRESS dead states by remaining budget: retry_timer_budget_left=0 retry_timer_budget_exhausted=346 | drop_budget_left=0",
+    "PROGRESS edges from a live state into a dead state: 320 (distinct dead states entered: 200)",
+    "PROGRESS   entry by keep-waiting successor (successor 1 of 2): 236 edges",
+    "PROGRESS   entry by drop: 0 edges",
+    "PROGRESS   entry by timer: 2 edges",
+    "PROGRESS   entry by other delivery: 82 edges"
+   ],
+   "crosscheck": true,
+   "witness": "W1 chosen_states=719 W2 learned_states=297 W3 two_successor_deliveries=256 W5 already_counted_edges=80 W6 old_session_reply_edges=1014 (of_which_noop_verified=826) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=0 prepare_rejected_edges=240",
+   "finished": true,
+   "states": 1424,
+   "edges": 3715,
+   "protocol_states": 1356,
+   "protocol_edges": 3587,
+   "max_depth": 22,
+   "search_s": 0.02,
+   "mode": "full",
+   "goal": {
+    "name": "s1+s2_learned",
+    "goal_states": 103,
+    "s1s2_states": 103,
+    "all3_states": 0
+   },
+   "terminals": [
+    18,
+    0,
+    9,
+    0
+   ],
+   "new_deficient": 4,
+   "deficit": 0,
+   "alarm_edges": 50,
+   "alarm_props": {
+    "Q5a": 24,
+    "Q5b": 26
+   },
+   "dead": {
+    "goal": "s1+s2_learned",
+    "states": 1424,
+    "goal_states": 103,
+    "dead_states": 346,
+    "dead_terminal": 18,
+    "dead_with_retry_budget_left": 0,
+    "ref_loaded": "true",
+    "dead_live_on_base": 0,
+    "dead_live_on_base_protocol_keys": 0,
+    "dead_not_on_base": 134,
+    "dead_also_dead_on_base": 212
+   },
+   "done": true,
+   "examples": [
+    {
+     "scenario": "S3r",
+     "kind": "alarm",
+     "events": 14,
+     "prefix_events": 0,
+     "fixture": [
+      "init m6_S3r_alarm v1 - -",
+      "timer 0 0 0",
+      "deliver 1 0 0 0",
+      "deliver 2 1 0 0",
+      "deliver 3 0 1 0",
+      "deliver 4 3 0 0",
+      "deliver 5 4 0 0",
+      "deliver 6 4 1 0",
+      "timer 7 0 0",
+      "deliver 8 7 0 0",
+      "deliver 9 8 0 0",
+      "deliver 10 7 1 0",
+      "deliver 11 10 0 0",
+      "deliver 12 5 0 0",
+      "deliver 13 6 0 0"
+     ],
+     "expect": {
+      "0": {
+       "np": "2",
+       "na": "1",
+       "va": "s:v1",
+       "agreed": "nil",
+       "n": "2",
+       "phase": "decide",
+       "max": "1",
+       "value": "s:v1",
+       "success": "0",
+       "responses": "0",
+       "bits": "000",
+       "session": "2",
+       "initial": "s:v1"
+      },
+      "1": {
+       "np": "2",
+       "na": "1",
+       "va": "s:v1",
+       "agreed": "nil",
+       "n": "0",
+       "phase": "",
+       "max": "0",
+       "value": "nil",
+       "success": "0",
+       "responses": "0",
+       "bits": "000",
+       "session": "0",
+       "initial": "nil"
+      },
+      "2": {
+       "np": "0",
+       "na": "0",
+       "va": "nil",
+       "agreed": "nil",
+       "n": "0",
+       "phase": "",
+       "max": "0",
+       "value": "nil",
+       "success": "0",
+       "responses": "0",
+       "bits": "000",
+       "session": "0",
+       "initial": "nil"
+      }
+     },
+     "expect_out": [
+      "DRQ s1 s1 2 s:v1",
+      "DRQ s1 s2 2 s:v1",
+      "DRQ s1 s3 2 s:v1"
+     ],
+     "note": "Q5b: s1 emitted DecideRequest(\"v1\") sid=2, ballot 2, but chosenAt(2,\"v1\") is false; votes={(s1,1,\"v1\") (s2,1,\"v1\")}",
+     "prefix": "",
+     "path": "timer s1; prepare s1->s1; promise s1->s1; prepare s1->s2; promise s2->s1 #0/2; accept-request s1->s1; accept-request s1->s2; timer s1; prepare s1->s1; promise s1->s1; prepare s1->s2; promise s2->s1 #0/2; accept-response s1->s1; accept-response s2->s1 #0/2",
+     "last": "target=0",
+     "drops_left_out": 0,
+     "fixture_file": "verify/inject/results/M6/B4/ex1_S3r_alarm.fixture.txt",
+     "replay": {
+      "go_variant": {
+       "exit": 0,
+       "trace_lines": 128,
+       "steps_replayed": 14,
+       "steps_in_fixture": 14,
+       "result": "reached",
+       "detail": "all 14 steps replayed; end state of s1,s2,s3 and the last outbox equal the search's",
+       "marker_fired": true
+      },
+      "go_base": {
+       "exit": 0,
+       "trace_lines": 123,
+       "steps_replayed": 14,
+       "steps_in_fixture": 14,
+       "result": "different-end-state",
+       "detail": "node s1 phase: expected decide, replay accept; last outbox: expected ['DRQ s1 s1 2 s:v1', 'DRQ s1 s2 2 s:v1', 'DRQ s1 s3 2 s:v1'], replay []"
+      },
+      "c_variant": {
+       "exit": 0,
+       "trace_lines": 128,
+       "steps_replayed": 14,
+       "steps_in_fixture": 14,
+       "result": "reached",
+       "detail": "all 14 steps replayed; end state of s1,s2,s3 and the last outbox equal the search's",
+       "build": "built with -Werror as verify/reference/replay.sh, plus -DINJECT_TRACE and m6/inject_dump.c",
+       "marker_hits": 2,
+       "identical_to_go_trace": true
+      }
+     },
+     "L1": true
+    }
+   ],
+   "run": "direct",
+   "exit": 0,
+   "wall_s": 0.21,
+   "peak_mb": 13.0,
+   "status": "finished",
+   "activated": true,
+   "diagnostics": [
+    "diagnostic only: 4 terminal state(s) below the BASE maximum (2 learners) in 2 class(es) absent on BASE, e.g. 'learned=0 s1:phase=accept,sid=2,N=2,ok=0/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4'"
+   ],
+   "progress_loss": [],
+   "flags": [
+    "safety-alarm"
+   ],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      18,
+      0,
+      9,
+      0
+     ],
+     "base": [
+      14,
+      0,
+      9,
+      0
+     ]
+    },
+    "goal_states": {
+     "variant": 103,
+     "base": 79,
+     "base_source": "baseline log (W9)"
+    },
+    "s1s2_states": {
+     "variant": 103,
+     "base": 79
+    },
+    "dead_states": {
+     "variant": 346,
+     "base": 212
+    },
+    "with_history_states_edges": {
+     "variant": [
+      1424,
+      3715
+     ],
+     "base": [
+      1154,
+      3061
+     ]
+    }
+   }
+  },
+  "S1a": {
+   "classes": {
+    "learned=0 s1:phase=accept,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=0": {
+     "count": 4,
+     "depth": 12,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=accept,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=1 drop=1 undeliverable_pending=0": {
+     "count": 4,
+     "depth": 13,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=1,N=1,ok=1/2 any_time_timers_used=[0 0 0] dup=1 drop=1 undeliverable_pending=0": {
+     "count": 4,
+     "depth": 8,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=0": {
+     "count": 4,
+     "depth": 6,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=1 drop=1 undeliverable_pending=0": {
+     "count": 4,
+     "depth": 7,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=0": {
+     "count": 2,
+     "depth": 16,
+     "new_deficient": false
+    },
+    "learned=2 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=1 drop=1 undeliverable_pending=0": {
+     "count": 2,
+     "depth": 17,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 16,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=0": {
+     "count": 3,
+     "depth": 15,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=1 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 17,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=1 drop=1 undeliverable_pending=0": {
+     "count": 3,
+     "depth": 16,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": null,
+   "alarm_texts": [],
+   "progress_lines": [],
+   "crosscheck": true,
+   "witness": "W1 chosen_states=22922 W2 learned_states=15125 W3 two_successor_deliveries=3134 W5 already_counted_edges=486 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=3628 prepare_rejected_edges=8631",
+   "finished": true,
+   "states": 24676,
+   "edges": 121270,
+   "protocol_states": 24676,
+   "protocol_edges": 121270,
+   "max_depth": 17,
+   "search_s": 0.5,
+   "mode": "full",
+   "goal": {
+    "name": "all3_learned",
+    "goal_states": 1636,
+    "s1s2_states": 3967,
+    "all3_states": 1636
+   },
+   "terminals": [
+    20,
+    0,
+    4,
+    8
+   ],
+   "new_deficient": 0,
+   "deficit": 0,
+   "alarm_edges": 0,
+   "alarm_props": {},
+   "dead": {
+    "goal": "all3_learned",
+    "states": 24676,
+    "goal_states": 1636,
+    "dead_states": 7062,
+    "dead_terminal": 24,
+    "dead_with_retry_budget_left": 0,
+    "ref_loaded": "true",
+    "dead_live_on_base": 0,
+    "dead_live_on_base_protocol_keys": 0,
+    "dead_not_on_base": 0,
+    "dead_also_dead_on_base": 7062
+   },
+   "done": true,
+   "examples": [],
+   "run": "direct",
+   "exit": 0,
+   "wall_s": 1.05,
+   "peak_mb": 50.0,
+   "status": "finished",
+   "activated": false,
+   "diagnostics": [],
+   "progress_loss": [],
+   "flags": [],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      20,
+      0,
+      4,
+      8
+     ],
+     "base": [
+      20,
+      0,
+      4,
+      8
+     ]
+    },
+    "goal_states": {
+     "variant": 1636,
+     "base": 1636,
+     "base_source": "m6/base_ref manifest (lean: not available)"
+    },
+    "s1s2_states": {
+     "variant": 3967,
+     "base": 3967
+    },
+    "dead_states": {
+     "variant": 7062,
+     "base": 7062
+    },
+    "with_history_states_edges": {
+     "variant": [
+      24676,
+      121270
+     ],
+     "base": [
+      24676,
+      121270
+     ]
+    }
+   }
+  },
+  "S2a": {
+   "classes": {
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=0/3 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=1/3 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=propose,sid=1,N=1,ok=0/3 s2:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=propose,sid=1,N=1,ok=1/3 s2:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": null,
+   "alarm_texts": [],
+   "progress_lines": [],
+   "crosscheck": true,
+   "witness": "W1 chosen_states=144558 W2 learned_states=103180 W3 two_successor_deliveries=21012 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=22392 prepare_rejected_edges=138402",
+   "finished": true,
+   "states": 152462,
+   "edges": 796736,
+   "protocol_states": 152462,
+   "protocol_edges": 796736,
+   "max_depth": 23,
+   "search_s": 4.25,
+   "mode": "full",
+   "goal": {
+    "name": "all3_learned",
+    "goal_states": 17242,
+    "s1s2_states": 32538,
+    "all3_states": 17242
+   },
+   "terminals": [
+    0,
+    0,
+    0,
+    4
+   ],
+   "new_deficient": 0,
+   "deficit": 0,
+   "alarm_edges": 0,
+   "alarm_props": {},
+   "dead": {
+    "goal": "all3_learned",
+    "states": 152462,
+    "goal_states": 17242,
+    "dead_states": 0,
+    "dead_terminal": 0,
+    "dead_with_retry_budget_left": 0,
+    "ref_loaded": "true",
+    "dead_live_on_base": 0,
+    "dead_live_on_base_protocol_keys": 0,
+    "dead_not_on_base": 0,
+    "dead_also_dead_on_base": 0
+   },
+   "done": true,
+   "examples": [],
+   "run": "direct",
+   "exit": 0,
+   "wall_s": 7.43,
+   "peak_mb": 224.0,
+   "status": "finished",
+   "activated": false,
+   "diagnostics": [],
+   "progress_loss": [],
+   "flags": [],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "base": [
+      0,
+      0,
+      0,
+      4
+     ]
+    },
+    "goal_states": {
+     "variant": 17242,
+     "base": 17242,
+     "base_source": "m6/base_ref manifest (lean: not available)"
+    },
+    "s1s2_states": {
+     "variant": 32538,
+     "base": 32538
+    },
+    "dead_states": {
+     "variant": 0,
+     "base": 0
+    },
+    "with_history_states_edges": {
+     "variant": [
+      152462,
+      796736
+     ],
+     "base": [
+      152462,
+      796736
+     ]
+    }
+   }
+  },
+  "S2b": {
+   "classes": {
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=decide,sid=1,N=2,ok=0/0 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 13,
+     "depth": 32,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=0/3 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=1/3 any_time_timers_used=[0 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": null,
+   "alarm_texts": [],
+   "progress_lines": [],
+   "witness": "W1 chosen_states=2054386 W2 learned_states=1771571 W3 two_successor_deliveries=586344 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=28827 W8a edges=0 states=0 W10 states=149832 prepare_rejected_edges=799779",
+   "finished": true,
+   "states": 2054471,
+   "edges": 12752517,
+   "protocol_states": 1625357,
+   "protocol_edges": 10412010,
+   "max_depth": 32,
+   "search_s": 83.96,
+   "mode": "lean",
+   "goal": {
+    "name": "all3_learned",
+    "goal_states": 562908,
+    "s1s2_states": 814284,
+    "all3_states": 562908
+   },
+   "terminals": [
+    0,
+    0,
+    0,
+    15
+   ],
+   "new_deficient": 0,
+   "deficit": 0,
+   "alarm_edges": 0,
+   "alarm_props": {},
+   "done": true,
+   "examples": [],
+   "run": "capped",
+   "exit": 0,
+   "wall_s": 84.39,
+   "peak_mb": 1167,
+   "queue_wait_s": 0.1,
+   "status": "finished",
+   "activated": false,
+   "diagnostics": [],
+   "progress_loss": [],
+   "flags": [],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      0,
+      0,
+      0,
+      15
+     ],
+     "base": [
+      0,
+      0,
+      0,
+      15
+     ]
+    },
+    "goal_states": {
+     "variant": 562908,
+     "base": null,
+     "base_source": "m6/base_ref manifest (lean: not available)"
+    },
+    "s1s2_states": {
+     "variant": 814284,
+     "base": 814284
+    },
+    "with_history_states_edges": {
+     "variant": [
+      2054471,
+      12752517
+     ],
+     "base": [
+      2054471,
+      12752517
+     ]
+    }
+   }
+  },
+  "S1b": {
+   "classes": {
+    "learned=0 s1:phase=accept,sid=2,N=2,ok=0/3 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 26,
+     "new_deficient": true
+    },
+    "learned=0 s1:phase=accept,sid=2,N=2,ok=1/3 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 10,
+     "depth": 26,
+     "new_deficient": true
+    },
+    "learned=0 s1:phase=propose,sid=2,N=1,ok=0/3 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 2,
+     "depth": 14,
+     "new_deficient": false
+    },
+    "learned=0 s1:phase=propose,sid=2,N=1,ok=1/3 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 2,
+     "depth": 14,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=2,N=1,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 24,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=propose,sid=2,N=1,ok=0/3 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=propose,sid=2,N=1,ok=1/3 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": {
+    "depth": 14,
+    "props": [
+     "Q5b"
+    ],
+    "text": [
+     "Q5b: s1 emitted DecideRequest(\"v1\") sid=2, ballot 2, but chosenAt(2,\"v1\") is false; votes={(s1,1,\"v1\") (s3,1,\"v1\")}"
+    ]
+   },
+   "alarm_texts": [
+    "Q5b: s1 emitted DecideRequest(\"v1\") sid=2, ballot 2, but chosenAt(2,\"v1\") is false; votes={(s1,1,\"v1\") (s3,1,\"v1\")}"
+   ],
+   "progress_lines": [],
+   "witness": "W1 chosen_states=4327729 W2 learned_states=3302464 W3 two_successor_deliveries=725356 W5 already_counted_edges=324063 W6 old_session_reply_edges=6795852 (of_which_noop_verified=5928968) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=378954 prepare_rejected_edges=1771659",
+   "finished": true,
+   "states": 4494586,
+   "edges": 27001191,
+   "protocol_states": 3539156,
+   "protocol_edges": 21927749,
+   "max_depth": 31,
+   "search_s": 169.84,
+   "mode": "lean",
+   "goal": {
+    "name": "all3_learned",
+    "goal_states": 817924,
+    "s1s2_states": 1291171,
+    "all3_states": 817924
+   },
+   "terminals": [
+    15,
+    0,
+    0,
+    27
+   ],
+   "new_deficient": 11,
+   "deficit": 0,
+   "alarm_edges": 134526,
+   "alarm_props": {
+    "Q5a": 58872,
+    "Q5b": 75654
+   },
+   "done": true,
+   "examples": [],
+   "run": "capped",
+   "exit": 0,
+   "wall_s": 170.32,
+   "peak_mb": 2345,
+   "queue_wait_s": 0.1,
+   "status": "finished",
+   "activated": true,
+   "diagnostics": [
+    "diagnostic only: 11 terminal state(s) below the BASE maximum (3 learners) in 2 class(es) absent on BASE, e.g. 'learned=0 s1:phase=accept,sid=2,N=2,ok=0/3 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0'"
+   ],
+   "progress_loss": [],
+   "flags": [
+    "safety-alarm"
+   ],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      15,
+      0,
+      0,
+      27
+     ],
+     "base": [
+      4,
+      0,
+      0,
+      27
+     ]
+    },
+    "goal_states": {
+     "variant": 817924,
+     "base": null,
+     "base_source": "m6/base_ref manifest (lean: not available)"
+    },
+    "s1s2_states": {
+     "variant": 1291171,
+     "base": 988426
+    },
+    "with_history_states_edges": {
+     "variant": [
+      4494586,
+      27001191
+     ],
+     "base": [
+      3061306,
+      18279531
+     ]
+    }
+   },
+   "example_note": "path not extracted (M6_HUNT=needed): a replayable alarm example exists in a smaller scenario"
+  },
+  "S2c": {
+   "classes": {
+    "learned=3 s1:phase=accept,sid=1,N=1,ok=0/3 s2:phase=decide,sid=1,N=2,ok=0/0 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 29,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=accept,sid=1,N=1,ok=1/3 s2:phase=decide,sid=1,N=2,ok=0/0 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 12,
+     "depth": 29,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=decide,sid=1,N=2,ok=0/0 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 13,
+     "depth": 32,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=0/3 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=1,ok=0/0 s2:phase=propose,sid=1,N=1,ok=1/3 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=2,ok=0/0 s2:phase=accept,sid=1,N=1,ok=0/3 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 29,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=2,ok=0/0 s2:phase=accept,sid=1,N=1,ok=1/3 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 12,
+     "depth": 29,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=2,ok=0/0 s2:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 13,
+     "depth": 32,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=decide,sid=1,N=2,ok=0/0 s2:phase=propose,sid=1,N=1,ok=1/3 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=propose,sid=1,N=1,ok=0/3 s2:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=propose,sid=1,N=1,ok=1/3 s2:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    },
+    "learned=3 s1:phase=propose,sid=1,N=1,ok=1/3 s2:phase=decide,sid=1,N=2,ok=0/0 any_time_timers_used=[1 1 0] dup=0 drop=0 undeliverable_pending=0": {
+     "count": 1,
+     "depth": 23,
+     "new_deficient": false
+    }
+   },
+   "first_alarm": null,
+   "alarm_texts": [],
+   "progress_lines": [],
+   "witness": "W1 chosen_states=5998666 W2 learned_states=4840166 W3 two_successor_deliveries=1509808 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=67332 W8a edges=0 states=0 W10 states=517392 prepare_rejected_edges=2470328",
+   "finished": true,
+   "states": 6127873,
+   "edges": 37181344,
+   "protocol_states": 5149125,
+   "protocol_edges": 31935104,
+   "max_depth": 32,
+   "search_s": 232.13,
+   "mode": "lean",
+   "goal": {
+    "name": "all3_learned",
+    "goal_states": 1335274,
+    "s1s2_states": 2024830,
+    "all3_states": 1335274
+   },
+   "terminals": [
+    0,
+    0,
+    0,
+    58
+   ],
+   "new_deficient": 0,
+   "deficit": 0,
+   "alarm_edges": 0,
+   "alarm_props": {},
+   "done": true,
+   "examples": [],
+   "run": "capped",
+   "exit": 0,
+   "wall_s": 232.75,
+   "peak_mb": 3123,
+   "status": "finished",
+   "activated": false,
+   "diagnostics": [],
+   "progress_loss": [],
+   "flags": [],
+   "vs_base": {
+    "terminals_by_learned": {
+     "variant": [
+      0,
+      0,
+      0,
+      58
+     ],
+     "base": [
+      0,
+      0,
+      0,
+      58
+     ]
+    },
+    "goal_states": {
+     "variant": 1335274,
+     "base": null,
+     "base_source": "m6/base_ref manifest (lean: not available)"
+    },
+    "s1s2_states": {
+     "variant": 2024830,
+     "base": 2024830
+    },
+    "with_history_states_edges": {
+     "variant": [
+      6127873,
+      37181344
+     ],
+     "base": [
+      6127873,
+      37181344
+     ]
+    }
+   }
+  }
+ },
+ "baseline": {
+  "S3": {
+   "log": "verify/monitor/out/scn_S3.log",
+   "terminals": [
+    2,
+    0,
+    1,
+    0
+   ],
+   "s1s2_states": 1,
+   "states": 23,
+   "edges": 33,
+   "max_learners": 2,
+   "progress": [
+    "PROGRESS goal=both s1 and s2 learned: states=23 goal_states=1 live_states=21 dead_states=2 (dead and terminal=2)",
+    "PROGRESS dead states by remaining budget: retry_timer_budget_left=0 retry_timer_budget_exhausted=2 | drop_budget_left=0",
+    "PROGRESS edges from a live state into a dead state: 4 (distinct dead states entered: 2)",
+    "PROGRESS   entry by keep-waiting successor (successor 1 of 2): 4 edges",
+    "PROGRESS   entry by drop: 0 edges",
+    "PROGRESS   entry by timer: 0 edges",
+    "PROGRESS   entry by other delivery: 0 edges"
+   ]
+  },
+  "S3d": {
+   "log": "verify/monitor/out/scn_S3d.log",
+   "terminals": [
+    6,
+    1,
+    1,
+    0
+   ],
+   "s1s2_states": 1,
+   "states": 37,
+   "edges": 56,
+   "max_learners": 2,
+   "progress": [
+    "PROGRESS goal=both s1 and s2 learned: states=37 goal_states=1 live_states=21 dead_states=16 (dead and terminal=7)",
+    "PROGRESS dead states by remaining budget: retry_timer_budget_left=0 retry_timer_budget_exhausted=16 | drop_budget_left=2",
+    "PROGRESS edges from a live state into a dead state: 18 (distinct dead states entered: 16)",
+    "PROGRESS   entry by keep-waiting successor (successor 1 of 2): 4 edges",
+    "PROGRESS   entry by drop: 14 edges",
+    "PROGRESS   entry by timer: 0 edges",
+    "PROGRESS   entry by other delivery: 0 edges"
+   ]
+  },
+  "S1c": {
+   "log": "verify/monitor/out/scn_S1c.log",
+   "terminals": [
+    0,
+    0,
+    0,
+    4
+   ],
+   "s1s2_states": 991,
+   "states": 991,
+   "edges": 3070,
+   "max_learners": 3,
+   "progress": []
+  },
+  "S0": {
+   "log": "verify/monitor/out/scn_S0.log",
+   "terminals": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "s1s2_states": 155,
+   "states": 883,
+   "edges": 2842,
+   "max_learners": 3,
+   "progress": []
+  },
+  "S3r": {
+   "log": "verify/monitor/out/scn_S3r.log",
+   "terminals": [
+    14,
+    0,
+    9,
+    0
+   ],
+   "s1s2_states": 79,
+   "states": 1154,
+   "edges": 3061,
+   "max_learners": 2,
+   "progress": [
+    "PROGRESS goal=both s1 and s2 learned: states=1154 goal_states=79 live_states=942 dead_states=212 (dead and terminal=14)",
+    "PROGRESS dead states by remaining budget: retry_timer_budget_left=0 retry_timer_budget_exhausted=212 | drop_budget_left=0",
+    "PROGRESS edges from a live state into a dead state: 204 (distinct dead states entered: 108)",
+    "PROGRESS   entry by keep-waiting successor (successor 1 of 2): 188 edges",
+    "PROGRESS   entry by drop: 0 edges",
+    "PROGRESS   entry by timer: 2 edges",
+    "PROGRESS   entry by other delivery: 14 edges"
+   ]
+  },
+  "S1a": {
+   "log": "verify/monitor/out/scn_S1a.log",
+   "terminals": [
+    20,
+    0,
+    4,
+    8
+   ],
+   "s1s2_states": 3967,
+   "states": 24676,
+   "edges": 121270,
+   "max_learners": 3,
+   "progress": []
+  },
+  "S2a": {
+   "log": "verify/monitor/out/scn_S2a.log",
+   "terminals": [
+    0,
+    0,
+    0,
+    4
+   ],
+   "s1s2_states": 32538,
+   "states": 152462,
+   "edges": 796736,
+   "max_learners": 3,
+   "progress": []
+  },
+  "S2b": {
+   "log": "verify/monitor/out/scn_S2b.log",
+   "terminals": [
+    0,
+    0,
+    0,
+    15
+   ],
+   "s1s2_states": 814284,
+   "states": 2054471,
+   "edges": 12752517,
+   "max_learners": 3,
+   "progress": []
+  },
+  "S1b": {
+   "log": "verify/monitor/out/scn_S1b.log",
+   "terminals": [
+    4,
+    0,
+    0,
+    27
+   ],
+   "s1s2_states": 988426,
+   "states": 3061306,
+   "edges": 18279531,
+   "max_learners": 3,
+   "progress": []
+  },
+  "S2c": {
+   "log": "verify/monitor/out/scn_S2c.log",
+   "terminals": [
+    0,
+    0,
+    0,
+    58
+   ],
+   "s1s2_states": 2024830,
+   "states": 6127873,
+   "edges": 37181344,
+   "max_learners": 3,
+   "progress": []
+  }
+ }
+}

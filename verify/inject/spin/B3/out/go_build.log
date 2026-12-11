@@ -1,0 +1,2 @@
++ cd '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/go_original'
++ go test -p 2 -c -cover -coverpkg=./pkg/paxos -overlay '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/overlay_equiv.json' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/B3/build/equiv.test' ./pkg/paxos

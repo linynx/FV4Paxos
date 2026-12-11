@@ -1,0 +1,29 @@
+init b3act v1 v2 v2
+timer 0 0 0
+deliver 1 0 0 0
+deliver 2 0 1 0
+deliver 3 1 0 0
+deliver 4 2 0 0
+deliver 5 4 1 0
+deliver 6 0 2 0
+timer 7 2 0
+deliver 8 7 2 0
+deliver 9 7 0 0
+deliver 10 8 0 0
+deliver 11 9 0 0
+deliver 12 11 2 0
+deliver 13 11 0 0
+deliver 14 12 0 0
+deliver 15 13 0 0
+deliver 16 15 2 0
+deliver 17 7 1 0
+timer 18 1 0
+deliver 19 18 1 0
+deliver 20 18 2 0
+deliver 21 19 0 0
+deliver 22 20 0 0
+deliver 23 22 2 0
+deliver 24 22 1 0
+deliver 25 24 0 0
+deliver 26 23 0 0
+deliver 27 26 1 0

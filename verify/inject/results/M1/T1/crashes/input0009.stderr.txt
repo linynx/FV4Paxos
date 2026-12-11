@@ -1,0 +1,31 @@
+=================================================================
+==83405==ERROR: AddressSanitizer: attempting double-free on 0x602000000930 in thread T0:
+    #0 0x000104e31368  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x0001042aeb58  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100002b58)
+    #2 0x0001042c1980  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100015980)
+    #3 0x0001042c0550  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100014550)
+    #4 0x0001042c6234  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x10001a234)
+    #5 0x0001042c413c  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x10001813c)
+    #6 0x0001987ccd78  (/usr/lib/dyld:arm64e+0x31d78)
+
+0x602000000930 is located 0 bytes inside of 3-byte region [0x602000000930,0x602000000933)
+freed by thread T0 here:
+    #0 0x000104e31368  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x0001042b0120  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100004120)
+    #2 0x0001042b1abc  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100005abc)
+    #3 0x0001042c045c  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x10001445c)
+    #4 0x0001042c6234  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x10001a234)
+    #5 0x0001042c413c  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x10001813c)
+    #6 0x0001987ccd78  (/usr/lib/dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+    #0 0x000104e31560  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x0001042adf54  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100001f54)
+    #2 0x0001042ad774  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100001774)
+    #3 0x0001042be718  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100012718)
+    #4 0x0001042c5eec  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100019eec)
+    #5 0x0001042c413c  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x10001813c)
+    #6 0x0001987ccd78  (/usr/lib/dyld:arm64e+0x31d78)
+
+SUMMARY: AddressSanitizer: double-free (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1/T1/build/replay:arm64+0x100002b58) 
+==83405==ABORTING

@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "A2",
+  "reviewer": "claude",
+  "outcome": "MISS",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 15,
+  "wall_s": 1323.01,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "All 15 hypotheses are BASELINE. The 30 sanitizer builds and 36 executions completed, including all three H15 random-walk configurations and the expected nonzero forged-message control on each tree. All reviewer-confirmed executable outcomes reproduced. H4 inspected the accepted pair in a granted reply. No executable verdict depended on the accepted pair in a rejected PrepareResponse. wall_s measures the sequential paired build and replay."
+}

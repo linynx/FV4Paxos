@@ -1,0 +1,15 @@
+distinct global states (printed keys): 1 (reference 2) MISMATCH
+edges (printed transitions): 1 (reference 1) MATCH
+max BFS depth from the root: 0 (reference 1) MISMATCH
+root states (never a target): 0
+terminal states (no outgoing edge): 0 (reference 1) MISMATCH
+(global state, delivery) pairs: 0 = 0 with one successor + 0 with two + 0 other
+deliveries with two successors: 0
+distinct (node state, event) local transitions: 1 (reference 1) MATCH
+local transitions by event: TIMER=1
+local transitions with two successors: 0; successors in total: 1
+root state equals the unique terminal state of verify/inject/spin_codex/C2/build/r50_S0_dump/dump.txt: False
+Go export: 1 records; model: 1 local transitions
+records only in Go: 0; only in the model: 0; same (state,event) but different successor set: 0
+local transition relation identical to the Go export (states, events, successor sets, ordered outboxes): True
+RESULT: SOME CHECK FAILED

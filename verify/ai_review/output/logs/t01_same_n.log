@@ -1,0 +1,7 @@
+orders tried=720, both proposers used n=1 in 720 of them
+orders where AcceptRequest(1,v1) and AcceptRequest(1,v2) both appear: 0
+orders where exactly one proposer reaches the accept phase: 720
+orders where neither does: 0
+orders that end with at least one learner: 720
+RESULT: two different values under the same proposal number: NOT observed
+exit=0

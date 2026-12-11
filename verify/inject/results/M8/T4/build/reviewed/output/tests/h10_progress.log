@@ -1,0 +1,4 @@
+$ ./progress_oracle h10_progress
+H10 after s2 retry and drain: s2 phase=1; ballot 2 chose v2=0; all learned v2=0
+Assertion failed: (chosen && all_learned), function competitors, file progress_oracle.c, line 72.
+{"exit": -6, "stop": "", "wall_s": 0.027, "sampled_group_peak_kb": 32}

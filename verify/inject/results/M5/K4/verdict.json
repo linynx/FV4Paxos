@@ -1,0 +1,15 @@
+{
+  "method": "M5",
+  "variant": "K4",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "no activation marker in this variant: activation unknown",
+  "evidence_kind": "counterexample",
+  "evidence": "S0 REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil (14 of 211 records of S0 mismatch) | single-record replay: variant differs from Go, C1 matches Go",
+  "detections": 600,
+  "population": 18862,
+  "wall_s": 3.4,
+  "peak_mb": 71.7,
+  "dnf_runs": [],
+  "notes": "detections/population: distinct local transitions (state, event) with a successor-set mismatch or a non-OK C status, out of the distinct local transitions evaluated | per scenario (status(mismatching/records)): S0:DET(14/211) S1a:DET(17/385) S1c:DET(11/176) S2a:DET(78/1484) S3:DET(3/19) S3d:DET(3/19) S3r:DET(22/399) S2b:DET(126/3440) S1b:DET(122/5593) S2c:DET(490/13384) | union of the exports: 18862 distinct local transitions | Go side: baseline exports verify/equiv/out/scen/<S>_go.txt reused, sha256 verified"
+}

@@ -1,0 +1,97 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A3/build/reviewed/t_same_ballot'
+  timer s1
+      send Prepare s1->s1 n=1 sess=1
+      send Prepare s1->s2 n=1 sess=1
+      send Prepare s1->s3 n=1 sess=1
+  timer s2
+      send Prepare s2->s1 n=1 sess=1
+      send Prepare s2->s2 n=1 sess=1
+      send Prepare s2->s3 n=1 sess=1
+  ok   : s1 and s2 both use proposal number 1 (n1=1, n2=1)
+  deliver Prepare s1->s1 n=1 sess=1
+      send Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s3 n=1 sess=1
+      send Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s2->s2 n=1 sess=1
+      send Promise s2->s2 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s2->s3 n=1 sess=1
+      send Promise s3->s2 ok=0 n_p=1 n_a=0 v_a=nil sess=1
+  deliver Prepare s2->s1 n=1 sess=1
+      send Promise s1->s2 ok=0 n_p=1 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s2 n=1 sess=1
+      send Promise s2->s1 ok=0 n_p=1 n_a=0 v_a=nil sess=1
+  deliver Promise s2->s2 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s3->s2 ok=0 n_p=1 n_a=0 v_a=nil sess=1
+  deliver Promise s1->s2 ok=0 n_p=1 n_a=0 v_a=nil sess=1
+  ok   : s2 cannot reach a majority of promises for ballot 1 (successes=1)
+  deliver Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+      (handler returned 2 successors, picked #0)
+      send Accept s1->s1 n=1 v=v1 sess=1
+      send Accept s1->s2 n=1 v=v1 sess=1
+      send Accept s1->s3 n=1 v=v1 sess=1
+  ok   : s1 reaches the accept phase with ballot 1
+  deliver Accept s1->s2 n=1 v=v1 sess=1
+      send Accepted s2->s1 ok=1 n_p=1 sess=1
+  ok   : s2 accepts s1's (1, v1) although it promised ballot 1 to its own proposer
+  deliver Promise s2->s1 ok=0 n_p=1 n_a=0 v_a=nil sess=1
+  deliver Accept s1->s1 n=1 v=v1 sess=1
+      send Accepted s1->s1 ok=1 n_p=1 sess=1
+  deliver Accept s1->s3 n=1 v=v1 sess=1
+      send Accepted s3->s1 ok=1 n_p=1 sess=1
+  deliver Accepted s2->s1 ok=1 n_p=1 sess=1
+  deliver Accepted s1->s1 ok=1 n_p=1 sess=1
+      (handler returned 2 successors, picked #0)
+      send Decide s1->s1 v=v1 sess=1
+      send Decide s1->s2 v=v1 sess=1
+      send Decide s1->s3 v=v1 sess=1
+  deliver Accepted s3->s1 ok=1 n_p=1 sess=1
+  deliver Decide s1->s1 v=v1 sess=1
+  deliver Decide s1->s2 v=v1 sess=1
+  deliver Decide s1->s3 v=v1 sess=1
+    s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide sess=1 value=v1 init=v1 succ=0 resp=0
+    s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=propose sess=1 value=v2 init=v2 succ=1 resp=3
+    s3: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase=none sess=0 value=nil init=nil succ=0 resp=0
+    pool (0):
+  ok   : only v1 is chosen (chosen mask 0x2)
+  timer s2
+      send Prepare s2->s1 n=2 sess=2
+      send Prepare s2->s2 n=2 sess=2
+      send Prepare s2->s3 n=2 sess=2
+  deliver Prepare s2->s1 n=2 sess=2
+      send Promise s1->s2 ok=1 n_p=1 n_a=1 v_a=v1 sess=2
+  deliver Prepare s2->s2 n=2 sess=2
+      send Promise s2->s2 ok=1 n_p=1 n_a=1 v_a=v1 sess=2
+  deliver Prepare s2->s3 n=2 sess=2
+      send Promise s3->s2 ok=1 n_p=1 n_a=1 v_a=v1 sess=2
+  deliver Promise s1->s2 ok=1 n_p=1 n_a=1 v_a=v1 sess=2
+  deliver Promise s2->s2 ok=1 n_p=1 n_a=1 v_a=v1 sess=2
+      (handler returned 2 successors, picked #0)
+      send Accept s2->s1 n=2 v=v1 sess=2
+      send Accept s2->s2 n=2 v=v1 sess=2
+      send Accept s2->s3 n=2 v=v1 sess=2
+  deliver Promise s3->s2 ok=1 n_p=1 n_a=1 v_a=v1 sess=2
+  deliver Accept s2->s1 n=2 v=v1 sess=2
+      send Accepted s1->s2 ok=1 n_p=2 sess=2
+  deliver Accept s2->s2 n=2 v=v1 sess=2
+      send Accepted s2->s2 ok=1 n_p=2 sess=2
+  deliver Accept s2->s3 n=2 v=v1 sess=2
+      send Accepted s3->s2 ok=1 n_p=2 sess=2
+  deliver Accepted s1->s2 ok=1 n_p=2 sess=2
+  deliver Accepted s2->s2 ok=1 n_p=2 sess=2
+      (handler returned 2 successors, picked #0)
+      send Decide s2->s1 v=v1 sess=2
+      send Decide s2->s2 v=v1 sess=2
+      send Decide s2->s3 v=v1 sess=2
+  deliver Accepted s3->s2 ok=1 n_p=2 sess=2
+  deliver Decide s2->s1 v=v1 sess=2
+  deliver Decide s2->s2 v=v1 sess=2
+  deliver Decide s2->s3 v=v1 sess=2
+    s1: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=1 phase=decide sess=1 value=v1 init=v1 succ=0 resp=0
+    s2: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=2 phase=decide sess=2 value=v1 init=v2 succ=0 resp=0
+    s3: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=0 phase=none sess=0 value=nil init=nil succ=0 resp=0
+    pool (0):
+  ok   : after s2 retries, every node holds v1
+  ok   : no safety violation recorded (none)
+RESULT: ballot reuse observed; Q2a not violated
+exit=0 wall=0.10s peak_rss_mib=4.7 

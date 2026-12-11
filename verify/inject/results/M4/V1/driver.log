@@ -1,0 +1,26 @@
+18:58:06 M4 V1: c_source=verify/inject/faults/V1/paxos.c header_dir=c1, 15 runs
+18:58:08 r21_mayfail          PASS            0.63s     47 MB  
+18:58:08 r21_nofail           PASS            0.53s     35 MB  
+18:58:09 r23a_mayfail         PASS            0.78s     51 MB  
+18:58:10 r23a_nofail          PASS            0.66s     39 MB  
+18:58:11 r23b_mayfail         PASS            0.70s     43 MB  
+18:58:12 r23b_nofail          PASS            0.62s     37 MB  
+18:58:18 r24_mayfail          PASS            5.99s    611 MB  
+18:58:22 r24_nofail           PASS            3.64s    488 MB  
+18:58:27 r24inv_mayfail       PASS            5.41s    592 MB  
+18:58:31 r24inv_nofail        PASS            3.56s    501 MB  
+18:58:33 r25start_mayfail     FAIL            1.25s    112 MB  [main.assertion.1] line 64 R25 start: PAXOS_OK (or PAXOS_NO_MEMORY when allocation may fail and there is a value); [main.assertion.2] line 67 R25 start: nil ini
+18:58:33 r25start_nofail      FAIL            0.56s     39 MB  [main.assertion.2] line 67 R25 start: nil initial value or no memory: nothing changes, nothing is sent
+18:58:35 r25trigger_mayfail   FAIL            1.73s    133 MB  [main.assertion.6] line 104 R25 trigger: nil initial value: unchanged successor, nothing sent
+18:58:36 r25trigger_nofail    FAIL            0.90s     54 MB  [main.assertion.6] line 104 R25 trigger: nil initial value: unchanged successor, nothing sent
+18:58:39 r22_sliced_k1        PASS            2.08s    117 MB  
+18:58:40 r25start_mayfail     trace rerun: FAIL, 2 trace(s)
+18:58:42 r25trigger_mayfail   trace rerun: FAIL, 1 trace(s)
+18:58:43 probe_r21            unreachable 0.34s
+18:58:43 probe_r23a           unreachable 0.33s
+18:58:44 probe_r23b           unreachable 0.32s
+18:58:44 probe_r24            unreachable 0.35s
+18:58:45 probe_r25start       reachable 0.44s
+18:58:45 probe_r25trigger     reachable 0.55s
+18:58:47 probe_r22_k1         reachable 1.11s
+18:58:47 outcome DET (4 of 15 runs flagged), 40.1 s

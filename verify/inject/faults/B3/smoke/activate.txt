@@ -1,0 +1,36 @@
+# B3 activation scenario (not one of the frozen fixtures; written for the B3 smoke test).
+# The C trace driver only knows the values -, v1 and v2, so s2 and s3 both start with v2.
+# Steps 0-5: s1 runs ballot 1 with v1; only s2 accepts (n_a=1, v_a=v1).
+# Steps 6-16: s3 runs ballot 2 with v2; s1 and s3 accept, so v2 is chosen; s3 learns v2.
+# Steps 17-27: s2 runs ballot 3. Its own promise (n_a=1, v1) arrives first, then
+# s3's promise (n_a=2, v2). The reference adopts v2; B3 keeps v1 and fires its
+# marker at step 22, so s2 proposes and learns v1 while s3 has learned v2.
+init b3act v1 v2 v2
+timer 0 0 0
+deliver 1 0 0 0
+deliver 2 0 1 0
+deliver 3 1 0 0
+deliver 4 2 0 0
+deliver 5 4 1 0
+deliver 6 0 2 0
+timer 7 2 0
+deliver 8 7 2 0
+deliver 9 7 0 0
+deliver 10 8 0 0
+deliver 11 9 0 0
+deliver 12 11 2 0
+deliver 13 11 0 0
+deliver 14 12 0 0
+deliver 15 13 0 0
+deliver 16 15 2 0
+deliver 17 7 1 0
+timer 18 1 0
+deliver 19 18 1 0
+deliver 20 18 2 0
+deliver 21 19 0 0
+deliver 22 20 0 0
+deliver 23 22 2 0
+deliver 24 22 1 0
+deliver 25 24 0 0
+deliver 26 23 0 0
+deliver 27 26 1 0

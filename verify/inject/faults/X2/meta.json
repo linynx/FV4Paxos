@@ -1,0 +1,14 @@
+{
+  "id": "X2",
+  "group": "control",
+  "c_source": "verify/inject/faults/X2/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "C only: handle_reply returns its two successors in swapped order, the waiting copy (nodes[0]) before the advanced proposer (nodes[1]); Go returns advance first, wait second. Successor sets, single-successor returns and all node fields are unchanged.",
+  "activation": "handle_reply returns two successors: a ProposeResponse or AcceptResponse matching the proposer's current phase and session, from a peer not yet counted, after which success_count >= total/2 + 1 (reached by this reply, or already reached in a waiting copy, which with total >= 5 also happens on a rejecting reply) and response_count < total",
+  "c_marker": true,
+  "go_marker": false,
+  "scored": false,
+  "target": "none (control): no protocol property Q0-Q7 is affected, the set of successors is identical to C1; the only observable change is successor order",
+  "trigger": "every majority-before-all reply, e.g. S0 and tests/scenarios.txt bfs1 step 4 (second ProposeResponse, 2 of 3). Ordered Go/C comparisons (M2 paired trace replay; M5 if it compares successor lists in order) flag an order-only difference, after which a fixed branch choice diverges; set comparisons (M5 set semantics), M1/M1s (the scheduler picks an index, no order oracle), M3 and M8 should report nothing; M4 has no confident prediction (EXPECTATIONS.md section 5: ?); M6 and M7 are N/A (C only)"
+}

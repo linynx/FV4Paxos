@@ -1,0 +1,6 @@
+r25start_mayfail / check_started.assertion.8
+  pre-state and input: me=2, n_p=9223372036854775807, n_a=0, v_a="v1", agreed_value="v2", proposer.n=-9223372036854775808, proposer.phase=PAXOS_PHASE_PROPOSE, proposer.n_a_max=0, proposer.value=nil, proposer.success_count=1, proposer.response_count=1, proposer.session_id=9223372036854775807, proposer.initial_value="v2", bits[0]=FALSE, bits[1]=FALSE, bits[2]=TRUE; handler status PAXOS_OK; violated: R25 started: n_p, n_a, v_a, agreed_value, me, peers, timer unchanged (file verify/cbmc/r25_propose.c function check_started line 36; tmp_if_expr$0)
+
+r25trigger_mayfail / check_started.assertion.8
+  pre-state and input: me=0, n_p=-6755399445315531, n_a=0, v_a="v1", agreed_value="v1", proposer.n=-6755399445315529, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=1, proposer.value=nil, proposer.success_count=1, proposer.response_count=1, proposer.session_id=15, proposer.initial_value="v2", bits[0]=TRUE, bits[1]=FALSE, bits[2]=FALSE; handler status PAXOS_OK; violated: R25 started: n_p, n_a, v_a, agreed_value, me, peers, timer unchanged (file verify/cbmc/r25_propose.c function check_started line 36; tmp_if_expr$0)
+

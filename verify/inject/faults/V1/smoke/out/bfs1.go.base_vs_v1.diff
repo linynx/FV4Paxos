@@ -1,0 +1,29 @@
+--- /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/faults/V1/smoke/out/bfs1.basego.trace	2026-12-10 17:10:08
++++ /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/faults/V1/smoke/out/bfs1.v1go.trace	2026-12-10 17:10:08
+@@ -109,14 +109,20 @@
+ PAXOS_TRACE PARENT me=1 peers=,s1,s2,s3 np=1 na=1 va=s:v1 agreed=s:v1 n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=e8e1aa0b0ea4e03c
+ PAXOS_TRACE OUT 0
+ PAXOS_TRACE SUCCESSORS 1
+-PAXOS_TRACE SUCCESSOR me=1 peers=,s1,s2,s3 np=1 na=1 va=s:v1 agreed=s:v1 n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=e8e1aa0b0ea4e03c
+-PAXOS_TRACE OUT 0
+-PAXOS_TRACE STEP command 13 1 v2
+-PAXOS_TRACE COMMAND me=1 peers=,s1,s2,s3 np=1 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=s:v2 success=0 responses=0 bits=000 session=1 initial=s:v2 timer=true hash_without_timer=3d1a89e7879afde9
++PAXOS_TRACE SUCCESSOR me=1 peers=,s1,s2,s3 np=1 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=nil success=0 responses=0 bits=000 session=1 initial=nil timer=true hash_without_timer=170a25eb0245c585
+ PAXOS_TRACE OUT 3
+ PAXOS_TRACE MESSAGE PRQ s2 s1 1 2 hash=7335a06817fc7c2f
+ PAXOS_TRACE MESSAGE PRQ s2 s2 1 2 hash=3c5e7d4745285b90
+ PAXOS_TRACE MESSAGE PRQ s2 s3 1 2 hash=bba84e18ad5848dd
++PAXOS_TRACE STEP command 13 1 v2
++PAXOS_TRACE COMMAND me=1 peers=,s1,s2,s3 np=1 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=s:v2 success=0 responses=0 bits=000 session=2 initial=s:v2 timer=true hash_without_timer=2bfcfbb491c4b6b0
++PAXOS_TRACE OUT 3
++PAXOS_TRACE MESSAGE PRQ s2 s1 2 2 hash=73359f6817fc7ae2
++PAXOS_TRACE MESSAGE PRQ s2 s2 2 2 hash=3c5e7a47452856a9
++PAXOS_TRACE MESSAGE PRQ s2 s3 2 2 hash=bba85118ad584dc4
+ PAXOS_TRACE STEP command 14 1 -
+-PAXOS_TRACE COMMAND me=1 peers=,s1,s2,s3 np=1 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=s:v2 success=0 responses=0 bits=000 session=1 initial=nil timer=true hash_without_timer=eaf05ca9326a6180
+-PAXOS_TRACE OUT 0
++PAXOS_TRACE COMMAND me=1 peers=,s1,s2,s3 np=1 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=nil success=0 responses=0 bits=000 session=3 initial=nil timer=true hash_without_timer=f7dff8a72f79b49f
++PAXOS_TRACE OUT 3
++PAXOS_TRACE MESSAGE PRQ s2 s1 3 2 hash=73359e6817fc7891
++PAXOS_TRACE MESSAGE PRQ s2 s2 3 2 hash=3c5e7b47452858fa
++PAXOS_TRACE MESSAGE PRQ s2 s3 3 2 hash=bba85018ad584c7b

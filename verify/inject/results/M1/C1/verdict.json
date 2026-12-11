@@ -1,0 +1,15 @@
+{
+  "method": "M1",
+  "variant": "C1",
+  "outcome": "MISS-ACT",
+  "activated": true,
+  "activation_detail": "C marker (INJECT_HIT, built with -DINJECT_TRACE) fired on 2112 of 5123 inputs; first retained:2",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 5123,
+  "wall_s": 1.01,
+  "peak_mb": 51.2,
+  "dnf_runs": [],
+  "notes": "Target fuzzing/fuzz.c; variant verify/inject/faults/C1/paxos.c compiled against c1/paxos.h; 5123 inputs (retained 1,027 + random 4,096) replayed in 1 process(es). Inputs on which the marker fired and that crashed: 0. Build 0.3 s; capped replay wall 0.7 s (run_capped, 8 GB / 600 s); queued 0.1 s for the run_capped lock (not in wall_s). LeakSanitizer is not supported on this platform, so leaks are not observed."
+}

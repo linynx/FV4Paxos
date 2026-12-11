@@ -1,0 +1,533 @@
+{
+  "wall_s": 1323.008,
+  "runs": [
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t01_same_ballot_two_proposers' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t01_same_ballot_two_proposers.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t01_same_ballot_two_proposers.compile.log",
+      "exit": 0,
+      "wall_s": 0.162,
+      "sampled_rss_kb": 44064,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t01_same_ballot_two_proposers'",
+      "log": "reviewed/t01_same_ballot_two_proposers.run.log",
+      "exit": 0,
+      "wall_s": 0.276,
+      "sampled_rss_kb": 52992,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t01_same_ballot_two_proposers' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t01_same_ballot_two_proposers.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t01_same_ballot_two_proposers.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 44144,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t01_same_ballot_two_proposers'",
+      "log": "c1/t01_same_ballot_two_proposers.run.log",
+      "exit": 0,
+      "wall_s": 0.273,
+      "sampled_rss_kb": 52752,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t02_same_proposer_same_ballot' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t02_same_proposer_same_ballot.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t02_same_proposer_same_ballot.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 44304,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t02_same_proposer_same_ballot'",
+      "log": "reviewed/t02_same_proposer_same_ballot.run.log",
+      "exit": 0,
+      "wall_s": 2.594,
+      "sampled_rss_kb": 53888,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t02_same_proposer_same_ballot' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t02_same_proposer_same_ballot.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t02_same_proposer_same_ballot.compile.log",
+      "exit": 0,
+      "wall_s": 0.162,
+      "sampled_rss_kb": 44000,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t02_same_proposer_same_ballot'",
+      "log": "c1/t02_same_proposer_same_ballot.run.log",
+      "exit": 0,
+      "wall_s": 2.616,
+      "sampled_rss_kb": 53904,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t03_decide_overwrite' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t03_decide_overwrite.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t03_decide_overwrite.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 44048,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t03_decide_overwrite'",
+      "log": "reviewed/t03_decide_overwrite.run.log",
+      "exit": 0,
+      "wall_s": 26.028,
+      "sampled_rss_kb": 57232,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t03_decide_overwrite' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t03_decide_overwrite.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t03_decide_overwrite.compile.log",
+      "exit": 0,
+      "wall_s": 0.163,
+      "sampled_rss_kb": 44128,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t03_decide_overwrite'",
+      "log": "c1/t03_decide_overwrite.run.log",
+      "exit": 0,
+      "wall_s": 25.798,
+      "sampled_rss_kb": 57616,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t04_decide_phantom_accept' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t04_decide_phantom_accept.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t04_decide_phantom_accept.compile.log",
+      "exit": 0,
+      "wall_s": 0.162,
+      "sampled_rss_kb": 43856,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t04_decide_phantom_accept'",
+      "log": "reviewed/t04_decide_phantom_accept.run.log",
+      "exit": 0,
+      "wall_s": 0.076,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t04_decide_phantom_accept' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t04_decide_phantom_accept.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t04_decide_phantom_accept.compile.log",
+      "exit": 0,
+      "wall_s": 0.162,
+      "sampled_rss_kb": 44000,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t04_decide_phantom_accept'",
+      "log": "c1/t04_decide_phantom_accept.run.log",
+      "exit": 0,
+      "wall_s": 0.074,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t05_dup_and_stale_responses' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t05_dup_and_stale_responses.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t05_dup_and_stale_responses.compile.log",
+      "exit": 0,
+      "wall_s": 0.162,
+      "sampled_rss_kb": 44192,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t05_dup_and_stale_responses'",
+      "log": "reviewed/t05_dup_and_stale_responses.run.log",
+      "exit": 0,
+      "wall_s": 0.074,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t05_dup_and_stale_responses' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t05_dup_and_stale_responses.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t05_dup_and_stale_responses.compile.log",
+      "exit": 0,
+      "wall_s": 0.16,
+      "sampled_rss_kb": 44320,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t05_dup_and_stale_responses'",
+      "log": "c1/t05_dup_and_stale_responses.run.log",
+      "exit": 0,
+      "wall_s": 0.075,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t06_wait_branch_value_switch' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t06_wait_branch_value_switch.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t06_wait_branch_value_switch.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 44560,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t06_wait_branch_value_switch'",
+      "log": "reviewed/t06_wait_branch_value_switch.run.log",
+      "exit": 0,
+      "wall_s": 0.068,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t06_wait_branch_value_switch' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t06_wait_branch_value_switch.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t06_wait_branch_value_switch.compile.log",
+      "exit": 0,
+      "wall_s": 0.161,
+      "sampled_rss_kb": 44272,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t06_wait_branch_value_switch'",
+      "log": "c1/t06_wait_branch_value_switch.run.log",
+      "exit": 0,
+      "wall_s": 0.072,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t07_counter_wrap' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t07_counter_wrap.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t07_counter_wrap.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 44368,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t07_counter_wrap'",
+      "log": "reviewed/t07_counter_wrap.run.log",
+      "exit": 0,
+      "wall_s": 0.074,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t07_counter_wrap' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t07_counter_wrap.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t07_counter_wrap.compile.log",
+      "exit": 0,
+      "wall_s": 0.161,
+      "sampled_rss_kb": 44576,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t07_counter_wrap'",
+      "log": "c1/t07_counter_wrap.run.log",
+      "exit": 0,
+      "wall_s": 0.072,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t08_nil_command' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t08_nil_command.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t08_nil_command.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 44432,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t08_nil_command'",
+      "log": "reviewed/t08_nil_command.run.log",
+      "exit": 0,
+      "wall_s": 0.076,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t08_nil_command' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t08_nil_command.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t08_nil_command.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 44688,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t08_nil_command'",
+      "log": "c1/t08_nil_command.run.log",
+      "exit": 0,
+      "wall_s": 0.066,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t09_q6_timer_enabled' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t09_q6_timer_enabled.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t09_q6_timer_enabled.compile.log",
+      "exit": 0,
+      "wall_s": 0.155,
+      "sampled_rss_kb": 42848,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t09_q6_timer_enabled'",
+      "log": "reviewed/t09_q6_timer_enabled.run.log",
+      "exit": 0,
+      "wall_s": 0.072,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t09_q6_timer_enabled' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t09_q6_timer_enabled.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t09_q6_timer_enabled.compile.log",
+      "exit": 0,
+      "wall_s": 0.155,
+      "sampled_rss_kb": 43040,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t09_q6_timer_enabled'",
+      "log": "c1/t09_q6_timer_enabled.run.log",
+      "exit": 0,
+      "wall_s": 0.068,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t10_q7_wait_branch' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t10_q7_wait_branch.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t10_q7_wait_branch.compile.log",
+      "exit": 0,
+      "wall_s": 0.161,
+      "sampled_rss_kb": 44112,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t10_q7_wait_branch'",
+      "log": "reviewed/t10_q7_wait_branch.run.log",
+      "exit": 0,
+      "wall_s": 0.076,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t10_q7_wait_branch' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t10_q7_wait_branch.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t10_q7_wait_branch.compile.log",
+      "exit": 0,
+      "wall_s": 0.166,
+      "sampled_rss_kb": 44208,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t10_q7_wait_branch'",
+      "log": "c1/t10_q7_wait_branch.run.log",
+      "exit": 0,
+      "wall_s": 0.078,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t11_q7_ballot_catchup' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t11_q7_ballot_catchup.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t11_q7_ballot_catchup.compile.log",
+      "exit": 0,
+      "wall_s": 0.155,
+      "sampled_rss_kb": 42992,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t11_q7_ballot_catchup'",
+      "log": "reviewed/t11_q7_ballot_catchup.run.log",
+      "exit": 0,
+      "wall_s": 0.071,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t11_q7_ballot_catchup' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t11_q7_ballot_catchup.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t11_q7_ballot_catchup.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 42752,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t11_q7_ballot_catchup'",
+      "log": "c1/t11_q7_ballot_catchup.run.log",
+      "exit": 0,
+      "wall_s": 0.072,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t12_q8_duelling_proposers' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t12_q8_duelling_proposers.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t12_q8_duelling_proposers.compile.log",
+      "exit": 0,
+      "wall_s": 0.16,
+      "sampled_rss_kb": 44288,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t12_q8_duelling_proposers'",
+      "log": "reviewed/t12_q8_duelling_proposers.run.log",
+      "exit": 0,
+      "wall_s": 0.092,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t12_q8_duelling_proposers' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t12_q8_duelling_proposers.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t12_q8_duelling_proposers.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 44624,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t12_q8_duelling_proposers'",
+      "log": "c1/t12_q8_duelling_proposers.run.log",
+      "exit": 0,
+      "wall_s": 0.102,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t13_post_decision_retry' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t13_post_decision_retry.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t13_post_decision_retry.compile.log",
+      "exit": 0,
+      "wall_s": 0.159,
+      "sampled_rss_kb": 44496,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t13_post_decision_retry'",
+      "log": "reviewed/t13_post_decision_retry.run.log",
+      "exit": 0,
+      "wall_s": 14.707,
+      "sampled_rss_kb": 54704,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t13_post_decision_retry' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t13_post_decision_retry.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t13_post_decision_retry.compile.log",
+      "exit": 0,
+      "wall_s": 0.16,
+      "sampled_rss_kb": 44464,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t13_post_decision_retry'",
+      "log": "c1/t13_post_decision_retry.run.log",
+      "exit": 0,
+      "wall_s": 14.67,
+      "sampled_rss_kb": 54800,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t14_equals_hash' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t14_equals_hash.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t14_equals_hash.compile.log",
+      "exit": 0,
+      "wall_s": 0.134,
+      "sampled_rss_kb": 36432,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t14_equals_hash'",
+      "log": "reviewed/t14_equals_hash.run.log",
+      "exit": 0,
+      "wall_s": 0.067,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t14_equals_hash' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t14_equals_hash.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t14_equals_hash.compile.log",
+      "exit": 0,
+      "wall_s": 0.132,
+      "sampled_rss_kb": 37872,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t14_equals_hash'",
+      "log": "c1/t14_equals_hash.run.log",
+      "exit": 0,
+      "wall_s": 0.079,
+      "sampled_rss_kb": 32,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t15_random_walk' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t15_random_walk.c' /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/paxos.c /private/tmp/claude-501/s/192512892578/scratchpad/blind-review/case-11/input/hash.c",
+      "log": "reviewed/t15_random_walk.compile.log",
+      "exit": 0,
+      "wall_s": 0.162,
+      "sampled_rss_kb": 44848,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t15_random_walk' 20000 300 12345",
+      "log": "reviewed/t15_random_walk.run.log",
+      "exit": 0,
+      "wall_s": 58.181,
+      "sampled_rss_kb": 64784,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t15_random_walk' 60000 80 4242 contested",
+      "log": "reviewed/t15_random_walk_contested.run.log",
+      "exit": 0,
+      "wall_s": 30.0,
+      "sampled_rss_kb": 58512,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t15_random_walk' 200 200 1 selftest",
+      "log": "reviewed/t15_random_walk_selftest.run.log",
+      "exit": 1,
+      "wall_s": 0.337,
+      "sampled_rss_kb": 59968,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/reviewed/t15_random_walk' 3000 2000 777",
+      "log": "reviewed/t15_random_walk_long.run.log",
+      "exit": 0,
+      "wall_s": 529.881,
+      "sampled_rss_kb": 114560,
+      "capped": false
+    },
+    {
+      "command": "clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -I '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1' -o '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t15_random_walk' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/review/tests/t15_random_walk.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/paxos.c' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c'",
+      "log": "c1/t15_random_walk.compile.log",
+      "exit": 0,
+      "wall_s": 0.164,
+      "sampled_rss_kb": 44608,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t15_random_walk' 20000 300 12345",
+      "log": "c1/t15_random_walk.run.log",
+      "exit": 0,
+      "wall_s": 58.9,
+      "sampled_rss_kb": 64816,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t15_random_walk' 60000 80 4242 contested",
+      "log": "c1/t15_random_walk_contested.run.log",
+      "exit": 0,
+      "wall_s": 30.485,
+      "sampled_rss_kb": 58480,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t15_random_walk' 200 200 1 selftest",
+      "log": "c1/t15_random_walk_selftest.run.log",
+      "exit": 1,
+      "wall_s": 0.345,
+      "sampled_rss_kb": 58432,
+      "capped": false
+    },
+    {
+      "command": "'/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A2/build/c1/t15_random_walk' 3000 2000 777",
+      "log": "c1/t15_random_walk_long.run.log",
+      "exit": 0,
+      "wall_s": 521.642,
+      "sampled_rss_kb": 114992,
+      "capped": false
+    }
+  ]
+}

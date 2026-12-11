@@ -1,0 +1,2 @@
+Accelerated rollover: broadcast Decide(v2) at ballot 2 with no ballot-2 acceptances.
+s1 changed its learned value from v1 to v2 while s3 still held v1.

@@ -1,0 +1,12 @@
+{
+ "fingerprint": "a90b1818bde4dbdde27863ceedaa46b5b2dae75c0123861a9c7e182438dc717a",
+ "rec": {
+  "name": "scenario S3d",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C2/scn_S3d.log",
+  "peak_mb": 6.0
+ },
+ "run": "direct"
+}

@@ -1,0 +1,16 @@
+all: v1 go_lines=654 c_lines=654 go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 c_hits=4 go_hit=yes hits_build_same=IDENTICAL | base go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 | go base_vs_v1=DIFFER(first:112)
+  leaks(all, V1 no sanitizer): rc=0 Process 97313: 0 leaks for 0 total leaked bytes.
+adopt: v1 go_lines=101 c_lines=101 go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 c_hits=0 go_hit=no hits_build_same=IDENTICAL | base go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 | go base_vs_v1=IDENTICAL
+  leaks(adopt, V1 no sanitizer): rc=0 Process 97450: 0 leaks for 0 total leaked bytes.
+basic2: v1 go_lines=169 c_lines=169 go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 c_hits=2 go_hit=yes hits_build_same=IDENTICAL | base go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 | go base_vs_v1=DIFFER(first:10)
+  leaks(basic2, V1 no sanitizer): rc=0 Process 97577: 0 leaks for 0 total leaked bytes.
+bfs1: v1 go_lines=128 c_lines=128 go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 c_hits=2 go_hit=yes hits_build_same=IDENTICAL | base go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 | go base_vs_v1=DIFFER(first:112)
+  leaks(bfs1, V1 no sanitizer): rc=0 Process 97734: 0 leaks for 0 total leaked bytes.
+even: v1 go_lines=67 c_lines=67 go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 c_hits=0 go_hit=no hits_build_same=IDENTICAL | base go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 | go base_vs_v1=IDENTICAL
+  leaks(even, V1 no sanitizer): rc=0 Process 97865: 0 leaks for 0 total leaked bytes.
+retries: v1 go_lines=145 c_lines=145 go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 c_hits=0 go_hit=no hits_build_same=IDENTICAL | base go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 | go base_vs_v1=IDENTICAL
+  leaks(retries, V1 no sanitizer): rc=0 Process 97987: 0 leaks for 0 total leaked bytes.
+single: v1 go_lines=49 c_lines=49 go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 c_hits=0 go_hit=no hits_build_same=IDENTICAL | base go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 | go base_vs_v1=IDENTICAL
+  leaks(single, V1 no sanitizer): rc=0 Process 98114: 0 leaks for 0 total leaked bytes.
+nil_round: v1 go_lines=135 c_lines=135 go_vs_c=IDENTICAL go_rc=0 c_rc=0 c_stderr_bytes=0 c_hits=1 go_hit=yes hits_build_same=IDENTICAL | base go_vs_c=IDENTICAL go_rc=1 c_rc=1 c_stderr_bytes=35 | go base_vs_v1=DIFFER(first:10)
+  leaks(nil_round, V1 no sanitizer): rc=0 Process 98239: 0 leaks for 0 total leaked bytes.

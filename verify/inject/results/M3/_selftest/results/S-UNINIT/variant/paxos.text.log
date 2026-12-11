@@ -1,0 +1,133 @@
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:108:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  108 |         memcpy(responses, copy.proposer.responses, original_count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:108:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  108 |         memcpy(responses, copy.proposer.responses, original_count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:134:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  134 |         memcpy(items, response->items, count * sizeof(*items));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:134:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  134 |         memcpy(items, response->items, count * sizeof(*items));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:182:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  182 |         memcpy(responses, snapshot.proposer.responses, count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:182:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  182 |         memcpy(responses, snapshot.proposer.responses, count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:403:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  403 |     memset(proposer->responses, 0, proposer->responses_count * sizeof(*proposer->responses));
+      |     ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:403:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  403 |     memset(proposer->responses, 0, proposer->responses_count * sizeof(*proposer->responses));
+      |     ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:443:9: warning: Branch condition evaluates to a garbage value [core.uninitialized.Branch]
+  443 |     if (proposer->responses[from]) {
+      |         ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:479:9: note: Assuming 'message' is not equal to NULL
+  479 |     if (message == NULL) {
+      |         ^~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:479:5: note: Taking false branch
+  479 |     if (message == NULL) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:482:5: note: Control jumps to 'case PAXOS_ACCEPT_RESPONSE:'  at line 488
+  482 |     switch (message->kind) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:489:16: note: Calling 'handle_reply'
+  489 |         return handle_reply(server, message, out);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:425:26: note: Calling 'paxos_server_copy'
+  425 |     PaxosStatus status = paxos_server_copy(server, &current);
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:100:9: note: Assuming 'original_count' is <= field 'peer_count'
+  100 |     if (original_count > copy.peer_count) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:100:5: note: Taking false branch
+  100 |     if (original_count > copy.peer_count) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:103:23: note: Calling 'new_responses'
+  103 |     bool *responses = new_responses(copy.peer_count);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:71:20: note: Assuming 'count' is not equal to 0
+   71 |     return malloc((count == 0 ? 1 : count) * sizeof(bool));
+      |                    ^~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:71:20: note: '?' condition is false
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:71:12: note: Storing uninitialized value
+   71 |     return malloc((count == 0 ? 1 : count) * sizeof(bool));
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:103:23: note: Returning from 'new_responses'
+  103 |     bool *responses = new_responses(copy.peer_count);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:104:9: note: Assuming 'responses' is not equal to NULL
+  104 |     if (responses == NULL) {
+      |         ^~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:104:5: note: Taking false branch
+  104 |     if (responses == NULL) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:107:9: note: Assuming 'original_count' is equal to 0
+  107 |     if (original_count != 0) {
+      |         ^~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:107:5: note: Taking false branch
+  107 |     if (original_count != 0) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:425:26: note: Returning from 'paxos_server_copy'
+  425 |     PaxosStatus status = paxos_server_copy(server, &current);
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:426:9: note: 'status' is equal to PAXOS_OK
+  426 |     if (status != PAXOS_OK) {
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:426:5: note: Taking false branch
+  426 |     if (status != PAXOS_OK) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:431:33: note: 'preparing' is false
+  431 |     PaxosPhase expected_phase = preparing ? PAXOS_PHASE_PROPOSE : PAXOS_PHASE_ACCEPT;
+      |                                 ^~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:431:33: note: '?' condition is false
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:432:9: note: Assuming 'expected_phase' is equal to field 'phase'
+  432 |     if (proposer->phase != expected_phase || message->session_id != proposer->session_id) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:432:9: note: Left side of '||' is false
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:432:46: note: Assuming 'message->session_id' is equal to 'proposer->session_id'
+  432 |     if (proposer->phase != expected_phase || message->session_id != proposer->session_id) {
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:432:5: note: Taking false branch
+  432 |     if (proposer->phase != expected_phase || message->session_id != proposer->session_id) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:437:19: note: Calling 'server_index'
+  437 |     size_t from = server_index(&current.attribute, message->from);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:384:10: note: 'i' initialized to 0
+  384 |     for (size_t i = 0; i < attr->peer_count; ++i) {
+      |          ^~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:384:24: note: 'i' is < field 'peer_count'
+  384 |     for (size_t i = 0; i < attr->peer_count; ++i) {
+      |                        ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:384:5: note: Loop condition is true.  Entering loop body
+  384 |     for (size_t i = 0; i < attr->peer_count; ++i) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:385:9: note: Taking true branch
+  385 |         if (text_equals(attr->peers[i], address)) {
+      |         ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:386:13: note: Returning without writing to 'attr->proposer.responses'
+  386 |             return i;
+      |             ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:386:13: note: Returning zero (loaded from 'i')
+  386 |             return i;
+      |             ^~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:437:19: note: Returning from 'server_index'
+  437 |     size_t from = server_index(&current.attribute, message->from);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:437:5: note: 'from' initialized to 0
+  437 |     size_t from = server_index(&current.attribute, message->from);
+      |     ^~~~~~~~~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:439:9: note: 'from' is < 'total'
+  439 |     if (from >= total) {
+      |         ^~~~
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:439:5: note: Taking false branch
+  439 |     if (from >= total) {
+      |     ^
+verify/inject/results/M3/_selftest/faults/S-UNINIT/paxos.c:443:9: note: Branch condition evaluates to a garbage value
+  443 |     if (proposer->responses[from]) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+5 warnings generated.

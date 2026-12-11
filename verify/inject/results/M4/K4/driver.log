@@ -1,0 +1,19 @@
+17:05:05 M4 K4: c_source=verify/inject/faults/K4/paxos.c header_dir=c1, 15 runs
+17:05:06 r21_mayfail          FAIL            0.65s     50 MB  [main.assertion.22] line 191 R21 reply n_p equals pre-state n_p
+17:05:07 r21_nofail           FAIL            0.53s     35 MB  [main.assertion.22] line 191 R21 reply n_p equals pre-state n_p
+17:05:08 r23a_mayfail         PASS            0.77s     50 MB  
+17:05:09 r23a_nofail          PASS            0.65s     39 MB  
+17:05:10 r23b_mayfail         PASS            0.68s     43 MB  
+17:05:11 r23b_nofail          PASS            0.60s     36 MB  
+17:05:17 r24_mayfail          PASS            5.76s    604 MB  
+17:05:21 r24_nofail           PASS            3.74s    478 MB  
+17:05:26 r24inv_mayfail       PASS            5.37s    594 MB  
+17:05:30 r24inv_nofail        PASS            3.66s    479 MB  
+17:05:31 r25start_mayfail     PASS            1.32s    116 MB  
+17:05:32 r25start_nofail      PASS            0.59s     40 MB  
+17:05:34 r25trigger_mayfail   PASS            1.75s    129 MB  
+17:05:35 r25trigger_nofail    PASS            0.91s     54 MB  
+17:05:37 r22_sliced_k1        PASS            1.96s    110 MB  
+17:05:38 r21_mayfail          trace rerun: FAIL, 1 trace(s)
+17:05:39 r21_nofail           trace rerun: FAIL, 1 trace(s)
+17:05:39 outcome DET (2 of 15 runs flagged), 33.4 s

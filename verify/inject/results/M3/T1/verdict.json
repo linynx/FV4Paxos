@@ -1,0 +1,15 @@
+{
+  "method": "M3",
+  "variant": "T1",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "static analysis: no execution, so no activation marker can fire (EXPECTATIONS.md section 4: a non-detection by M3 is MISS)",
+  "evidence_kind": "static-diagnostic",
+  "evidence": "paxos.c:151:5 [unix.Malloc] Attempt to free released memory (in paxos_server_free()) link: path-executes-changed-line; tier path-linked; path: paxos.c:480 Assuming 'message' is not equal to NULL > paxos.c:490 Calling 'handle_reply' > ... > paxos.c:461 Returning; memory was released > paxos.c:462 'status' is not equal to PAXOS_OK > paxos.c:463 Calling 'paxos_server_free' > paxos.c:148 Entered call from 'handle_reply' > paxos.c:151 Attempt to free released memory",
+  "detections": 1,
+  "population": 6,
+  "wall_s": 6.33,
+  "peak_mb": 79.2,
+  "dnf_runs": [],
+  "notes": "1 new diagnostic(s) linked to the change: paxos.c:151:5 [unix.Malloc] Attempt to free released memory (in paxos_server_free()) link: path-executes-changed-line | 1 BASE diagnostic(s) absent on the variant (not a detection): paxos.c:108:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_copy()) | variant 6 diagnostics {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 5, 'unix.Malloc': 1}; BASE 6 {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; new 1 | use-after-free diagnostics on the variant: 0 | changed functions (paxos.c): paxos_server_copy | Apple/LLVM clang: Apple clang version 21.0.0 (clang-2100.4.1.1); flags --analyze -std=c11 -D_FORTIFY_SOURCE=0 -Xanalyzer -analyzer-checker=core,unix,security,deadcode; BASE re-analysed in this run; wall 6.33 s (variant 3.056 s, base 3.235 s)"
+}

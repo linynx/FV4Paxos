@@ -1,0 +1,15 @@
+{
+  "method": "M3",
+  "variant": "B4",
+  "outcome": "MISS",
+  "activated": null,
+  "activation_detail": "static analysis: no execution, so no activation marker can fire (EXPECTATIONS.md section 4: a non-detection by M3 is MISS)",
+  "evidence_kind": "none",
+  "evidence": "no diagnostic absent from BASE is linked to the changed code",
+  "detections": 0,
+  "population": 6,
+  "wall_s": 6.68,
+  "peak_mb": 79.8,
+  "dnf_runs": [],
+  "notes": "variant 6 diagnostics {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; BASE 6 {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; new 0 | use-after-free diagnostics on the variant: 0 | changed functions (paxos.c): handle_reply | Apple/LLVM clang: Apple clang version 21.0.0 (clang-2100.4.1.1); flags --analyze -std=c11 -D_FORTIFY_SOURCE=0 -Xanalyzer -analyzer-checker=core,unix,security,deadcode; BASE re-analysed in this run; wall 6.68 s (variant 3.261 s, base 3.376 s)"
+}

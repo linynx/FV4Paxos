@@ -1,0 +1,15 @@
+{
+  "method": "M5",
+  "variant": "C2",
+  "outcome": "MISS-ACT",
+  "activated": true,
+  "activation_detail": "C marker hits per scenario (INJECT_TRACE evaluator build): S0=0 S1a=0 S1c=1 S2a=0 S3=0 S3d=0 S3r=1 S2b=3 S1b=3 S2c=6, total 14; Go marker fired in: S1c, S3r, S2b, S1b, S2c (of 10 searched); server.go machine code differs from the original's: True; Go exports that differ from the baseline exports: S1c (+1/-176 records), S2a (+0/-0 records), S3r (+1/-1 records), S2b (+3/-7 records), S1b (+3/-53 records), S2c (+6/-14 records)",
+  "evidence_kind": "none",
+  "evidence": "none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18804 distinct local transitions",
+  "detections": 0,
+  "population": 18804,
+  "wall_s": 147.5,
+  "peak_mb": 235.5,
+  "dnf_runs": [],
+  "notes": "detections/population: distinct local transitions (state, event) with a successor-set mismatch or a non-OK C status, out of the distinct local transitions evaluated | per scenario (status(mismatching/records)): S0:CLEAN(0/211) S1a:CLEAN(0/385) S1c:CLEAN(0/1) S2a:CLEAN(0/1484) S3:CLEAN(0/19) S3d:CLEAN(0/19) S3r:CLEAN(0/399) S2b:CLEAN(0/3436) S1b:CLEAN(0/5543) S2c:CLEAN(0/13376) | union of the exports: 18804 distinct local transitions"
+}

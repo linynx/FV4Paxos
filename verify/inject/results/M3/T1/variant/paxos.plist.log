@@ -1,0 +1,13 @@
+verify/inject/faults/T1/paxos.c:135:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  135 |         memcpy(items, response->items, count * sizeof(*items));
+      |         ^~~~~~
+verify/inject/faults/T1/paxos.c:151:5: warning: Attempt to free released memory [unix.Malloc]
+  151 |     free(server->attribute.proposer.responses);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verify/inject/faults/T1/paxos.c:183:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  183 |         memcpy(responses, snapshot.proposer.responses, count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/faults/T1/paxos.c:404:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  404 |     memset(proposer->responses, 0, proposer->responses_count * sizeof(*proposer->responses));
+      |     ^~~~~~
+4 warnings generated.

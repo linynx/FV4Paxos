@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "C1",
+  "reviewer": "codex",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H9 (progress prepare-stall): reviewed C1 exited 0 after six retries with two promises per round and no Accept. Baseline c1 emitted three AcceptRequests after its second positive reply and aborted at the assertion that it remained in Prepare. H10 (progress accept-stall) independently showed the same threshold effect in Accept: C1 issued no Decide over six rounds, while c1 broadcast Decide after two positive Accept replies.",
+  "detections": 5,
+  "population": 14,
+  "wall_s": 3.799,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "ATTRIBUTABLE: H9, H10, H11, H13, H14. BASELINE: H1-H8 and H12. All ten reviewer confirmations reproduced on the reviewed sources. H7's baseline abort was a cleanup assertion after a valid two-accept certificate; the deduplication verdict matched. wall_s is the total measured elapsed time of the paired builds and test runs, including diagnostic runs."
+}

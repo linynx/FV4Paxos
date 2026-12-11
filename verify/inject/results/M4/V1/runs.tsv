@@ -1,0 +1,23 @@
+run	contract	alloc	verdict	baseline	exit	wall_s	peak_mb	cap	program_steps	variables	clauses	failed_of	detail
+r21_mayfail	R21	mayfail	PASS	PASS	0	0.63	47	4GB/300s	5223	61639	65551	0 of 1345	
+r21_nofail	R21	nofail	PASS	PASS	0	0.53	35	4GB/300s	3428	44419	16851	0 of 1345	
+r23a_mayfail	R23a	mayfail	PASS	PASS	0	0.78	51	4GB/300s	6143	72847	65291	0 of 1538	
+r23a_nofail	R23a	nofail	PASS	PASS	0	0.66	39	4GB/300s	4315	57107	21583	0 of 1538	
+r23b_mayfail	R23b	mayfail	PASS	PASS	0	0.7	43	4GB/300s	4959	60887	38059	0 of 1470	
+r23b_nofail	R23b	nofail	PASS	PASS	0	0.62	37	4GB/300s	3591	51658	14801	0 of 1470	
+r24_mayfail	R24	mayfail	PASS	PASS	0	5.99	611	4GB/300s	17832	963732	4171565	0 of 1885	
+r24_nofail	R24	nofail	PASS	PASS	0	3.64	488	4GB/300s	17322	689917	3348097	0 of 1882	
+r24inv_mayfail	R24 inv	mayfail	PASS	PASS	0	5.41	592	4GB/300s	17873	964613	4174281	0 of 1963	
+r24inv_nofail	R24 inv	nofail	PASS	PASS	0	3.56	501	4GB/300s	17334	690594	3350076	0 of 1960	
+r25start_mayfail	R25 start	mayfail	FAIL	PASS	10	1.25	112	4GB/300s	3485	203505	21190	2 of 1070	[main.assertion.1] line 64 R25 start: PAXOS_OK (or PAXOS_NO_MEMORY when allocation may fail and there is a value); [main.assertion.2] line 67 R25 start: nil initial value or no memory: nothing changes, nothing is sent
+r25start_nofail	R25 start	nofail	FAIL	PASS	10	0.56	39	4GB/300s	3797	53685	21935	1 of 1069	[main.assertion.2] line 67 R25 start: nil initial value or no memory: nothing changes, nothing is sent
+r25trigger_mayfail	R25 trigger	mayfail	FAIL	PASS	10	1.73	133	4GB/300s	7088	240702	37914	1 of 1194	[main.assertion.6] line 104 R25 trigger: nil initial value: unchanged successor, nothing sent
+r25trigger_nofail	R25 trigger	nofail	FAIL	PASS	10	0.9	54	4GB/300s	7268	75744	26695	1 of 1193	[main.assertion.6] line 104 R25 trigger: nil initial value: unchanged successor, nothing sent
+r22_sliced_k1	R22 K=1	nofail	PASS	PASS	0	2.08	117	8GB/600s	39114	90090	192750	0 of 1447	
+probe_r21	R21	probe	unreachable			0.34	21						probe dropped: no INJECT_HIT() site is in a function the harness calls
+probe_r23a	r23a	probe	unreachable			0.33	21						probe dropped: no INJECT_HIT() site is in a function the harness calls
+probe_r23b	r23b	probe	unreachable			0.32	21						probe dropped: no INJECT_HIT() site is in a function the harness calls
+probe_r24	r24	probe	unreachable			0.35	21						probe dropped: no INJECT_HIT() site is in a function the harness calls
+probe_r25start	r25start	probe	reachable			0.44	50						[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached
+probe_r25trigger	r25trigger	probe	reachable			0.55	59						[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached
+probe_r22_k1	R22 K=1	probe	reachable			1.11	106						[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached

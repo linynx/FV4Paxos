@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "N1",
+  "outcome": "NOT-ACT",
+  "activated": false,
+  "activation_detail": "no marker; activation is the snapshot-lifetime condition. The C replay harness objects (corpus.o, schedule.o, trace_format.o, corpus_hook.o) do not reference paxos_server_attribute (nm -u), so no snapshot is taken and the condition cannot occur",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 5123,
+  "wall_s": 10.15,
+  "peak_mb": 81.9,
+  "dnf_runs": [],
+  "notes": "retained: Go trace 1027 inputs, 21248 steps, 520392 lines (equal to Part A's 1027/21248/520392); C trace 520392 lines; events deliver=8867, duplicate=5058, drop=1020, timeout=4485, propose-v1=739, propose-v2=1079; two-successor choices first=542, second=447; Go 0.54 s, C 0.78 s in 1 process(es), compare 0.26 s. random: Go trace 4096 inputs, 96287 steps, 3227676 lines (equal to Part A's 4096/96287/3227676); C trace 3227676 lines; events deliver=30459, duplicate=11952, drop=12193, timeout=17765, propose-v1=11475, propose-v2=12443; two-successor choices first=1673, second=545; Go 2.3 s, C 4.03 s in 1 process(es), compare 1.54 s. Per-input results: match 5123. Build 0.4 s; capped run wall 9.7 s (run_capped, 8 GB / 600 s); queued 0.0 s for the run_capped lock (not in wall_s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

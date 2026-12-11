@@ -1,0 +1,14 @@
+{
+  "id": "B1",
+  "group": "reference",
+  "c_source": "verify/inject/faults/B1/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": "verify/inject/faults/B1/server.go",
+  "description": "accept phase only: a reply from a peer whose response bit is already set is counted again (no deduplication in the accept phase); prepare-phase deduplication unchanged. Go: in the AcceptResponse branch the check if !cur.proposer.Responses[cur.serverIndex(fromAddr)] is bypassed (its body becomes an unconditional block and the now unreachable else branch, which returned an unchanged copy, is removed), so a duplicate reply does ResponseCount++, sets the bit again and SuccessCount++ when Ok, then takes the normal quorum test. C: handle_reply's early return c1/paxos.c:443 becomes if (preparing && proposer->responses[from]), with the same effect. With duplicates ResponseCount can exceed total; Go (ResponseCount != total) and C (response_count == total) then both keep the waiting successor.",
+  "activation": "an AcceptResponse is handled by a proposer in the accept phase with the same session id while the sender's response bit is already set (a second accept reply from the same peer in the current accept session: a duplicated AcceptResponse, or the reply to a duplicated AcceptRequest)",
+  "c_marker": true,
+  "go_marker": true,
+  "scored": true,
+  "target": ["Q5b", "Q2a"],
+  "trigger": "pre-registered: S1a (at most one duplicate). One duplicated accept reply ok=true lets the proposer reach the accept quorum (2 of 3) with a single acceptor having accepted, so it moves to Decide and broadcasts DecideRequest without majority acceptance (Q5b). Q2a (also pre-registered) cannot be violated inside S1a, where only s1 proposes and only v1 exists; it would need a second proposer and was not run. Expected detectors: M6 monitor (S1a, Q5b) and possibly M4 R24 duplicate clause; M2/M5 compare Go and C changed identically, so no difference by construction; M7 cannot express duplication. Measured smoke: the six fixed scenarios of tests/scenarios.txt never activate it (Go and C marker silent, traces identical to BASE); the extra fixture verify/inject/faults/B1/smoke/activation.txt (bfs1 prefix, duplicate s2's AcceptResponse at step 6, deliver the copy at step 7; this path lies inside S1a: s1 timer first, one duplicate, no drop) activates it once in Go and C, step 7 yields 2 successors (Decide with three DRQ, and waiting with success=2 responses=2) instead of 1, and the Go and C traces are identical."
+}

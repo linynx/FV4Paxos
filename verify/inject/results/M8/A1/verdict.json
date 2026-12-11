@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "A1",
+  "reviewer": "claude",
+  "outcome": "MISS",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 15,
+  "wall_s": 1860.28,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "All 15 tests built and ran on both trees with ASan and UBSan. All hypotheses were BASELINE. All 14 confirmed executable outcomes and the H2 refutation reproduced. H4 used a 600-second limit for each of the five completed configurations, and its eager DecideRequest reduction limits coverage on c1. The unlogged supplemental bound-hit configurations were omitted. wall_s covers attribution and reruns."
+}

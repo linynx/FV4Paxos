@@ -1,0 +1,15 @@
+{
+  "method": "M7",
+  "variant": "D1",
+  "outcome": "MISS",
+  "activated": true,
+  "activation_detail": "The forced first s1 timer in S1c starts from the unique S0 terminal state, where s1 has already learned v1. D1 clears that learned value. Confirmed by the faulty Go marker and matching Promela transition. R51 S1c executes the same forced first timer.",
+  "evidence_kind": "none",
+  "evidence": "S1c event 1, s1 TIMER. The Go export and Promela dump show agreed=v1 before the event and agreed=nil after it, with ballot and session both advancing from 1 to 2. The Go activation marker fired. R51 reported zero errors on S1c.",
+  "detections": 0,
+  "population": 7,
+  "wall_s": 404.3,
+  "peak_mb": 1065.0,
+  "dnf_runs": [],
+  "notes": "Population counts six R51 scenario verdicts and one R52 row. R50 conformance passed on S0, S1c and S3. No trail, Go replay or weaker-goal run. Wall is elapsed from the first recorded timestamp to the final pan log and includes queueing and setup. Accepted pan runs total 17.0 s of wrapper wall. Peak is sampled group RSS in MiB. An initial sandboxed R50 attempt failed process sampling and was excluded."
+}

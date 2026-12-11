@@ -1,0 +1,60 @@
+=================================================================
+==95958==ERROR: AddressSanitizer: heap-use-after-free on address 0x602000000990 at pc 0x0001023a0200 bp 0x00016da73f50 sp 0x00016da73f48
+READ of size 1 at 0x602000000990 thread T0
+    #0 0x0001023a01fc  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x10001c1fc)
+    #1 0x00010239eaa0  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x10001aaa0)
+    #2 0x00010239bc0c  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x100017c0c)
+    #3 0x0001987ccd78  (/usr/lib/dyld:arm64e+0x31d78)
+
+0x602000000990 is located 0 bytes inside of 3-byte region [0x602000000990,0x602000000993)
+freed by thread T0 here:
+    #0 0x000102ddd368  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000102386c98  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x100002c98)
+    #2 0x000102399450  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x100015450)
+    #3 0x000102398020  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x100014020)
+    #4 0x00010239e2bc  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x10001a2bc)
+    #5 0x00010239bc0c  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x100017c0c)
+    #6 0x0001987ccd78  (/usr/lib/dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+    #0 0x000102ddd560  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x000102385f54  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x100001f54)
+    #2 0x000102385774  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x100001774)
+    #3 0x0001023961e8  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x1000121e8)
+    #4 0x00010239da24  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x100019a24)
+    #5 0x00010239bc0c  (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x100017c0c)
+    #6 0x0001987ccd78  (/usr/lib/dyld:arm64e+0x31d78)
+
+SUMMARY: AddressSanitizer: heap-use-after-free (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M1s/N1/build/replay:arm64+0x10001c1fc) 
+Shadow bytes around the buggy address:
+  0x602000000700: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000780: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000800: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000880: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000900: fa fa 00 00 fa fa fd fa fa fa fd fa fa fa fd fa
+=>0x602000000980: fa fa[fd]fa fa fa 03 fa fa fa 03 fa fa fa fd fa
+  0x602000000a00: fa fa 03 fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==95958==ABORTING

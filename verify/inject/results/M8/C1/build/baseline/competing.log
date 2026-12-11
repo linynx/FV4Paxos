@@ -1,0 +1,1 @@
+Assertion failed: (proposer(&net, S1)->success_count == 2), function competing, file progress.c, line 126.

@@ -1,0 +1,7 @@
+PASS first prepare delivered
+PASS first prepare n=1 > n_p=0 granted
+PASS n_p becomes 1
+PASS second prepare delivered
+RESULT second prepare n=1 at n_p=1 ok=true n_p_after=1
+PASS lower prepare delivered
+PASS prepare n=0 < n_p=1 rejected

@@ -1,0 +1,520 @@
+{
+  "method": "M3",
+  "variant": "B3",
+  "meta": {
+    "id": "B3",
+    "group": "reference",
+    "c_source": "verify/inject/faults/B3/paxos.c",
+    "c_header_dir": "c1",
+    "go_source": "verify/inject/faults/B3/server.go",
+    "description": "value adoption keeps only the first promise with a non-zero n_a: in the prepare phase an ok ProposeResponse is adopted (n_a_max and proposer value set) only when n_a_max == 0 and n_a > 0, instead of whenever n_a > n_a_max, so a later promise with a higher n_a is ignored. Go: server.go:166 `proposeRes.N_a > cur.proposer.N_a_max` becomes `cur.proposer.N_a_max == 0 && proposeRes.N_a > 0`; C: c1/paxos.c:451 `message->data.propose_response.n_a > proposer->n_a_max` becomes `proposer->n_a_max == 0 && message->data.propose_response.n_a > 0`. Both are identical for the first non-zero n_a of a round (n_a_max is reset to 0 at every proposal start) and differ only when n_a_max != 0 and n_a > n_a_max",
+    "activation": "an ok ProposeResponse of the current session is processed in the prepare phase (first reply from that peer) while the proposer's n_a_max != 0 and the reply's n_a > n_a_max, i.e. the reference would replace the adopted value by a higher-numbered one and B3 keeps the older one (the marker sits in an else-if after the new adoption branch, in Go and C alike)",
+    "c_marker": true,
+    "go_marker": true,
+    "scored": true,
+    "target": [
+      "Q2a",
+      "P7"
+    ],
+    "trigger": "needs at least three proposal starts: two different non-zero accepted ballots a < b at two acceptors (ballots are n_p + 1, so two proposers can share one; equal n_a never activates), then a third round whose proposer, in its prepare phase, processes the ok promise carrying a before the one carrying b (b at the latest as the reply that completes the majority, since adoption is evaluated before the quorum check; in smoke/activate.txt it is exactly that reply). Not reachable in any of the ten scenarios of verify/SCENARIOS.md: each has at most two proposal starts in total (S0/S1a/S3/S3d one by s1; S1b/S1c/S3r two by s1; S2a/S2b/S2c one each by s1 and s2), and a round's own AcceptRequests are sent only after its prepare phase ends, so inside one prepare phase every n_a is in {0, b} for a single b (reasoned from the scenario definitions, not run); this is the pre-registered 'S4'. Consequences for the methods (EXPECTATIONS.md section 5 predicts '?' for M1, M1s, M4, M6, M7, M8): M5 and M6 run only the ten scenarios, so they cannot activate it there (M6's Q2a/Q2b monitors would flag it on a path that activates it, such as smoke/activate.txt, but that path is outside the scenarios); M2 and M5 are blind by construction (Go and C changed identically); M1/M1s/M2 activate it only if a saved fuzz input has three proposal starts in this order (not checked); M7 only if its model and bounds allow three rounds; M4 only if a contract encodes max-n_a adoption independently of Go. Smoke: not activated by tests/scenarios.txt (six cases, Go and C identical to each other and to BASE); activated once by smoke/activate.txt at step 22 (s2 adopts v1 at n_a=1, ignores s3's n_a=2 promise for the chosen v2); v2 was chosen at ballot 2 before that step (accepted by s3 and s1), and afterwards v1 is chosen at ballot 3 (accepted by s3 and s2), so s3 learns v2 while s2 learns v1 (Q2a and Q2b violated); B3 Go and B3 C traces identical there, both differ from BASE from step 22"
+  },
+  "started_utc": "2026-12-10T23:30:52Z",
+  "repo_head": "a73e7e8c679149272b3d5d1d40b487bb4389d9d7",
+  "clang": "/usr/bin/clang",
+  "clang_version": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix",
+  "flags": [
+    "--analyze",
+    "-std=c11",
+    "-D_FORTIFY_SOURCE=0"
+  ],
+  "checkers": "core,unix,security,deadcode",
+  "time_budget_s_per_side": 300.0,
+  "memory_guard_mb": 1024,
+  "near_lines": 3,
+  "inputs": {
+    "variant": {
+      "paxos.c": {
+        "path": "verify/inject/faults/B3/paxos.c",
+        "sha256": "b168b8652f84288a0394fbb749529abf46a6c329211e4d6a937060d0cf2d8edd"
+      },
+      "hash.c": {
+        "path": "c1/hash.c",
+        "sha256": "8e8b9d35d53ecedd607a7f064bcaae39cb992553aaa4edf378682b0541ce741d"
+      },
+      "paxos.h": {
+        "path": "c1/paxos.h",
+        "sha256": "cdb8a8e8bd85ebe58379f80d3b18cf28a91807b00a1daf0c8eb128d3ef42a445"
+      },
+      "include": "c1"
+    },
+    "base": {
+      "paxos.c": {
+        "path": "c1/paxos.c",
+        "sha256": "52a3754dd98d1127a6df75a9008e1c59de77c15a4f1472fcbaae203f96a9bcd1"
+      },
+      "hash.c": {
+        "path": "c1/hash.c",
+        "sha256": "8e8b9d35d53ecedd607a7f064bcaae39cb992553aaa4edf378682b0541ce741d"
+      },
+      "paxos.h": {
+        "path": "c1/paxos.h",
+        "sha256": "cdb8a8e8bd85ebe58379f80d3b18cf28a91807b00a1daf0c8eb128d3ef42a445"
+      },
+      "include": "c1"
+    }
+  },
+  "runs": [
+    {
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 0.729,
+      "polled_peak_mb": 71.2,
+      "name": "variant/paxos.c/plist",
+      "log": "verify/inject/results/M3/B3/variant/paxos.plist.log",
+      "diagnostics": 4
+    },
+    {
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 0.738,
+      "polled_peak_mb": 73.4,
+      "name": "variant/paxos.c/text",
+      "log": "verify/inject/results/M3/B3/variant/paxos.text.log",
+      "warnings": 4
+    },
+    {
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 1.029,
+      "polled_peak_mb": 93.6,
+      "name": "variant/hash.c/plist",
+      "log": "verify/inject/results/M3/B3/variant/hash.plist.log",
+      "diagnostics": 2
+    },
+    {
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 1.029,
+      "polled_peak_mb": 92.5,
+      "name": "variant/hash.c/text",
+      "log": "verify/inject/results/M3/B3/variant/hash.text.log",
+      "warnings": 2
+    },
+    {
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 0.651,
+      "polled_peak_mb": 72.1,
+      "name": "base/paxos.c/plist",
+      "log": "verify/inject/results/M3/B3/base/paxos.plist.log",
+      "diagnostics": 4
+    },
+    {
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 0.638,
+      "polled_peak_mb": 71.2,
+      "name": "base/paxos.c/text",
+      "log": "verify/inject/results/M3/B3/base/paxos.text.log",
+      "warnings": 4
+    },
+    {
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 0.981,
+      "polled_peak_mb": 89.8,
+      "name": "base/hash.c/plist",
+      "log": "verify/inject/results/M3/B3/base/hash.plist.log",
+      "diagnostics": 2
+    },
+    {
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 0.979,
+      "polled_peak_mb": 89.0,
+      "name": "base/hash.c/text",
+      "log": "verify/inject/results/M3/B3/base/hash.text.log",
+      "warnings": 2
+    }
+  ],
+  "variant_diagnostics": [
+    {
+      "role": "paxos.c",
+      "file": "verify/inject/faults/B3/paxos.c",
+      "line": 115,
+      "col": 9,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "function": "paxos_server_copy",
+      "category": "Security",
+      "issue_hash": "3d54c49f90b8a2f6b5b1a3626f034340",
+      "function_offset": "12",
+      "events": [
+        {
+          "role": "paxos.c",
+          "line": 115,
+          "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "paxos.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|paxos_server_copy|Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "path_lines": {
+        "paxos.c": 1
+      }
+    },
+    {
+      "role": "paxos.c",
+      "file": "verify/inject/faults/B3/paxos.c",
+      "line": 141,
+      "col": 9,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "function": "paxos_set_response",
+      "category": "Security",
+      "issue_hash": "dc8e402818db4f37edad587632874d80",
+      "function_offset": "10",
+      "events": [
+        {
+          "role": "paxos.c",
+          "line": 141,
+          "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "paxos.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|paxos_set_response|Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "path_lines": {
+        "paxos.c": 1
+      }
+    },
+    {
+      "role": "paxos.c",
+      "file": "verify/inject/faults/B3/paxos.c",
+      "line": 189,
+      "col": 9,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "function": "paxos_server_attribute",
+      "category": "Security",
+      "issue_hash": "c18c4b906d60b61cc35214168d449fdc",
+      "function_offset": "9",
+      "events": [
+        {
+          "role": "paxos.c",
+          "line": 189,
+          "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "paxos.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|paxos_server_attribute|Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "path_lines": {
+        "paxos.c": 1
+      }
+    },
+    {
+      "role": "paxos.c",
+      "file": "verify/inject/faults/B3/paxos.c",
+      "line": 410,
+      "col": 5,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11",
+      "function": "advance_proposer",
+      "category": "Security",
+      "issue_hash": "0c12ba776b28f7d1390f8c56f5811393",
+      "function_offset": "9",
+      "events": [
+        {
+          "role": "paxos.c",
+          "line": 410,
+          "message": "Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "paxos.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|advance_proposer|Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11",
+      "path_lines": {
+        "paxos.c": 1
+      }
+    },
+    {
+      "role": "hash.c",
+      "file": "c1/hash.c",
+      "line": 32,
+      "col": 5,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11",
+      "function": "hash_integer",
+      "category": "Security",
+      "issue_hash": "270ea2af85f2c95aec83b69c1e1cd22c",
+      "function_offset": "2",
+      "events": [
+        {
+          "role": "hash.c",
+          "line": 32,
+          "message": "Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "hash.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|hash_integer|Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11",
+      "path_lines": {
+        "hash.c": 1
+      }
+    },
+    {
+      "role": "hash.c",
+      "file": "c1/hash.c",
+      "line": 172,
+      "col": 9,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11",
+      "function": "paxos_server_hash",
+      "category": "Security",
+      "issue_hash": "9e1e05c56b3357f586e49e5974e18cd1",
+      "function_offset": "52",
+      "events": [
+        {
+          "role": "hash.c",
+          "line": 172,
+          "message": "Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "hash.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|paxos_server_hash|Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11",
+      "path_lines": {
+        "hash.c": 1
+      }
+    }
+  ],
+  "base_diagnostics": [
+    {
+      "role": "paxos.c",
+      "file": "c1/paxos.c",
+      "line": 108,
+      "col": 9,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "function": "paxos_server_copy",
+      "category": "Security",
+      "issue_hash": "3d54c49f90b8a2f6b5b1a3626f034340",
+      "function_offset": "12",
+      "events": [
+        {
+          "role": "paxos.c",
+          "line": 108,
+          "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "paxos.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|paxos_server_copy|Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "path_lines": {
+        "paxos.c": 1
+      }
+    },
+    {
+      "role": "paxos.c",
+      "file": "c1/paxos.c",
+      "line": 134,
+      "col": 9,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "function": "paxos_set_response",
+      "category": "Security",
+      "issue_hash": "dc8e402818db4f37edad587632874d80",
+      "function_offset": "10",
+      "events": [
+        {
+          "role": "paxos.c",
+          "line": 134,
+          "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "paxos.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|paxos_set_response|Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "path_lines": {
+        "paxos.c": 1
+      }
+    },
+    {
+      "role": "paxos.c",
+      "file": "c1/paxos.c",
+      "line": 182,
+      "col": 9,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "function": "paxos_server_attribute",
+      "category": "Security",
+      "issue_hash": "c18c4b906d60b61cc35214168d449fdc",
+      "function_offset": "9",
+      "events": [
+        {
+          "role": "paxos.c",
+          "line": 182,
+          "message": "Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "paxos.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|paxos_server_attribute|Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11",
+      "path_lines": {
+        "paxos.c": 1
+      }
+    },
+    {
+      "role": "paxos.c",
+      "file": "c1/paxos.c",
+      "line": 403,
+      "col": 5,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11",
+      "function": "advance_proposer",
+      "category": "Security",
+      "issue_hash": "0c12ba776b28f7d1390f8c56f5811393",
+      "function_offset": "9",
+      "events": [
+        {
+          "role": "paxos.c",
+          "line": 403,
+          "message": "Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "paxos.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|advance_proposer|Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11",
+      "path_lines": {
+        "paxos.c": 1
+      }
+    },
+    {
+      "role": "hash.c",
+      "file": "c1/hash.c",
+      "line": 32,
+      "col": 5,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11",
+      "function": "hash_integer",
+      "category": "Security",
+      "issue_hash": "270ea2af85f2c95aec83b69c1e1cd22c",
+      "function_offset": "2",
+      "events": [
+        {
+          "role": "hash.c",
+          "line": 32,
+          "message": "Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "hash.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|hash_integer|Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11",
+      "path_lines": {
+        "hash.c": 1
+      }
+    },
+    {
+      "role": "hash.c",
+      "file": "c1/hash.c",
+      "line": 172,
+      "col": 9,
+      "checker": "security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+      "message": "Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11",
+      "function": "paxos_server_hash",
+      "category": "Security",
+      "issue_hash": "9e1e05c56b3357f586e49e5974e18cd1",
+      "function_offset": "52",
+      "events": [
+        {
+          "role": "hash.c",
+          "line": 172,
+          "message": "Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11"
+        }
+      ],
+      "calls": [],
+      "key": "hash.c|security.insecureAPI.DeprecatedOrUnsafeBufferHandling|paxos_server_hash|Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11",
+      "path_lines": {
+        "hash.c": 1
+      }
+    }
+  ],
+  "changes": {
+    "paxos.c": {
+      "changed_lines": [
+        458,
+        461
+      ],
+      "marker_lines": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        462
+      ],
+      "hunks": [
+        {
+          "tag": "insert",
+          "base_lines": [
+            5,
+            4
+          ],
+          "variant_lines": [
+            5,
+            11
+          ],
+          "marker_only": false
+        },
+        {
+          "tag": "replace",
+          "base_lines": [
+            451,
+            451
+          ],
+          "variant_lines": [
+            458,
+            458
+          ],
+          "marker_only": false
+        },
+        {
+          "tag": "insert",
+          "base_lines": [
+            454,
+            453
+          ],
+          "variant_lines": [
+            461,
+            462
+          ],
+          "marker_only": false
+        }
+      ],
+      "changed_functions": [
+        "handle_reply"
+      ]
+    },
+    "hash.c": {
+      "changed_lines": [],
+      "marker_lines": [],
+      "hunks": [],
+      "changed_functions": []
+    },
+    "paxos.h": {
+      "changed_lines": [],
+      "marker_lines": [],
+      "hunks": [],
+      "changed_functions": []
+    }
+  },
+  "new": [],
+  "disappeared": [],
+  "verdict": {
+    "method": "M3",
+    "variant": "B3",
+    "outcome": "MISS",
+    "activated": null,
+    "activation_detail": "static analysis: no execution, so no activation marker can fire (EXPECTATIONS.md section 4: a non-detection by M3 is MISS)",
+    "evidence_kind": "none",
+    "evidence": "no diagnostic absent from BASE is linked to the changed code",
+    "detections": 0,
+    "population": 6,
+    "wall_s": 6.82,
+    "peak_mb": 79.4,
+    "dnf_runs": [],
+    "notes": "variant 6 diagnostics {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; BASE 6 {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; new 0 | use-after-free diagnostics on the variant: 0 | changed functions (paxos.c): handle_reply | Apple/LLVM clang: Apple clang version 21.0.0 (clang-2100.4.1.1); flags --analyze -std=c11 -D_FORTIFY_SOURCE=0 -Xanalyzer -analyzer-checker=core,unix,security,deadcode; BASE re-analysed in this run; wall 6.82 s (variant 3.527 s, base 3.253 s)"
+  },
+  "finished_utc": "2026-12-10T23:30:59Z"
+}

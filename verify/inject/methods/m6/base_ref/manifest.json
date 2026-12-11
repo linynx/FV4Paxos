@@ -1,0 +1,103 @@
+{
+ "hashes": {
+  "driver": "e88d6cfd7e1af397fd8025691ba7f630ff9cdd31671016dcc986c01ec8f526d4",
+  "monitor": "e7f99d34c03331c8edc5f4965c04012a1146178314f9f9aa0880cc6c67cbf142",
+  "server_go": "93ff4b5aa0c992d9d1480e1c929b7becc8e06ac01d57feee526d3c8331d17e8c"
+ },
+ "dead": {
+  "S3": {
+   "goal": "s1+s2_learned",
+   "states": 23,
+   "goal_states": 1,
+   "dead_states": 2,
+   "dead_terminal": 2,
+   "dead_with_retry_budget_left": 0,
+   "ref_loaded": "false",
+   "dead_live_on_base": 0,
+   "dead_live_on_base_protocol_keys": 0,
+   "dead_not_on_base": 0,
+   "dead_also_dead_on_base": 0
+  },
+  "S3d": {
+   "goal": "s1+s2_learned",
+   "states": 37,
+   "goal_states": 1,
+   "dead_states": 16,
+   "dead_terminal": 7,
+   "dead_with_retry_budget_left": 0,
+   "ref_loaded": "false",
+   "dead_live_on_base": 0,
+   "dead_live_on_base_protocol_keys": 0,
+   "dead_not_on_base": 0,
+   "dead_also_dead_on_base": 0
+  },
+  "S1c": {
+   "goal": "all3_learned",
+   "states": 991,
+   "goal_states": 991,
+   "dead_states": 0,
+   "dead_terminal": 0,
+   "dead_with_retry_budget_left": 0,
+   "ref_loaded": "false",
+   "dead_live_on_base": 0,
+   "dead_live_on_base_protocol_keys": 0,
+   "dead_not_on_base": 0,
+   "dead_also_dead_on_base": 0
+  },
+  "S0": {
+   "goal": "all3_learned",
+   "states": 883,
+   "goal_states": 79,
+   "dead_states": 0,
+   "dead_terminal": 0,
+   "dead_with_retry_budget_left": 0,
+   "ref_loaded": "false",
+   "dead_live_on_base": 0,
+   "dead_live_on_base_protocol_keys": 0,
+   "dead_not_on_base": 0,
+   "dead_also_dead_on_base": 0
+  },
+  "S3r": {
+   "goal": "s1+s2_learned",
+   "states": 1154,
+   "goal_states": 79,
+   "dead_states": 212,
+   "dead_terminal": 14,
+   "dead_with_retry_budget_left": 0,
+   "ref_loaded": "false",
+   "dead_live_on_base": 0,
+   "dead_live_on_base_protocol_keys": 0,
+   "dead_not_on_base": 0,
+   "dead_also_dead_on_base": 0
+  },
+  "S1a": {
+   "goal": "all3_learned",
+   "states": 24676,
+   "goal_states": 1636,
+   "dead_states": 7062,
+   "dead_terminal": 24,
+   "dead_with_retry_budget_left": 0,
+   "ref_loaded": "false",
+   "dead_live_on_base": 0,
+   "dead_live_on_base_protocol_keys": 0,
+   "dead_not_on_base": 0,
+   "dead_also_dead_on_base": 0
+  },
+  "S2a": {
+   "goal": "all3_learned",
+   "states": 152462,
+   "goal_states": 17242,
+   "dead_states": 0,
+   "dead_terminal": 0,
+   "dead_with_retry_budget_left": 0,
+   "ref_loaded": "false",
+   "dead_live_on_base": 0,
+   "dead_live_on_base_protocol_keys": 0,
+   "dead_not_on_base": 0,
+   "dead_also_dead_on_base": 0
+  }
+ },
+ "written_by": "M6.sh BASE",
+ "date_utc": "2026-12-11T00:34:21Z",
+ "format": "17-byte records: 16-byte truncated SHA-256 of the protocol key (incl. budgets), 1 byte dead(1)/live(0); goal per M6.md"
+}

@@ -1,0 +1,251 @@
+[
+ {
+  "name": "compile check",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.21,
+  "log": "verify/inject/results/M6/C1/compile.log",
+  "peak_mb": null
+ },
+ {
+  "name": "scenario S3",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.19,
+  "log": "verify/inject/results/M6/C1/scn_S3.log",
+  "peak_mb": 6.0
+ },
+ {
+  "name": "scenario S3d",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/scn_S3d.log",
+  "peak_mb": 6.0
+ },
+ {
+  "name": "scenario S1c",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.19,
+  "log": "verify/inject/results/M6/C1/scn_S1c.log",
+  "peak_mb": 8.0
+ },
+ {
+  "name": "scenario S0",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/scn_S0.log",
+  "peak_mb": 7.0
+ },
+ {
+  "name": "scenario S3r",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.19,
+  "log": "verify/inject/results/M6/C1/scn_S3r.log",
+  "peak_mb": 11.0
+ },
+ {
+  "name": "scenario S1a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.22,
+  "log": "verify/inject/results/M6/C1/scn_S1a.log",
+  "peak_mb": 14.0
+ },
+ {
+  "name": "scenario S2a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.36,
+  "log": "verify/inject/results/M6/C1/scn_S2a.log",
+  "peak_mb": 19.0
+ },
+ {
+  "name": "scenario S2b",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 0.54,
+  "log": "verify/inject/results/M6/C1/scn_S2b.log",
+  "run_capped": "finished",
+  "capped_wall_s": 0.5,
+  "peak_mb": 41,
+  "queue_wait_s": 0.0
+ },
+ {
+  "name": "scenario S1b",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 0.77,
+  "log": "verify/inject/results/M6/C1/scn_S1b.log",
+  "run_capped": "finished",
+  "capped_wall_s": 0.7,
+  "peak_mb": 41,
+  "queue_wait_s": 0.1
+ },
+ {
+  "name": "scenario S2c",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 0.99,
+  "log": "verify/inject/results/M6/C1/scn_S2c.log",
+  "run_capped": "finished",
+  "capped_wall_s": 0.9,
+  "peak_mb": 51,
+  "queue_wait_s": 0.1
+ },
+ {
+  "name": "clang trace (-Werror)",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.17,
+  "log": "verify/inject/results/M6/C1/trace_c_build.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex1_S3_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.2,
+  "log": "verify/inject/results/M6/C1/ex1_S3_progress-dead.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex1_S3_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/ex1_S3_progress-dead.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex1_S3_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.09,
+  "log": "verify/inject/results/M6/C1/ex1_S3_progress-dead.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex2_S3d_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/ex2_S3d_progress-dead.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex2_S3d_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/ex2_S3d_progress-dead.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex2_S3d_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.01,
+  "log": "verify/inject/results/M6/C1/ex2_S3d_progress-dead.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex3_S3r_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.17,
+  "log": "verify/inject/results/M6/C1/ex3_S3r_progress-dead.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex3_S3r_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/ex3_S3r_progress-dead.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex3_S3r_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.01,
+  "log": "verify/inject/results/M6/C1/ex3_S3r_progress-dead.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex4_S1a_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/ex4_S1a_progress-dead.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex4_S1a_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/ex4_S1a_progress-dead.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex4_S1a_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.01,
+  "log": "verify/inject/results/M6/C1/ex4_S1a_progress-dead.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex5_S2a_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.17,
+  "log": "verify/inject/results/M6/C1/ex5_S2a_progress-dead.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex5_S2a_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/ex5_S2a_progress-dead.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex5_S2a_progress-dead",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.02,
+  "log": "verify/inject/results/M6/C1/ex5_S2a_progress-dead.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex6_S2a_progress-terminal",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/ex6_S2a_progress-terminal.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex6_S2a_progress-terminal",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/C1/ex6_S2a_progress-terminal.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex6_S2a_progress-terminal",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.02,
+  "log": "verify/inject/results/M6/C1/ex6_S2a_progress-terminal.c.log",
+  "peak_mb": null
+ }
+]

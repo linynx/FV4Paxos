@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "B1",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker fired on 40 of 5123 inputs in the C replay; Go marker fired (INJECT_TRACE_FILE written) in the retained, random run(s)",
+  "evidence_kind": "trace-difference",
+  "evidence": "input retained:94 (global index 93), step 12, trace line 50408: trace differs. Go: PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=accept max=0 value=s:v1 success=0 responses=2 bits=001 session=1 initial=s:v1 timer=true hash_without_timer=608d21503f36f223 | C: (end of trace) (Go status: ok; C status: replay-failed at step 12 (step status or schedule consistency))",
+  "detections": 13,
+  "population": 5123,
+  "wall_s": 10.7,
+  "peak_mb": 143.4,
+  "dnf_runs": [],
+  "notes": "retained: Go trace 1027 inputs, 21248 steps, 521441 lines (differs from Part A's 1027/21248/520392); C trace 516548 lines; events deliver=8867, duplicate=5058, drop=1020, timeout=4485, propose-v1=739, propose-v2=1079; two-successor choices first=548, second=451; Go 0.72 s, C 1.06 s in 14 process(es), compare 0.25 s. random: Go trace 4096 inputs, 96287 steps, 3227743 lines (differs from Part A's 4096/96287/3227676); C trace 3227743 lines; events deliver=30459, duplicate=11952, drop=12193, timeout=17765, propose-v1=11475, propose-v2=12443; two-successor choices first=1676, second=545; Go 2.39 s, C 4.09 s in 1 process(es), compare 1.53 s. Per-input results: differ 13, match 5110. Marker-firing inputs that were flagged: 13. C marker counts include the extra handler call that corpus.c makes to trace all branches. Reference fault: Go and C are changed identically, so a Go/C comparison can only report a difference if the injection is not identical (decided by construction). Build 0.5 s; capped run wall 10.2 s (run_capped, 8 GB / 600 s); queued 0.1 s for the run_capped lock (not in wall_s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

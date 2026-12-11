@@ -1,0 +1,30 @@
+{
+  "finished_utc": "2026-12-10T22:11:24Z",
+  "rows": [
+    {
+      "probe": "c0_snapshot",
+      "include": "c0",
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 0.045,
+      "warnings": 4,
+      "use_after_free": 1,
+      "first_uaf": "verify/inject/results/M3/_probe/c0_snapshot.c:22:12: warning: Use of memory after it is freed [unix.Malloc]",
+      "errors": [],
+      "log": "verify/inject/results/M3/_probe/c0_snapshot.log"
+    },
+    {
+      "probe": "c1_snapshot",
+      "include": "c1",
+      "rc": 0,
+      "cap": "finished",
+      "wall_s": 0.042,
+      "warnings": 4,
+      "use_after_free": 0,
+      "first_uaf": null,
+      "errors": [],
+      "log": "verify/inject/results/M3/_probe/c1_snapshot.log"
+    }
+  ],
+  "note": "context for N1 only; the M3 verdict never uses a probe"
+}

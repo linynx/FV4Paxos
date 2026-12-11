@@ -1,0 +1,17 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B2/build/reviewed/t02_decision_overwritten_by_retry'
+[after s1's round, all messages delivered]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+  s3: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+all nodes learned v1: 1
+s3 timer successors: 1, pending messages: 3
+  Q4 VIOLATION at s3: agreed_value v1 -> v2
+  Q4 VIOLATION at s2: agreed_value v1 -> v2
+  Q4 VIOLATION at s1: agreed_value v1 -> v2
+[after s3's timer round, all messages delivered]
+  s1: n_p=2 n_a=2 v_a=v2 agreed=v2 | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=2 n_a=2 v_a=v2 agreed=v2 | proposer n=0 phase= value=nil session=0
+  s3: n_p=2 n_a=2 v_a=v2 agreed=v2 | proposer n=2 phase=decide value=v2 session=1
+counters: Q2a=7 Q2b=2 Q3=0 Q4=3 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=6 decides=2
+RESULT: Q4 VIOLATED, Q2a VIOLATED
+{"log": "reviewed/t02_decision_overwritten_by_retry.run.log", "exit": 0, "wall_s": 0.066, "peak_rss_bytes": 18415616}

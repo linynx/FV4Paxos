@@ -1,0 +1,3 @@
+Assertion failed: (w->nodes[S2].attribute.proposer.n_a_max == (reverse ? 2 : 1)), function conflicting_rounds, file agreement.c, line 35.
+elapsed_s=0.07s peak_rss_kib=17760
+exit=134

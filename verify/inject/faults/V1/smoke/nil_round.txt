@@ -1,0 +1,19 @@
+# V1 trigger: a timer at s2 in [v1,nil,nil]. s2 runs a full round with value
+# nil, a majority {s1,s2} accepts (1, nil), s2 broadcasts DecideRequest(nil),
+# then s1 retries with v1 and adopts nil from the promises.
+init nilround v1 - -
+timer 0 1 0
+deliver 1 0 0 0
+deliver 2 0 1 0
+deliver 3 1 0 0
+deliver 4 2 0 0
+deliver 5 4 0 0
+deliver 6 4 1 0
+deliver 7 5 0 0
+deliver 8 6 0 0
+deliver 9 8 0 0
+timer 10 0 0
+deliver 11 10 0 0
+deliver 12 10 1 0
+deliver 13 11 0 0
+deliver 14 12 0 0

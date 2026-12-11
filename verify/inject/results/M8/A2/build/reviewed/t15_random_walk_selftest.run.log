@@ -1,0 +1,7 @@
+runs=200 steps/run=200 seed=1 total_steps=40000 (SELFTEST: violations expected)
+runs_with_decision=110 (first learned v1:51 v2:59) decide_broadcasts=552 learn_events=1957
+two_successor_choices=1592 commands=132 nil_commands=13 timer_on_nil_node=2531 max_ballot=21
+Q6_timer_not_enabled=0
+violations=24918 in 110 runs
+first violation: run 1: Q4: s2 agreed_value changed v1 -> v2
+sink=1

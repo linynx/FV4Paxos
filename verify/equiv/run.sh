@@ -72,6 +72,7 @@ elif [ "$MODE" = large ]; then
     fi
     for s in $RUN_LARGE; do rm -f "$SC/${s}_"*; done
 else
+    # Generated report summary. The published run was captured in out/report.console.
     S="$O/summary_report.txt"
 fi
 : > "$S"

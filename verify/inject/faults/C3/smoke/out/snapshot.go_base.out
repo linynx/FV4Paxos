@@ -1,0 +1,4 @@
+=== RUN   TestPaxosSnapshotLifetime
+--- PASS: TestPaxosSnapshotLifetime (0.00s)
+PASS
+ok  	coms4113/hw5/pkg/paxos	0.065s

@@ -1,0 +1,12 @@
+{
+  "group": "calibration",
+  "c_source": "verify/inject/faults/K4/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "verify/equiv/mutants/paxos_K4.c: prepare reply n_p read after the update",
+  "activation": null,
+  "c_marker": false,
+  "go_marker": false,
+  "id": "K4",
+  "scored": false
+}

@@ -1,0 +1,1 @@
+Assertion failed: (proposer(&net, S1)->phase == PAXOS_PHASE_ACCEPT), function accept_stall, file progress.c, line 60.

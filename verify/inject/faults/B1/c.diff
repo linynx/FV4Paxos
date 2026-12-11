@@ -1,0 +1,31 @@
+--- c1/paxos.c	2026-11-25 08:14:12
++++ verify/inject/faults/B1/paxos.c	2026-12-10 17:00:27
+@@ -2,6 +2,13 @@
+ 
+ #include <stdlib.h>
+ #include <string.h>
++
++#ifdef INJECT_TRACE
++unsigned long inject_hit_count;
++#define INJECT_HIT() ((void)++inject_hit_count)
++#else
++#define INJECT_HIT() ((void)0)
++#endif
+ 
+ /* TimeoutTimer is an empty, stateless type in Go. */
+ struct PaxosTimeoutTimer {
+@@ -440,10 +447,13 @@
+         paxos_server_free(&current);
+         return PAXOS_PANIC;
+     }
+-    if (proposer->responses[from]) {
++    if (preparing && proposer->responses[from]) {
+         out->nodes[out->count++] = current;
+         return PAXOS_OK;
+     }
++    if (proposer->responses[from]) {
++        INJECT_HIT();
++    }
+     proposer->response_count = next_int(proposer->response_count);
+     proposer->responses[from] = true;
+     if (preparing && message->data.propose_response.ok) {

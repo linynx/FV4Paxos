@@ -1,0 +1,16 @@
+command [./c1/h01_dup_accept_response]
+missing Decide s1->s2
+harness error: deliver: message not in pool
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s1
+deliver Prepare s1->s2
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+deliver(dup) AcceptResp s2->s1
+  s1 success_count after first AcceptResp: 1
+deliver AcceptResp s2->s1
+  s1 phase after duplicate: accept
+wall_s=0.073 sampled_group_rss_bytes=32768 child_maxrss_bytes=17809408
+exit=2

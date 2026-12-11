@@ -1,0 +1,24 @@
+19:34:22 variant B1 (reference): go_source=verify/inject/faults/B1/server.go c_source=verify/inject/faults/B1/paxos.c
+19:34:22 BASE reference verify/inject/methods/m6/base_ref is current
+19:34:22 scenario S3: direct
+19:34:22 scenario S3: finished, alarm edges 0, flags [], activated False
+19:34:22 scenario S3d: direct
+19:34:23 scenario S3d: finished, alarm edges 0, flags [], activated False
+19:34:23 scenario S1c: direct
+19:34:23 scenario S1c: finished, alarm edges 0, flags [], activated False
+19:34:23 scenario S0: direct
+19:34:23 scenario S0: finished, alarm edges 0, flags [], activated False
+19:34:23 scenario S3r: direct
+19:34:23 scenario S3r: finished, alarm edges 0, flags [], activated False
+19:34:23 scenario S1a: direct
+19:34:24 scenario S1a: finished, alarm edges 648, flags ['safety-alarm'], activated True
+19:34:24 scenario S2a: direct
+19:34:32 scenario S2a: finished, alarm edges 0, flags [], activated False
+19:34:32 scenario S2b: capped 8 GB / 900 s, lean
+19:35:58 scenario S2b: finished, alarm edges 0, flags [], activated False
+19:35:58 scenario S1b: capped 8 GB / 900 s, lean
+19:37:57 scenario S1b: finished, alarm edges 0, flags [], activated False
+19:37:57 scenario S2c: capped 8 GB / 900 s, lean
+19:41:53 scenario S2c: finished, alarm edges 0, flags [], activated False
+19:41:54 replay ex1_S1a_alarm: Go variant reached, C variant reached, Go BASE different-end-state
+19:41:54 verdict: DET (S1a event 8: Q5b: s1 emitted DecideRequest("v1") sid=1, ballot 1, but chosenAt(1,"v1") is false; votes={(s3,1,"v1")}; path: timer s1; prepare s1->s1; promise s1)

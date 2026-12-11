@@ -1,0 +1,363 @@
+{
+  "variant": "K4",
+  "c_source": "verify/inject/faults/K4/paxos.c",
+  "c_header_dir": "c1",
+  "cbmc": "CBMC 6.11.0 (cbmc-6.11.0)",
+  "runs": [
+    {
+      "name": "r21_mayfail",
+      "contract": "R21",
+      "alloc": "mayfail",
+      "base_name": "r21_orig_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.65,
+      "peak_mb": 50,
+      "failed": [
+        {
+          "id": "main.assertion.22",
+          "text": "line 191 R21 reply n_p equals pre-state n_p",
+          "class": "clause"
+        }
+      ],
+      "failed_of": [
+        1,
+        1345
+      ],
+      "detail": "[main.assertion.22] line 191 R21 reply n_p equals pre-state n_p",
+      "baseline_verdict": "PASS",
+      "program_steps": 5223,
+      "variables": 61640,
+      "clauses": 9288,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 0.66,
+        "peak_mb": 50,
+        "log": "verify/inject/results/M4/K4/r21_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r21_nofail",
+      "contract": "R21",
+      "alloc": "nofail",
+      "base_name": "r21_orig_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.53,
+      "peak_mb": 35,
+      "failed": [
+        {
+          "id": "main.assertion.22",
+          "text": "line 191 R21 reply n_p equals pre-state n_p",
+          "class": "clause"
+        }
+      ],
+      "failed_of": [
+        1,
+        1345
+      ],
+      "detail": "[main.assertion.22] line 191 R21 reply n_p equals pre-state n_p",
+      "baseline_verdict": "PASS",
+      "program_steps": 3428,
+      "variables": 44486,
+      "clauses": 2535,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 0.56,
+        "peak_mb": 38,
+        "log": "verify/inject/results/M4/K4/r21_nofail.trace.log"
+      }
+    },
+    {
+      "name": "r23a_mayfail",
+      "contract": "R23a",
+      "alloc": "mayfail",
+      "base_name": "r23a_accept_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.77,
+      "peak_mb": 50,
+      "failed": [],
+      "failed_of": [
+        0,
+        1538
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 6143,
+      "variables": 72847,
+      "clauses": 65291
+    },
+    {
+      "name": "r23a_nofail",
+      "contract": "R23a",
+      "alloc": "nofail",
+      "base_name": "r23a_accept_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.65,
+      "peak_mb": 39,
+      "failed": [],
+      "failed_of": [
+        0,
+        1538
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 4315,
+      "variables": 57107,
+      "clauses": 21583
+    },
+    {
+      "name": "r23b_mayfail",
+      "contract": "R23b",
+      "alloc": "mayfail",
+      "base_name": "r23b_decide_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.68,
+      "peak_mb": 43,
+      "failed": [],
+      "failed_of": [
+        0,
+        1470
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 4959,
+      "variables": 60887,
+      "clauses": 38059
+    },
+    {
+      "name": "r23b_nofail",
+      "contract": "R23b",
+      "alloc": "nofail",
+      "base_name": "r23b_decide_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.6,
+      "peak_mb": 36,
+      "failed": [],
+      "failed_of": [
+        0,
+        1470
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3591,
+      "variables": 51658,
+      "clauses": 14801
+    },
+    {
+      "name": "r24_mayfail",
+      "contract": "R24",
+      "alloc": "mayfail",
+      "base_name": "r24_reply_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 5.76,
+      "peak_mb": 604,
+      "failed": [],
+      "failed_of": [
+        0,
+        1885
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17832,
+      "variables": 964188,
+      "clauses": 4172477
+    },
+    {
+      "name": "r24_nofail",
+      "contract": "R24",
+      "alloc": "nofail",
+      "base_name": "r24_reply_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 3.74,
+      "peak_mb": 478,
+      "failed": [],
+      "failed_of": [
+        0,
+        1882
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17322,
+      "variables": 690373,
+      "clauses": 3349009
+    },
+    {
+      "name": "r24inv_mayfail",
+      "contract": "R24 inv",
+      "alloc": "mayfail",
+      "base_name": "r24_reply_inv_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 5.37,
+      "peak_mb": 594,
+      "failed": [],
+      "failed_of": [
+        0,
+        1963
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17873,
+      "variables": 965069,
+      "clauses": 4175193
+    },
+    {
+      "name": "r24inv_nofail",
+      "contract": "R24 inv",
+      "alloc": "nofail",
+      "base_name": "r24_reply_inv_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 3.66,
+      "peak_mb": 479,
+      "failed": [],
+      "failed_of": [
+        0,
+        1960
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17334,
+      "variables": 691050,
+      "clauses": 3350988
+    },
+    {
+      "name": "r25start_mayfail",
+      "contract": "R25 start",
+      "alloc": "mayfail",
+      "base_name": "r25_start_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 1.32,
+      "peak_mb": 116,
+      "failed": [],
+      "failed_of": [
+        0,
+        1070
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3564,
+      "variables": 210178,
+      "clauses": 483740
+    },
+    {
+      "name": "r25start_nofail",
+      "contract": "R25 start",
+      "alloc": "nofail",
+      "base_name": "r25_start_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.59,
+      "peak_mb": 40,
+      "failed": [],
+      "failed_of": [
+        0,
+        1069
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3992,
+      "variables": 54052,
+      "clauses": 63457
+    },
+    {
+      "name": "r25trigger_mayfail",
+      "contract": "R25 trigger",
+      "alloc": "mayfail",
+      "base_name": "r25_trigger_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 1.75,
+      "peak_mb": 129,
+      "failed": [],
+      "failed_of": [
+        0,
+        1194
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 7167,
+      "variables": 247255,
+      "clauses": 541271
+    },
+    {
+      "name": "r25trigger_nofail",
+      "contract": "R25 trigger",
+      "alloc": "nofail",
+      "base_name": "r25_trigger_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.91,
+      "peak_mb": 54,
+      "failed": [],
+      "failed_of": [
+        0,
+        1193
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 7463,
+      "variables": 76119,
+      "clauses": 82549
+    },
+    {
+      "name": "r22_sliced_k1",
+      "contract": "R22 K=1",
+      "alloc": "nofail",
+      "base_name": "r22_sliced_k1",
+      "cap_gb": 8,
+      "cap_s": 600,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 1.96,
+      "peak_mb": 110,
+      "failed": [],
+      "failed_of": [
+        0,
+        1447
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 34285,
+      "variables": 84386,
+      "clauses": 200265
+    }
+  ],
+  "probes": []
+}

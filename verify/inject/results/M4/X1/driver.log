@@ -1,0 +1,24 @@
+18:59:27 M4 X1: c_source=verify/inject/faults/X1/paxos.c header_dir=c1, 15 runs
+18:59:28 r21_mayfail          PASS            0.61s     47 MB  
+18:59:29 r21_nofail           PASS            0.51s     35 MB  
+18:59:30 r23a_mayfail         PASS            0.76s     50 MB  
+18:59:31 r23a_nofail          PASS            0.65s     40 MB  
+18:59:31 r23b_mayfail         PASS            0.67s     43 MB  
+18:59:32 r23b_nofail          PASS            0.60s     36 MB  
+18:59:38 r24_mayfail          PASS            5.54s    603 MB  
+18:59:42 r24_nofail           PASS            3.62s    488 MB  
+18:59:47 r24inv_mayfail       PASS            5.44s    613 MB  
+18:59:51 r24inv_nofail        PASS            3.50s    491 MB  
+18:59:53 r25start_mayfail     PASS            1.44s    116 MB  
+18:59:53 r25start_nofail      PASS            0.55s     40 MB  
+18:59:55 r25trigger_mayfail   PASS            1.74s    129 MB  
+18:59:56 r25trigger_nofail    PASS            0.88s     55 MB  
+18:59:59 r22_sliced_k1        PASS            1.93s    110 MB  
+18:59:59 probe_r21            unreachable 0.41s
+19:00:00 probe_r23a           unreachable 0.43s
+19:00:00 probe_r23b           unreachable 0.42s
+19:00:01 probe_r24            reachable 0.86s
+19:00:02 probe_r25start       unreachable 0.24s
+19:00:02 probe_r25trigger     unreachable 0.27s
+19:00:03 probe_r22_k1         unreachable 1.05s
+19:00:03 outcome MISS (0 of 15 runs flagged), 36.2 s

@@ -1,0 +1,5 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A3/build/reviewed/t_bounded_exhaustive' 120 1 1 1 0 23 240 1
+init s1=v1 s2=v2 s3=nil timers<=1 dups<=1 drops<=1 commands<=0
+distinct states=8767 transitions=38126 max depth=15 pool overflows=0 ignored replies removed=14438 (reduction on)
+RESULT: exhaustive within the bounds; no violation of Q1, Q2a, Q2b, Q3, Q4, Q5a, Q5b
+exit=0 wall=0.33s peak_rss_mib=127.9 

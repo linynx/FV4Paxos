@@ -1,0 +1,10 @@
+--- c1/paxos.c
++++ verify/inject/results/M3/_selftest/faults/S-LEAK/paxos.c
+@@ -253,7 +253,6 @@
+     };
+     PaxosStatus status = broadcast(server, request);
+     if (status == PAXOS_NO_MEMORY) {
+-        free(responses);
+         return status;
+     }
+     /* Go updates the proposer even when its address lookup then panics. */

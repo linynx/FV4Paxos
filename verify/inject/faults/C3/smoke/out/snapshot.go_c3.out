@@ -1,0 +1,6 @@
+=== RUN   TestPaxosSnapshotLifetime
+    translation_trace_test.go:29: restart did not reset the live reply bits
+--- FAIL: TestPaxosSnapshotLifetime (0.00s)
+FAIL
+FAIL	coms4113/hw5/pkg/paxos	0.066s
+FAIL

@@ -1,0 +1,15 @@
+{
+  "method": "M4",
+  "variant": "T2",
+  "activated": null,
+  "detections": 0,
+  "population": 15,
+  "dnf_runs": [],
+  "peak_mb": 586,
+  "outcome": "MISS",
+  "activation_detail": "M4 has no execution, so no marker can fire (EXPECTATIONS.md section 4: non-detection is MISS). Static probe (not scored): INJECT_HIT() reachable in []; unreachable in [r21, r23a, r23b, r24, r25start, r25trigger, r22_k1]",
+  "evidence_kind": "none",
+  "evidence": "",
+  "wall_s": 35.4,
+  "notes": "CBMC 6.11.0 (cbmc-6.11.0). Runs (verdict, wall, peak RSS): r21_mayfail PASS 0.6s 47MB; r21_nofail PASS 0.5s 35MB; r23a_mayfail PASS 0.8s 53MB; r23a_nofail PASS 0.6s 39MB; r23b_mayfail PASS 0.7s 43MB; r23b_nofail PASS 0.6s 36MB; r24_mayfail PASS 5.2s 586MB; r24_nofail PASS 3.6s 493MB; r24inv_mayfail PASS 5.0s 580MB; r24inv_nofail PASS 3.5s 495MB; r25start_mayfail PASS 1.5s 122MB; r25start_nofail PASS 0.6s 40MB; r25trigger_mayfail PASS 1.8s 132MB; r25trigger_nofail PASS 0.9s 55MB; r22_sliced_k1 PASS 2.0s 111MB. Baseline for 'passes on BASE': verify/inject/results/M4/BASE/runs.json. CBMC time 31.6 s in 15 main runs, 0 trace reruns, 7 probes; driver elapsed 35.4 s (includes waiting for the machine-wide heavy-run lock)."
+}

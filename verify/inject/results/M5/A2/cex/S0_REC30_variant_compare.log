@@ -1,0 +1,15 @@
+MISMATCH 1 of S0_REC30:variant (REC 30): go_successors=1 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=1
+  STATE me=1 np=1 na=1 va=s:v1 agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true
+  EVENT MSG PRQ s1 s2 1 1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=1 np=1 na=1 va=s:v1 agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true
+  GO [0] OUT 1
+  GO [0]   MSG PRS s2 s1 1 false 1 1 s:v1
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=1 np=1 na=1 va=s:v1 agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true
+  C  [0] OUT 1
+  C  [0]   MSG PRS s2 s1 1 false 1 0 nil
+COMPARE label=S0_REC30:variant records=1 input_lines_equal=1 c_status_ok=1 set_equal=0 ordered_equal=0 multiset_equal=0 nil_flag_equal=1 mismatching_records=1
+COMPARE_DIRECTIONS label=S0_REC30:variant go_successors_missing_in_c=1 (in 1 records) c_successors_missing_in_go=1 (in 1 records)
+COMPARE_TOTALS label=S0_REC30:variant go_successors=1 c_successors=1 go_two_successor_records=0 c_two_successor_records=0
+COMPARE_MISMATCH_KINDS label=S0_REC30:variant status_not_ok=0 successor_count_differs=0 same_count_node_state_differs=0 same_count_same_node_states_outbox_differs=1 first_ids=30

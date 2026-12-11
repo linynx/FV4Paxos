@@ -1,0 +1,6 @@
+$ go test -overlay '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M2/C2/build/overlay.json' ./pkg/paxos -run '^TestPaxosCorpusTrace$' -count=1 -timeout 0 -v
+=== RUN   TestPaxosCorpusTrace
+--- PASS: TestPaxosCorpusTrace (2.06s)
+PASS
+ok  	coms4113/hw5/pkg/paxos	2.134s
+[exit 0]

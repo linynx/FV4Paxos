@@ -1,0 +1,18 @@
+VIOLATION I1(Q2a): two AcceptRequests with the same n carry different values
+  trace (10 steps):
+     1. timer(s1)
+     2. timer(s2)
+     3. deliver-and-consume[ProposeRequest s1->s1 sess=1 n=1] pick successor 0
+     4. deliver-and-consume[ProposeRequest s2->s2 sess=1 n=1] pick successor 0
+     5. deliver-and-consume[ProposeResponse s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=v0] pick successor 0
+     6. deliver-and-consume[ProposeResponse s2->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=v0] pick successor 0
+     7. deliver-keeping-a-copy[ProposeRequest s1->s2 sess=1 n=1] pick successor 0
+     8. deliver-keeping-a-copy[ProposeRequest s2->s1 sess=1 n=1] pick successor 0
+     9. deliver-keeping-a-copy[ProposeResponse s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=v0] pick successor 0
+    10. deliver-keeping-a-copy[ProposeResponse s1->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=v0] pick successor 0
+  state after the violating step:
+    s1: n_p=1 n_a=0 v_a=v0 agreed=v0 | proposer n=1 phase=2 n_a_max=0 value=v1 succ=0 resp=0 r=[000] sess=1 init=v1
+    s2: n_p=1 n_a=0 v_a=v0 agreed=v0 | proposer n=1 phase=2 n_a_max=0 value=v2 succ=0 resp=0 r=[000] sess=1 init=v2
+    s3: n_p=0 n_a=0 v_a=v0 agreed=v0 | proposer n=0 phase=0 n_a_max=0 value=v0 succ=0 resp=0 r=[000] sess=0 init=v0
+RESULT: VIOLATION after 4706 states, 20367 transitions
+exit=1

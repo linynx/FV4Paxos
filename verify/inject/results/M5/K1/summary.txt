@@ -1,0 +1,59 @@
+== M5 K1 (calibration): both quorum thresholds weakened to >= total/2 (Go server_k1.go from verify/monitor; C analog at paxos.c:459)
+date: 2026-12-10T22:31:50Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+commit: a73e7e8c679149272b3d5d1d40b487bb4389d9d7; frozen directories clean
+C source: verify/inject/faults/K1/paxos.c (header dir c1/, hash.c c1/hash.c); Go source: verify/inject/faults/K1/server.go
+sha256 2b71c335fa62b3eeb21e03d0fb8a1700899fcc3b0dc89af86be36d4177327909  verify/inject/faults/K1/paxos.c
+sha256 cdb8a8e8bd85ebe58379f80d3b18cf28a91807b00a1daf0c8eb128d3ef42a445  c1/paxos.h
+sha256 8e8b9d35d53ecedd607a7f064bcaae39cb992553aaa4edf378682b0541ce741d  c1/hash.c
+sha256 4e82789949ebb5478540b8b7501cb5ee562c3b4a107f41452d88722711ab7de7  verify/inject/faults/K1/server.go
+sha256 2b305be4af1257313cfb32cd3668d80c4f3b0394eccc5724f85ff0cffe2cce0b  verify/equiv/equiv_c.c
+sha256 01607c1d4ea4d267493865549e548321d554631d5fe3626b21ea023348fb7d30  verify/equiv/equiv_codec.h
+sha256 0ebd216d8c9d78b29da0059c7db0495b9bde85bc11f1d50f8dce0145178099d2  verify/equiv/compare/main.go
+sha256 78b7445b5571d8b33d04ab260767eb65bbc9bfe453e6b674dd31fec55c40b742  verify/equiv/union/main.go
+sha256 c5da5b88aa5818c725878ca319e897d88f581eabe28d1fcff75247c8a7b81a02  verify/equiv/equiv_s0_test.go
+sha256 ced27664410b04016bbe9c4953e660b4e0446c0e1ae6d43fd5f671d5b2a33254  verify/equiv/equiv_scen_test.go
+sha256 4f18a9400f34d8fb10e9a7d025c395c49c96a214e2a191774afb6acbad4d78ae  verify/inject/methods/m5/trace_hits.c
+sha256 774240450784e4b8a18daa2b544ede307418800c44fbe86531a5629a4901181d  verify/inject/methods/m5/driver.py
+C marker: meta c_marker=False; the variant's object defines inject_hit_count: False
+Go marker: meta go_marker=False; injectHit defined in verify/inject/faults/K1/server.go: False
+Go build: equiv.test without -cover; server.go machine code differs from the original's: True (3756 vs 3760 instructions)
+
+== S0
+S0 Go search (full, capped): finished; run_capped: finished wall=0.7s peak_rss=0.03GB; states=7927 edges=36217
+S0: records=263 compared=263 (sanitized) set_equal=263 ordered_equal=263 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S1a
+S1a Go search (full, capped): finished; run_capped: finished wall=19.3s peak_rss=0.72GB; states=229805 edges=1500688
+S1a: records=413 compared=413 (sanitized) set_equal=413 ordered_equal=413 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S1c
+S1c Go search (full, capped): finished; run_capped: finished wall=1.2s peak_rss=0.04GB; states=6613 edges=30634
+S1c: records=208 compared=208 (sanitized) set_equal=208 ordered_equal=208 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S2a
+S2a Go search (lean, capped): DNF; run_capped: TIME-LIMIT wall=900.6s peak_rss=1.73GB; states=45701188 edges=347637019; last progress: EQUIV_SCN name=S2a mode=lean finished=false states=45701188 edges=347637019 expanded=45701120 frontier=68 max_depth=n/a max_pending=13 terminal=63 deliveries=341805822 duplicates=0 drops=0 timer_events=2 two_successor_handler_events=5831195 distinct_local=1788 local_two_successors=186 local_TIMER=2 local_PRQ=245 local_PRS=1087 local_ARQ=174 local_ARS=170 local_DRQ=110 node_states=183 messages=56 seconds=899.3 maxrss_mb=1770
+S2a: records=1788 compared=1788 (sanitized) set_equal=1788 ordered_equal=1788 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DNF
+
+== S3
+S3 Go search (full, capped): finished; run_capped: finished wall=0.2s peak_rss=0.00GB; states=225 edges=589
+S3: records=99 compared=99 (sanitized) set_equal=99 ordered_equal=99 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S3d
+S3d Go search (full, capped): finished; run_capped: finished wall=0.2s peak_rss=0.00GB; states=438 edges=1269
+S3d: records=99 compared=99 (sanitized) set_equal=99 ordered_equal=99 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S3r
+S3r Go search (full, capped): finished; run_capped: finished wall=12.7s peak_rss=0.51GB; states=135050 edges=659259
+S3r: records=2434 compared=2434 (sanitized) set_equal=2434 ordered_equal=2434 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S2b
+S2b Go search (lean, capped): DNF; run_capped: TIME-LIMIT wall=900.7s peak_rss=1.73GB; states=46741595 edges=352559845; last progress: EQUIV_SCN name=S2b mode=lean finished=false states=46741595 edges=352559845 expanded=46741504 frontier=91 max_depth=n/a max_pending=13 terminal=27 deliveries=344725743 duplicates=0 drops=0 timer_events=951 two_successor_handler_events=7833151 distinct_local=4469 local_two_successors=650 local_TIMER=5 local_PRQ=500 local_PRS=2389 local_ARQ=408 local_ARS=894 local_DRQ=273 node_states=373 messages=78 seconds=899.9 maxrss_mb=1771
+S2b: records=4469 compared=4469 (sanitized) set_equal=4469 ordered_equal=4469 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DNF
+
+== S1b
+S1b Go search (lean, capped): DNF; run_capped: TIME-LIMIT wall=900.7s peak_rss=1.73GB; states=42160191 edges=340148780; last progress: EQUIV_SCN name=S1b mode=lean finished=false states=42160191 edges=340148780 expanded=42160128 frontier=63 max_depth=n/a max_pending=13 terminal=6 deliveries=333843747 duplicates=0 drops=0 timer_events=1378 two_successor_handler_events=6303655 distinct_local=7046 local_two_successors=616 local_TIMER=28 local_PRQ=408 local_PRS=4192 local_ARQ=338 local_ARS=1866 local_DRQ=214 node_states=330 messages=89 seconds=900.1 maxrss_mb=1773
+S1b: records=7046 compared=7046 (sanitized) set_equal=7046 ordered_equal=7046 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DNF
+
+== S2c

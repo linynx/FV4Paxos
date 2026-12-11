@@ -1,0 +1,81 @@
+  [1] timer s1 -> phase=propose n=1 sess=1 value=v1
+  [2] deliver ProposeReq s1->s1 sess=1 n=1  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v1 ok=0/0
+  [3] deliver ProposeReq s1->s2 sess=1 n=1  [succ=1 pick=0] -> s2 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [4] deliver ProposeResp s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop propose n=1 sess=1 val=v1 ok=1/1
+  [5] command s1 value=nil -> status=0, 0 msgs
+CHECK ok    : command(nil) returns OK and sends nothing
+CHECK ok    : initial_value erased; the running round (session 1, value v1) is untouched
+CHECK ok    : pool unchanged
+  [6] deliver ProposeReq s1->s3 sess=1 n=1  [succ=1 pick=0] -> s3 n_p=1 n_a=0 v_a=nil agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [7] deliver ProposeResp s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=2 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [8] deliver ProposeResp s3->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil  [succ=1 pick=0] -> s1 n_p=1 n_a=0 v_a=nil agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [9] deliver AcceptReq s1->s1 sess=1 n=1 v=v1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop accept n=1 sess=1 val=v1 ok=0/0
+  [10] deliver AcceptReq s1->s2 sess=1 n=1 v=v1  [succ=1 pick=0] -> s2 n_p=1 n_a=1 v_a=v1 agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [11] deliver AcceptReq s1->s3 sess=1 n=1 v=v1  [succ=1 pick=0] -> s3 n_p=1 n_a=1 v_a=v1 agreed=nil | prop  n=0 sess=0 val=nil ok=0/0
+  [12] deliver AcceptResp s1->s1 sess=1 ok=1 n_p=1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop accept n=1 sess=1 val=v1 ok=1/1
+  [13] deliver AcceptResp s2->s1 sess=1 ok=1 n_p=1  [succ=2 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop decide n=1 sess=1 val=v1 ok=0/0
+  [14] deliver AcceptResp s3->s1 sess=1 ok=1 n_p=1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=nil | prop decide n=1 sess=1 val=v1 ok=0/0
+  [15] deliver DecideReq s1->s1 sess=1 v=v1  [succ=1 pick=0] -> s1 n_p=1 n_a=1 v_a=v1 agreed=v1 | prop decide n=1 sess=1 val=v1 ok=0/0
+  [16] deliver DecideReq s1->s2 sess=1 v=v1  [succ=1 pick=0] -> s2 n_p=1 n_a=1 v_a=v1 agreed=v1 | prop  n=0 sess=0 val=nil ok=0/0
+  [17] deliver DecideReq s1->s3 sess=1 v=v1  [succ=1 pick=0] -> s3 n_p=1 n_a=1 v_a=v1 agreed=v1 | prop  n=0 sess=0 val=nil ok=0/0
+CHECK ok    : the running round still decides v1
+  [18] timer s3 -> phase= n=0 sess=0 value=nil
+  [19] timer s3 -> phase= n=0 sess=0 value=nil
+  [20] timer s3 -> phase= n=0 sess=0 value=nil
+  [21] timer s3 -> phase= n=0 sess=0 value=nil
+  [22] timer s3 -> phase= n=0 sess=0 value=nil
+  [23] timer s3 -> phase= n=0 sess=0 value=nil
+  [24] timer s3 -> phase= n=0 sess=0 value=nil
+  [25] timer s3 -> phase= n=0 sess=0 value=nil
+  [26] timer s3 -> phase= n=0 sess=0 value=nil
+  [27] timer s3 -> phase= n=0 sess=0 value=nil
+  [28] timer s3 -> phase= n=0 sess=0 value=nil
+  [29] timer s3 -> phase= n=0 sess=0 value=nil
+  [30] timer s3 -> phase= n=0 sess=0 value=nil
+  [31] timer s3 -> phase= n=0 sess=0 value=nil
+  [32] timer s3 -> phase= n=0 sess=0 value=nil
+  [33] timer s3 -> phase= n=0 sess=0 value=nil
+  [34] timer s3 -> phase= n=0 sess=0 value=nil
+  [35] timer s3 -> phase= n=0 sess=0 value=nil
+  [36] timer s3 -> phase= n=0 sess=0 value=nil
+  [37] timer s3 -> phase= n=0 sess=0 value=nil
+  [38] timer s3 -> phase= n=0 sess=0 value=nil
+  [39] timer s3 -> phase= n=0 sess=0 value=nil
+  [40] timer s3 -> phase= n=0 sess=0 value=nil
+  [41] timer s3 -> phase= n=0 sess=0 value=nil
+  [42] timer s3 -> phase= n=0 sess=0 value=nil
+  [43] timer s3 -> phase= n=0 sess=0 value=nil
+  [44] timer s3 -> phase= n=0 sess=0 value=nil
+  [45] timer s3 -> phase= n=0 sess=0 value=nil
+  [46] timer s3 -> phase= n=0 sess=0 value=nil
+  [47] timer s3 -> phase= n=0 sess=0 value=nil
+  [48] timer s3 -> phase= n=0 sess=0 value=nil
+  [49] timer s3 -> phase= n=0 sess=0 value=nil
+  [50] timer s3 -> phase= n=0 sess=0 value=nil
+  [51] timer s3 -> phase= n=0 sess=0 value=nil
+  [52] timer s3 -> phase= n=0 sess=0 value=nil
+  [53] timer s3 -> phase= n=0 sess=0 value=nil
+  [54] timer s3 -> phase= n=0 sess=0 value=nil
+  [55] timer s3 -> phase= n=0 sess=0 value=nil
+  [56] timer s3 -> phase= n=0 sess=0 value=nil
+  [57] timer s3 -> phase= n=0 sess=0 value=nil
+  [58] timer s3 -> phase= n=0 sess=0 value=nil
+  [59] timer s3 -> phase= n=0 sess=0 value=nil
+  [60] timer s3 -> phase= n=0 sess=0 value=nil
+  [61] timer s3 -> phase= n=0 sess=0 value=nil
+  [62] timer s3 -> phase= n=0 sess=0 value=nil
+  [63] timer s3 -> phase= n=0 sess=0 value=nil
+  [64] timer s3 -> phase= n=0 sess=0 value=nil
+  [65] timer s3 -> phase= n=0 sess=0 value=nil
+  [66] timer s3 -> phase= n=0 sess=0 value=nil
+  [67] timer s3 -> phase= n=0 sess=0 value=nil
+  state after command(nil) at s3 and 50 timeouts:
+    s1: n_p=0 n_a=0 v_a=nil agreed=nil | proposer phase= n=0 sess=0 value=nil init=nil ok=0 resp=0
+    s2: n_p=0 n_a=0 v_a=nil agreed=nil | proposer phase= n=0 sess=0 value=nil init=nil ok=0 resp=0
+    s3: n_p=0 n_a=0 v_a=nil agreed=nil | proposer phase= n=0 sess=0 value=nil init=nil ok=0 resp=0
+    pool: 0 message(s)
+CHECK ok    : s3 (initial v2) never proposes after command(nil)
+CHECK ok    : no nil or unproposed value accepted or learned
+stats: status_err=0 Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b(history)=0 Q6=0
+info: decides_sent=1 learn_events=3 accept_events=3 q5b_current_state_short=0 same_n_distinct_rounds=0 same_n_distinct_values=0 cross_accepts=0
+RESULT t15_nil_command: 0 check(s) failed, 0 harness violation(s)

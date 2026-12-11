@@ -1,0 +1,18 @@
+  [Q5b] s1 broadcasts Decide(v1) in round n=1; acceptors that accepted (1,v1): 2 of 3
+  [Q5a] s1 learns v1; chosen already: yes
+  [Q5a] s3 learns v1; chosen already: yes
+after decision:
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | prop n=1 phase=decide val=v1 succ=0 resp=0 sess=1 init=v1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=nil | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=0 n_a=0 v_a=v1 agreed=v1 | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=v2
+s3 (never accepted) now has n_a=0 v_a=v1
+U4: decided s1 timer -> 3 new messages, phase=propose n=2
+  [Q5b] s1 broadcasts Decide(v1) in round n=2; acceptors that accepted (2,v1): 3 of 3
+  [Q5a] s3 learns v1; chosen already: yes
+  [Q5a] s2 learns v1; chosen already: yes
+  [Q5a] s1 learns v1; chosen already: yes
+  s1: n_p=2 n_a=2 v_a=v1 agreed=v1 | prop n=2 phase=decide val=v1 succ=0 resp=0 sess=2 init=v1
+  s2: n_p=2 n_a=2 v_a=v1 agreed=v1 | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=2 n_a=2 v_a=v1 agreed=v1 | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=v2
+Part 1 violations: 0
+U3: s2 agreed v1 -> v2 after a DecideRequest(v2); n_a=2 v_a=v2; reply messages=0

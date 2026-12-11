@@ -1,0 +1,19 @@
+date: 2026-12-10T22:03:23Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+fixture: tests/scenarios.txt sha256=bffea794b031d45f
+variant: paxos.c sha256=203236a0751a092d server.go sha256=745f7720686ad704
+go test result lines: BASE=[--- PASS: TestPaxosTranslationTrace (0.00s) ok  	coms4113/hw5/pkg/paxos	0.096s ] D1=[--- PASS: TestPaxosTranslationTrace (0.00s) ok  	coms4113/hw5/pkg/paxos	0.096s ]
+BASE: go_lines=642 c_lines=642 go_vs_c=IDENTICAL sanitizer=CLEAN go_sha=92bf8644b3ccb90c
+D1: go_lines=642 c_lines=642 go_vs_c=IDENTICAL sanitizer=CLEAN go_sha=8fa74464ee1443dc
+D1 go vs BASE go: DIFFER(first_line=103)
+D1 c vs BASE c: DIFFER(first_line=103)
+D1 traced C build (all six cases): rc=0 stderr_bytes=0 c_marker_hits=2 trace_same_as_untraced=yes
+D1 Go (all six cases): go_marker=FIRED
+BASE Go (all six cases): go_marker_file=absent
+  case bfs1: d1go_vs_d1c IDENTICAL basego_vs_d1go DIFFER(first_line=102) basec_vs_d1c DIFFER(first_line=102) c_marker_hits=2 go_marker=FIRED
+  case basic2: d1go_vs_d1c IDENTICAL basego_vs_d1go IDENTICAL basec_vs_d1c IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case retries: d1go_vs_d1c IDENTICAL basego_vs_d1go IDENTICAL basec_vs_d1c IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case single: d1go_vs_d1c IDENTICAL basego_vs_d1go IDENTICAL basec_vs_d1c IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case even: d1go_vs_d1c IDENTICAL basego_vs_d1go IDENTICAL basec_vs_d1c IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case adopt: d1go_vs_d1c IDENTICAL basego_vs_d1go IDENTICAL basec_vs_d1c IDENTICAL c_marker_hits=0 go_marker=not_fired

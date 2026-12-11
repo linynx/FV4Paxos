@@ -1,0 +1,7 @@
+S0: 0 learned-node timer edges, all unchanged with empty outbox
+S1C: 1 learned-node timer edges, all unchanged with empty outbox
+  p_node=0,1,1,1,1,1,3,0,1,0,0,0,1 left=oneshot-pending -> oneshot-consumed
+S3: 0 learned-node timer edges, all unchanged with empty outbox
+S3R: 2 learned-node timer edges, all unchanged with empty outbox
+  p_node=0,1,1,1,1,1,3,0,1,0,0,0,1 left=1,0 -> 0,0
+  p_node=0,1,1,1,1,1,3,0,1,0,0,0,1 left=1,0 -> 0,0

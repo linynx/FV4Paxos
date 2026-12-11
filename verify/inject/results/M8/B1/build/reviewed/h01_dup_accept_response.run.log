@@ -1,0 +1,21 @@
+command [./reviewed/h01_dup_accept_response]
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s1
+deliver Prepare s1->s2
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+deliver(dup) AcceptResp s2->s1
+  s1 success_count after first AcceptResp: 1
+deliver AcceptResp s2->s1
+  s1 broadcasts Decide(v1) in round b=1; acceptors holding (b,v): 1
+  !! Q5b violated
+  s1 phase after duplicate: decide
+deliver Decide s1->s2
+  s2 learns v1 (chosen already: NO)
+  !! Q5a violated
+[H1] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=1 Q5b=1 | agreed s1=nil s2=v1 s3=nil
+RESULT: confirmed (Q5b and Q5a violated)
+wall_s=0.073 sampled_group_rss_bytes=32768 child_maxrss_bytes=17842176
+exit=0

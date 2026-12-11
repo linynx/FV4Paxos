@@ -1,0 +1,6 @@
+exhaustive: init=(v1,v2,nil) timers=2 dups=1 drops=0 cmds=0 depth_bound=14
+  distinct states=2846146 transitions=11256735 max depth=13
+  states where all nodes decided=1416, states where v1 and v2 were both accepted=3908
+  states with no enabled event (budget exhausted, pool empty)=1
+  complete: no violation of Q1 Q2a Q2b Q3 Q4 Q5a Q5b Q6 BALLOT in any execution within these bounds
+wall_s=154.848 peak_rss_bytes=139657216

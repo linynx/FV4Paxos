@@ -1,0 +1,35 @@
+  step: timer s2
+    + Prepare(s2->s1 sess=1 n=1)
+    + Prepare(s2->s2 sess=1 n=1)
+    + Prepare(s2->s3 sess=1 n=1)
+  step: deliver Prepare(s2->s2 sess=1 n=1)
+    + PrepareResp(s2->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: timer s1
+    + Prepare(s1->s1 sess=1 n=1)
+    + Prepare(s1->s2 sess=1 n=1)
+    + Prepare(s1->s3 sess=1 n=1)
+  step: deliver Prepare(s1->s2 sess=1 n=1)
+    + PrepareResp(s2->s1 sess=1 ok=0 n_p=1 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s1 sess=1 n=1)
+    + PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s3 sess=1 n=1)
+    + PrepareResp(s3->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s2->s1 sess=1 ok=0 n_p=1 n_a=0 v_a=nil)
+  successors offered: 1
+  step: deliver PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  successors offered: 1
+  step: deliver PrepareResp(s3->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+    + Accept(s1->s1 sess=1 n=1 v=v1)
+    + Accept(s1->s2 sess=1 n=1 v=v1)
+    + Accept(s1->s3 sess=1 n=1 v=v1)
+  successors offered: 1
+  s1: n_p=1 n_a=0 v_a=nil agreed=nil | prop n=1 phase=accept val=v1 succ=0 resp=0 sess=1 init=v1
+  s2: n_p=1 n_a=0 v_a=nil agreed=nil | prop n=1 phase=propose val=v2 succ=0 resp=0 sess=1 init=v2
+  s3: n_p=1 n_a=0 v_a=nil agreed=nil | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=nil
+s1 now in phase accept, responses=0x602000000cb0
+firing s1's timer instead...
+  step: timer s1
+    + Prepare(s1->s1 sess=2 n=2)
+    + Prepare(s1->s2 sess=2 n=2)
+    + Prepare(s1->s3 sess=2 n=2)
+not reached under ASan

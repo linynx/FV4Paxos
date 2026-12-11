@@ -1,0 +1,15 @@
+{
+  "method": "M4",
+  "variant": "V1",
+  "activated": null,
+  "detections": 4,
+  "population": 15,
+  "dnf_runs": [],
+  "peak_mb": 611,
+  "outcome": "DET",
+  "activation_detail": "M4 has no execution, so no marker can fire (EXPECTATIONS.md section 4: non-detection is MISS). Static probe (not scored): INJECT_HIT() reachable in [r25start, r25trigger, r22_k1]; unreachable in [r21, r23a, r23b, r24]",
+  "evidence_kind": "contract-clause",
+  "evidence": "r25start_mayfail (R25 start, allocation mayfail): 2 of 1070 properties failed: [main.assertion.1] line 64 R25 start: PAXOS_OK (or PAXOS_NO_MEMORY when allocation may fail and there is a value); [main.assertion.2] line 67 R25 start: nil initial value or no memory: nothing changes, nothing is sent. Counterexample for main.assertion.1: pre-state and input: me=1, n_p=-8934578710749642753, n_a=0, v_a=\"v1\", agreed_value=\"v1\", proposer.n=-8934578710749642752, proposer.phase=PAXOS_PHASE_DECIDE, proposer.n_a_max=0, proposer.value=nil, proposer.success_count=0, proposer.response_count=0, proposer.session_id=9092758851568009215, proposer.initial_value=nil, bits[0]=FALSE, bits[1]=TRUE, bits[2]=FALSE; allocation fails in new_responses; handler status PAXOS_NO_MEMORY; violated: R25 start: PAXOS_OK (or PAXOS_NO_MEMORY when allocation may fail and there is a value) (file verify/cbmc/r25_propose.c function main line 64; (signed int)status == 0 || 1 != 0 && has_value != FALSE && (signed int)status == 1). Other failing runs: r25start_nofail [main.assertion.2]; r25trigger_mayfail [main.assertion.6]; r25trigger_nofail [main.assertion.6]",
+  "wall_s": 40.1,
+  "notes": "CBMC 6.11.0 (cbmc-6.11.0). Runs (verdict, wall, peak RSS): r21_mayfail PASS 0.6s 47MB; r21_nofail PASS 0.5s 35MB; r23a_mayfail PASS 0.8s 51MB; r23a_nofail PASS 0.7s 39MB; r23b_mayfail PASS 0.7s 43MB; r23b_nofail PASS 0.6s 37MB; r24_mayfail PASS 6.0s 611MB; r24_nofail PASS 3.6s 488MB; r24inv_mayfail PASS 5.4s 592MB; r24inv_nofail PASS 3.6s 501MB; r25start_mayfail FAIL 1.2s 112MB; r25start_nofail FAIL 0.6s 39MB; r25trigger_mayfail FAIL 1.7s 133MB; r25trigger_nofail FAIL 0.9s 54MB; r22_sliced_k1 PASS 2.1s 117MB. Baseline for 'passes on BASE': verify/inject/results/M4/BASE/runs.json. CBMC time 35.6 s in 15 main runs, 2 trace reruns, 7 probes; driver elapsed 40.1 s (includes waiting for the machine-wide heavy-run lock)."
+}

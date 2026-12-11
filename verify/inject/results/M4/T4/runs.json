@@ -1,0 +1,432 @@
+{
+  "variant": "T4",
+  "c_source": "verify/inject/faults/T4/paxos.c",
+  "c_header_dir": "c1",
+  "cbmc": "CBMC 6.11.0 (cbmc-6.11.0)",
+  "runs": [
+    {
+      "name": "r21_mayfail",
+      "contract": "R21",
+      "alloc": "mayfail",
+      "base_name": "r21_orig_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.61,
+      "peak_mb": 47,
+      "failed": [],
+      "failed_of": [
+        0,
+        1345
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 5223,
+      "variables": 61639,
+      "clauses": 65551
+    },
+    {
+      "name": "r21_nofail",
+      "contract": "R21",
+      "alloc": "nofail",
+      "base_name": "r21_orig_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.51,
+      "peak_mb": 35,
+      "failed": [],
+      "failed_of": [
+        0,
+        1345
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3428,
+      "variables": 44419,
+      "clauses": 16851
+    },
+    {
+      "name": "r23a_mayfail",
+      "contract": "R23a",
+      "alloc": "mayfail",
+      "base_name": "r23a_accept_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.78,
+      "peak_mb": 50,
+      "failed": [],
+      "failed_of": [
+        0,
+        1538
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 6143,
+      "variables": 72847,
+      "clauses": 65291
+    },
+    {
+      "name": "r23a_nofail",
+      "contract": "R23a",
+      "alloc": "nofail",
+      "base_name": "r23a_accept_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.66,
+      "peak_mb": 40,
+      "failed": [],
+      "failed_of": [
+        0,
+        1538
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 4315,
+      "variables": 57107,
+      "clauses": 21583
+    },
+    {
+      "name": "r23b_mayfail",
+      "contract": "R23b",
+      "alloc": "mayfail",
+      "base_name": "r23b_decide_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.7,
+      "peak_mb": 43,
+      "failed": [],
+      "failed_of": [
+        0,
+        1470
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 4959,
+      "variables": 60887,
+      "clauses": 38059
+    },
+    {
+      "name": "r23b_nofail",
+      "contract": "R23b",
+      "alloc": "nofail",
+      "base_name": "r23b_decide_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.59,
+      "peak_mb": 36,
+      "failed": [],
+      "failed_of": [
+        0,
+        1470
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3591,
+      "variables": 51658,
+      "clauses": 14801
+    },
+    {
+      "name": "r24_mayfail",
+      "contract": "R24",
+      "alloc": "mayfail",
+      "base_name": "r24_reply_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 5.78,
+      "peak_mb": 607,
+      "failed": [],
+      "failed_of": [
+        0,
+        1885
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17832,
+      "variables": 963732,
+      "clauses": 4171565
+    },
+    {
+      "name": "r24_nofail",
+      "contract": "R24",
+      "alloc": "nofail",
+      "base_name": "r24_reply_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 3.68,
+      "peak_mb": 494,
+      "failed": [],
+      "failed_of": [
+        0,
+        1882
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17322,
+      "variables": 689917,
+      "clauses": 3348097
+    },
+    {
+      "name": "r24inv_mayfail",
+      "contract": "R24 inv",
+      "alloc": "mayfail",
+      "base_name": "r24_reply_inv_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 5.56,
+      "peak_mb": 610,
+      "failed": [],
+      "failed_of": [
+        0,
+        1963
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17873,
+      "variables": 964613,
+      "clauses": 4174281
+    },
+    {
+      "name": "r24inv_nofail",
+      "contract": "R24 inv",
+      "alloc": "nofail",
+      "base_name": "r24_reply_inv_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 3.48,
+      "peak_mb": 488,
+      "failed": [],
+      "failed_of": [
+        0,
+        1960
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17334,
+      "variables": 690594,
+      "clauses": 3350076
+    },
+    {
+      "name": "r25start_mayfail",
+      "contract": "R25 start",
+      "alloc": "mayfail",
+      "base_name": "r25_start_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 1.42,
+      "peak_mb": 117,
+      "failed": [
+        {
+          "id": "check_started.assertion.4",
+          "text": "line 31 R25 started: counters and bits cleared",
+          "class": "clause"
+        }
+      ],
+      "failed_of": [
+        1,
+        1004
+      ],
+      "detail": "[check_started.assertion.4] line 31 R25 started: counters and bits cleared",
+      "baseline_verdict": "PASS",
+      "program_steps": 3349,
+      "variables": 200869,
+      "clauses": 27950,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 1.42,
+        "peak_mb": 112,
+        "log": "verify/inject/results/M4/T4/r25start_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r25start_nofail",
+      "contract": "R25 start",
+      "alloc": "nofail",
+      "base_name": "r25_start_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.55,
+      "peak_mb": 40,
+      "failed": [
+        {
+          "id": "check_started.assertion.4",
+          "text": "line 31 R25 started: counters and bits cleared",
+          "class": "clause"
+        }
+      ],
+      "failed_of": [
+        1,
+        1003
+      ],
+      "detail": "[check_started.assertion.4] line 31 R25 started: counters and bits cleared",
+      "baseline_verdict": "PASS",
+      "program_steps": 3808,
+      "variables": 52704,
+      "clauses": 24171
+    },
+    {
+      "name": "r25trigger_mayfail",
+      "contract": "R25 trigger",
+      "alloc": "mayfail",
+      "base_name": "r25_trigger_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 1.68,
+      "peak_mb": 131,
+      "failed": [
+        {
+          "id": "check_started.assertion.4",
+          "text": "line 31 R25 started: counters and bits cleared",
+          "class": "clause"
+        }
+      ],
+      "failed_of": [
+        1,
+        1128
+      ],
+      "detail": "[check_started.assertion.4] line 31 R25 started: counters and bits cleared",
+      "baseline_verdict": "PASS",
+      "program_steps": 6942,
+      "variables": 239052,
+      "clauses": 36661,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 1.71,
+        "peak_mb": 131,
+        "log": "verify/inject/results/M4/T4/r25trigger_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r25trigger_nofail",
+      "contract": "R25 trigger",
+      "alloc": "nofail",
+      "base_name": "r25_trigger_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.91,
+      "peak_mb": 54,
+      "failed": [
+        {
+          "id": "check_started.assertion.4",
+          "text": "line 31 R25 started: counters and bits cleared",
+          "class": "clause"
+        }
+      ],
+      "failed_of": [
+        1,
+        1127
+      ],
+      "detail": "[check_started.assertion.4] line 31 R25 started: counters and bits cleared",
+      "baseline_verdict": "PASS",
+      "program_steps": 7331,
+      "variables": 74839,
+      "clauses": 28136
+    },
+    {
+      "name": "r22_sliced_k1",
+      "contract": "R22 K=1",
+      "alloc": "nofail",
+      "base_name": "r22_sliced_k1",
+      "cap_gb": 8,
+      "cap_s": 600,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 1.85,
+      "peak_mb": 107,
+      "failed": [],
+      "failed_of": [
+        0,
+        1381
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 33488,
+      "variables": 81952,
+      "clauses": 189655
+    }
+  ],
+  "probes": [
+    {
+      "name": "probe_r21",
+      "harness": "R21",
+      "result": "unreachable",
+      "wall_s": 0.34,
+      "peak_mb": 21,
+      "detail": "probe dropped: no INJECT_HIT() site is in a function the harness calls"
+    },
+    {
+      "name": "probe_r23a",
+      "harness": "r23a",
+      "result": "unreachable",
+      "wall_s": 0.34,
+      "peak_mb": 21,
+      "detail": "probe dropped: no INJECT_HIT() site is in a function the harness calls"
+    },
+    {
+      "name": "probe_r23b",
+      "harness": "r23b",
+      "result": "unreachable",
+      "wall_s": 0.33,
+      "peak_mb": 21,
+      "detail": "probe dropped: no INJECT_HIT() site is in a function the harness calls"
+    },
+    {
+      "name": "probe_r24",
+      "harness": "r24",
+      "result": "unreachable",
+      "wall_s": 0.35,
+      "peak_mb": 21,
+      "detail": "probe dropped: no INJECT_HIT() site is in a function the harness calls"
+    },
+    {
+      "name": "probe_r25start",
+      "harness": "r25start",
+      "result": "reachable",
+      "wall_s": 1.02,
+      "peak_mb": 95,
+      "detail": "[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached"
+    },
+    {
+      "name": "probe_r25trigger",
+      "harness": "r25trigger",
+      "result": "reachable",
+      "wall_s": 1.14,
+      "peak_mb": 105,
+      "detail": "[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached"
+    },
+    {
+      "name": "probe_r22_k1",
+      "harness": "R22 K=1",
+      "result": "unreachable",
+      "wall_s": 1.07,
+      "peak_mb": 90,
+      "detail": ""
+    }
+  ]
+}

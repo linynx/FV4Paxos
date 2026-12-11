@@ -1,0 +1,16 @@
+{
+  "method": "M7",
+  "variant": "B4",
+  "runner": "claude-sonnet",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "Model: the changed predicate (ARSP_SESSION_OK = true behind -DFAULT_B4, used in the AcceptResponse handler and in the TWOSUCC test) is executed in every AcceptResponse delivery in the accept phase; it differs from the baseline only when the reply's session id differs from the proposer's, which first happens at step 14 of the S3R counterexample (stale sid=1 reply counted while s1 is in the accept phase of sid=2). Go: the injectHit() marker wrote the hit file (out/r51_S3R_all.hit) when the faulty Go replayed the counterexample, and during the S3r export (out/S3r.hit, copied from the earlier codex export); it did not fire in the S0, S1c and S3 exports.",
+  "evidence_kind": "counterexample",
+  "evidence": "R51 safety with history (-DS3R -DFAULT_B4 -DHIST, pan -m10000): assertion 6 (decide only after a quorum of acceptances of (ballot,value), Q5b) violated at depth 15, 131 states stored. 16-event trail: s1 timer N=1; s1 reaches accept phase of session 1; s2 accepts ballot 1 and its AcceptResponse(sid=1) is delivered; s1 accepts its own ballot 1 but its own AcceptResponse(sid=1) stays in the network; s1 timer N=2 (sid=2), s1 reaches accept phase of session 2; step 14 the stale s1->s1 AcceptResponse(sid=1) is counted for session 2 (succ=1); step 15 s2 accepts ballot 2; step 16 s2's AcceptResponse(sid=2) gives succ=2, s1 advances to decide and sends DecideRequest(v1) although only one acceptor (s2) has accepted ballot 2 (s1's own ballot-2 accept was never delivered). Trail replays on the faulty Go handlers: 16 of 16 steps identical, marker hit written.",
+  "detections": 1,
+  "population": "R51 safety: S0, S1C, S2A hold (3 runs, 0 detections); S3R fails (1 detection, assertion 6); S1B and S2C not run (brief: only if the first four pass). R52 D+Q+W RETRIES=2: holds (0 detections); weaker goal GOAL_EXH: holds (0 detections). 6 property pan runs in total.",
+  "wall_s": 1.5,
+  "peak_mb": 140,
+  "dnf_runs": 0,
+  "notes": "wall_s is the sum of the run_capped wall times of the 6 property pan runs (0.2+0.2+0.5+0.2 safety, 0.2+0.2 liveness); conformance dumps (0.5+0.2+0.2+0.2 s) and Go exports excluded. peak_mb is the largest peak_rss (S2A, 0.14 GB). Go exports for S0, S1c, S3, S3r were produced by an earlier codex attempt (export_go.sh: test binary built WITHOUT -cover, overlay maps go_original/pkg/paxos/server.go to faults/B4/server.go); they were checked rather than regenerated: S3r has 1356 states (baseline 1114) and the hit marker fired only in S3r, so the overlay was active. The model edit (macro ARSP_SESSION_OK) was also taken from that attempt, reviewed against go.diff, and conforms. Liveness D+Q+W holds on B4 (617 states, 3948 visited, depth 67), as does GOAL_EXH (273 states): the fault only adds stale replies, so no progress loss. Replay on unmodified Go not run."
+}

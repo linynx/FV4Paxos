@@ -1,0 +1,15 @@
+{
+  "method": "M1s",
+  "variant": "T4",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker (INJECT_HIT, built with -DINJECT_TRACE) fired on 1773 of 5123 inputs; first retained:2",
+  "evidence_kind": "counterexample",
+  "evidence": "input retained:2 (global index 1), step 5: fuzz target abort (schedule_inconsistent_after_step); failed check: schedule_inconsistent_after_step",
+  "detections": 1773,
+  "population": 5123,
+  "wall_s": 25.28,
+  "peak_mb": 41.0,
+  "dnf_runs": [],
+  "notes": "Target replay/snapshot_target.c; variant verify/inject/faults/T4/paxos.c compiled against c1/paxos.h; 5123 inputs (retained 1,027 + random 4,096) replayed in 1773 process(es). Crashing inputs by set: retained 220, random 1553; by kind: fuzz target abort (schedule_inconsistent_after_step) x1773. Snapshots taken: 273090 (one per node before each step, read after it, then freed). Inputs on which the marker fired and that crashed: 1773. Build 0.3 s; capped replay wall 25.0 s (run_capped, 8 GB / 600 s); queued 18.5 s for the run_capped lock (not in wall_s). LeakSanitizer is not supported on this platform, so leaks are not observed."
+}

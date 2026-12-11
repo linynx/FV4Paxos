@@ -1,0 +1,18 @@
+date: 2026-12-10T22:11:41Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+fixture: tests/scenarios.txt sha256=bffea794b031d45f
+go test exit lines: BASE=[--- PASS: TestPaxosTranslationTrace (0.00s) ok  	coms4113/hw5/pkg/paxos	0.063s ] C2=[--- PASS: TestPaxosTranslationTrace (0.00s) ok  	coms4113/hw5/pkg/paxos	0.101s ]
+BASE: go_lines=642 c_lines=642 go_vs_c=IDENTICAL sanitizer=CLEAN
+C2: go_lines=639 c_lines=639 go_vs_c=IDENTICAL sanitizer=CLEAN
+C2 go vs BASE go: DIFFER(first_line=103)
+C2 c vs BASE c: DIFFER(first_line=103)
+C2 traced C build (all six cases): rc=0 c_marker_hits=2
+C2 Go (all six cases): go_marker=FIRED
+BASE Go (all six cases): go_marker_file=absent
+  case bfs1: c2go_vs_c2c IDENTICAL c2go_vs_basego DIFFER(first_line=102) c_marker_hits=2 go_marker=FIRED
+  case basic2: c2go_vs_c2c IDENTICAL c2go_vs_basego IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case retries: c2go_vs_c2c IDENTICAL c2go_vs_basego IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case single: c2go_vs_c2c IDENTICAL c2go_vs_basego IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case even: c2go_vs_c2c IDENTICAL c2go_vs_basego IDENTICAL c_marker_hits=0 go_marker=not_fired
+  case adopt: c2go_vs_c2c IDENTICAL c2go_vs_basego IDENTICAL c_marker_hits=0 go_marker=not_fired

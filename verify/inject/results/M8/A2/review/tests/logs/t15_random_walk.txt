@@ -1,0 +1,6 @@
+runs=20000 steps/run=300 seed=12345 total_steps=6000000
+runs_with_decision=12776 (first learned v1:6524 v2:6252) decide_broadcasts=91954 learn_events=301786
+two_successor_choices=261784 commands=14680 nil_commands=1499 timer_on_nil_node=502122 max_ballot=31
+Q6_timer_not_enabled=0
+violations=0 in 0 runs
+sink=1

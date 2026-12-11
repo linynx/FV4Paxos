@@ -1,0 +1,22 @@
+VIOLATION Q2a: two different values are chosen
+  trace (14 steps):
+     1. timer(s1)
+     2. deliver-and-consume[ProposeRequest s1->s1 sess=1 n=1] pick successor 0
+     3. deliver-and-consume[ProposeResponse s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=v0] pick successor 0
+     4. deliver-keeping-a-copy[ProposeRequest s1->s2 sess=1 n=1] pick successor 0
+     5. timer(s2)
+     6. deliver-and-consume[ProposeRequest s2->s2 sess=1 n=2] pick successor 0
+     7. deliver-and-consume[ProposeResponse s2->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=v0] pick successor 0
+     8. deliver-keeping-a-copy[ProposeResponse s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=v0] pick successor 0
+     9. deliver-and-consume[AcceptRequest s1->s1 sess=1 n=1 value=v1] pick successor 0
+    10. deliver-keeping-a-copy[ProposeRequest s2->s3 sess=1 n=2] pick successor 0
+    11. deliver-keeping-a-copy[ProposeResponse s3->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=v0] pick successor 0
+    12. deliver-and-consume[AcceptRequest s2->s2 sess=1 n=2 value=v2] pick successor 0
+    13. deliver-keeping-a-copy[AcceptRequest s1->s2 sess=1 n=1 value=v1] pick successor 0
+    14. deliver-keeping-a-copy[AcceptRequest s2->s1 sess=1 n=2 value=v2] pick successor 0
+  state after the violating step:
+    s1: n_p=2 n_a=2 v_a=v2 agreed=v0 | proposer n=1 phase=2 n_a_max=0 value=v1 succ=0 resp=0 r=[000] sess=1 init=v1
+    s2: n_p=1 n_a=1 v_a=v1 agreed=v0 | proposer n=2 phase=2 n_a_max=0 value=v2 succ=0 resp=0 r=[000] sess=1 init=v2
+    s3: n_p=2 n_a=0 v_a=v0 agreed=v0 | proposer n=0 phase=0 n_a_max=0 value=v0 succ=0 resp=0 r=[000] sess=0 init=v0
+RESULT: VIOLATION after 71332 states, 461600 transitions
+exit=1

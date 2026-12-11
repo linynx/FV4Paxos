@@ -1,0 +1,2 @@
+# run from the repository root, through: python3 verify/tools/run_capped.py --mem-gb 4 --time-s 300 -- /usr/bin/time -l -o verify/inject/results/M4/V1/r25trigger_nofail.time
+cbmc -DR25_TRIGGER -DCONTRACT_NO_ALLOC_FAIL -I c1 verify/cbmc/r25_propose.c verify/inject/faults/V1/paxos.c --bounds-check --pointer-check --pointer-primitive-check --pointer-overflow-check --signed-overflow-check --div-by-zero-check --undefined-shift-check --memory-leak-check --memory-cleanup-check --unwinding-assertions --no-malloc-may-fail --drop-unused-functions --verbosity 8 --unwind 4

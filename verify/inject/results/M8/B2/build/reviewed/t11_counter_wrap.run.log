@@ -1,0 +1,10 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B2/build/reviewed/t11_counter_wrap'
+round 1: proposal n=-9223372036854775808 session=-9223372036854775808
+round 2: proposal n=-9223372036854775808 session=-9223372036854775807
+round 3: proposal n=-9223372036854775808 session=-9223372036854775806
+[after 3 rounds]
+  s1: n_p=9223372036854775807 n_a=0 v_a=nil agreed=nil | proposer n=-9223372036854775808 phase=propose value=v1 session=-9223372036854775806
+  s2: n_p=9223372036854775807 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=9223372036854775807 n_a=0 v_a=nil agreed=nil | proposer n=0 phase= value=nil session=0
+counters: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 Q6=0 sameN=0 learns=0 decides=0
+{"log": "reviewed/t11_counter_wrap.run.log", "exit": 0, "wall_s": 0.069, "peak_rss_bytes": 18186240}

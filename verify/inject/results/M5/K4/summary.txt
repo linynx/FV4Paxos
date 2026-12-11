@@ -1,0 +1,82 @@
+== M5 K4 (calibration): verify/equiv/mutants/paxos_K4.c: prepare reply n_p read after the update
+date: 2026-12-10T22:30:43Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+commit: a73e7e8c679149272b3d5d1d40b487bb4389d9d7; frozen directories clean
+C source: verify/inject/faults/K4/paxos.c (header dir c1/, hash.c c1/hash.c); Go source: go_original/pkg/paxos/server.go (unchanged)
+sha256 4c2a0156982f4c2a309729d06ce6fcfa9146328fc07d72063e7399068a167e22  verify/inject/faults/K4/paxos.c
+sha256 cdb8a8e8bd85ebe58379f80d3b18cf28a91807b00a1daf0c8eb128d3ef42a445  c1/paxos.h
+sha256 8e8b9d35d53ecedd607a7f064bcaae39cb992553aaa4edf378682b0541ce741d  c1/hash.c
+sha256 2b305be4af1257313cfb32cd3668d80c4f3b0394eccc5724f85ff0cffe2cce0b  verify/equiv/equiv_c.c
+sha256 01607c1d4ea4d267493865549e548321d554631d5fe3626b21ea023348fb7d30  verify/equiv/equiv_codec.h
+sha256 0ebd216d8c9d78b29da0059c7db0495b9bde85bc11f1d50f8dce0145178099d2  verify/equiv/compare/main.go
+sha256 78b7445b5571d8b33d04ab260767eb65bbc9bfe453e6b674dd31fec55c40b742  verify/equiv/union/main.go
+sha256 c5da5b88aa5818c725878ca319e897d88f581eabe28d1fcff75247c8a7b81a02  verify/equiv/equiv_s0_test.go
+sha256 ced27664410b04016bbe9c4953e660b4e0446c0e1ae6d43fd5f671d5b2a33254  verify/equiv/equiv_scen_test.go
+sha256 4f18a9400f34d8fb10e9a7d025c395c49c96a214e2a191774afb6acbad4d78ae  verify/inject/methods/m5/trace_hits.c
+sha256 774240450784e4b8a18daa2b544ede307418800c44fbe86531a5629a4901181d  verify/inject/methods/m5/driver.py
+C marker: meta c_marker=False; the variant's object defines inject_hit_count: False
+Go exports: baseline verify/equiv/out/scen/<S>_go.txt, sha256 equal to the recorded values
+
+== S0
+S0: records=211 compared=211 (sanitized) set_equal=197 ordered_equal=197 mismatching=14 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S0: first mismatch: REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil
+
+== S1a
+S1a: records=385 compared=385 (sanitized) set_equal=368 ordered_equal=368 mismatching=17 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S1a: first mismatch: REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil
+
+== S1c
+S1c: records=176 compared=176 (sanitized) set_equal=165 ordered_equal=165 mismatching=11 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S1c: first mismatch: REC 1: STATE me=0 np=1 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 2 2 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=2 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 2 true 1 1 s:v1 | only in C: SUCC me=0 np=2 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 2 true 2 1 s:v1
+
+== S2a
+S2a: records=1484 compared=1484 (sanitized) set_equal=1406 ordered_equal=1406 mismatching=78 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S2a: first mismatch: REC 2: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil
+
+== S3
+S3: records=19 compared=19 (sanitized) set_equal=16 ordered_equal=16 mismatching=3 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S3: first mismatch: REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil
+
+== S3d
+S3d: records=19 compared=19 (sanitized) set_equal=16 ordered_equal=16 mismatching=3 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S3d: first mismatch: REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil
+
+== S3r
+S3r: records=399 compared=399 (sanitized) set_equal=377 ordered_equal=377 mismatching=22 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S3r: first mismatch: REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil
+
+== S2b
+S2b: records=3440 compared=3440 (sanitized) set_equal=3314 ordered_equal=3314 mismatching=126 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S2b: first mismatch: REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil
+
+== S1b
+S1b: records=5593 compared=5593 (sanitized) set_equal=5471 ordered_equal=5471 mismatching=122 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S1b: first mismatch: REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil
+
+== S2c
+S2c: records=13384 compared=13384 (sanitized) set_equal=12894 ordered_equal=12894 mismatching=490 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> DET
+S2c: first mismatch: REC 2: STATE me=0 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=s:v1 timer=true | EVENT MSG PRQ s2 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s2 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s2 1 true 1 0 nil
+
+union of exported local transitions: 18862 distinct, 0 conflicts (same (state, event) with different Go successors in two scenarios)
+
+| Scenario | Go export | Records | Compared | Set-equal | Ordered-equal | Mismatching | C status not OK | Sanitizer | Order-only | C hits | Go hit | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S0 | reused-baseline | 211 | 211 | 197 | 197 | 14 | 0 | no | 0 | None | None | DET |
+| S1a | reused-baseline | 385 | 385 | 368 | 368 | 17 | 0 | no | 0 | None | None | DET |
+| S1c | reused-baseline | 176 | 176 | 165 | 165 | 11 | 0 | no | 0 | None | None | DET |
+| S2a | reused-baseline | 1484 | 1484 | 1406 | 1406 | 78 | 0 | no | 0 | None | None | DET |
+| S3 | reused-baseline | 19 | 19 | 16 | 16 | 3 | 0 | no | 0 | None | None | DET |
+| S3d | reused-baseline | 19 | 19 | 16 | 16 | 3 | 0 | no | 0 | None | None | DET |
+| S3r | reused-baseline | 399 | 399 | 377 | 377 | 22 | 0 | no | 0 | None | None | DET |
+| S2b | reused-baseline | 3440 | 3440 | 3314 | 3314 | 126 | 0 | no | 0 | None | None | DET |
+| S1b | reused-baseline | 5593 | 5593 | 5471 | 5471 | 122 | 0 | no | 0 | None | None | DET |
+| S2c | reused-baseline | 13384 | 13384 | 12894 | 12894 | 490 | 0 | no | 0 | None | None | DET |
+activation: None (no activation marker in this variant: activation unknown)
+evidence (counterexample): S0 REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil (14 of 211 records of S0 mismatch) | single-record replay: variant differs from Go, C1 matches Go
+note: detections/population: distinct local transitions (state, event) with a successor-set mismatch or a non-OK C status, out of the distinct local transitions evaluated
+note: per scenario (status(mismatching/records)): S0:DET(14/211) S1a:DET(17/385) S1c:DET(11/176) S2a:DET(78/1484) S3:DET(3/19) S3d:DET(3/19) S3r:DET(22/399) S2b:DET(126/3440) S1b:DET(122/5593) S2c:DET(490/13384)
+note: union of the exports: 18862 distinct local transitions
+note: Go side: baseline exports verify/equiv/out/scen/<S>_go.txt reused, sha256 verified
+wall: 3.4 s; peak RSS of the evaluation runs: 71.7 MB
+verdict: DET (verify/inject/results/M5/K4/verdict.json)

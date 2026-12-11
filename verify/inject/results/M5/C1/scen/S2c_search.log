@@ -1,0 +1,3 @@
+EQUIV_SCN name=S2c mode=lean finished=true states=24899 edges=95450 expanded=24899 frontier=0 max_depth=n/a max_pending=6 terminal=16 deliveries=95328 duplicates=0 drops=0 timer_events=122 two_successor_handler_events=0 distinct_local=2094 local_two_successors=0 local_TIMER=8 local_PRQ=300 local_PRS=716 local_ARQ=344 local_ARS=548 local_DRQ=178 node_states=599 messages=98 seconds=0.3 maxrss_mb=12
+PASS
+run_capped: finished wall=0.5s peak_rss=0.01GB cap=8GB limit=900s

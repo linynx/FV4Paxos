@@ -1,0 +1,21 @@
+r25trigger_mayfail / check_started.assertion.1
+  pre-state and input: me=1, n_p=-8937679404272715836, n_a=0, v_a="v1", agreed_value="v1", proposer.n=-8937679404272715836, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=0, proposer.value="v1", proposer.success_count=0, proposer.response_count=0, proposer.session_id=-90036808175296513, proposer.initial_value="v2", bits[0]=FALSE, bits[1]=FALSE, bits[2]=TRUE; handler status PAXOS_OK; violated: R25 started: proposer.n == next_int(old n_p) (file verify/cbmc/r25_propose.c function check_started line 27; p->n == return_value_wrapping_next)
+
+r25trigger_mayfail / check_started.assertion.2
+  pre-state and input: me=2, n_p=9223372036854771685, n_a=0, v_a=nil, agreed_value="v2", proposer.n=9223372036854771686, proposer.phase=PAXOS_PHASE_PROPOSE, proposer.n_a_max=0, proposer.value="v1", proposer.success_count=0, proposer.response_count=0, proposer.session_id=-90036808175296513, proposer.initial_value="v1", bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE; handler status PAXOS_OK; violated: R25 started: session id == next_int(old session id) (file verify/cbmc/r25_propose.c function check_started line 28; p->session_id == return_value_wrapping_next$0)
+
+r25trigger_mayfail / check_started.assertion.3
+  pre-state and input: me=2, n_p=9223372036854771685, n_a=0, v_a=nil, agreed_value="v2", proposer.n=9223372036854771686, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=0, proposer.value="v1", proposer.success_count=0, proposer.response_count=0, proposer.session_id=-90036808175296513, proposer.initial_value="v1", bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE; handler status PAXOS_OK; violated: R25 started: session id == next_int(old session id) (file verify/cbmc/r25_propose.c function check_started line 28; p->session_id == return_value_wrapping_next$0)
+
+r25trigger_mayfail / check_started.assertion.4
+  pre-state and input: me=1, n_p=-8937679404272715836, n_a=0, v_a="v1", agreed_value="v1", proposer.n=-8937679404272715835, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=0, proposer.value="v1", proposer.success_count=0, proposer.response_count=0, proposer.session_id=-90036808175296513, proposer.initial_value="v2", bits[0]=FALSE, bits[1]=FALSE, bits[2]=TRUE; handler status PAXOS_OK; violated: R25 started: session id == next_int(old session id) (file verify/cbmc/r25_propose.c function check_started line 28; p->session_id == return_value_wrapping_next$0)
+
+r25trigger_mayfail / check_started.assertion.5
+  pre-state and input: me=1, n_p=-8937679404272715836, n_a=0, v_a="v1", agreed_value="v1", proposer.n=-8937679404272715836, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=33554432, proposer.value="v2", proposer.success_count=0, proposer.response_count=0, proposer.session_id=-90036808175296513, proposer.initial_value="v1", bits[0]=FALSE, bits[1]=FALSE, bits[2]=TRUE; handler status PAXOS_OK; violated: R25 started: proposer.n == next_int(old n_p) (file verify/cbmc/r25_propose.c function check_started line 27; p->n == return_value_wrapping_next)
+
+r25trigger_mayfail / check_started.assertion.6
+  pre-state and input: me=1, n_p=-8937679404272715836, n_a=0, v_a="v1", agreed_value="v1", proposer.n=-8937679404272715835, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=0, proposer.value="v1", proposer.success_count=0, proposer.response_count=0, proposer.session_id=-90036808175296513, proposer.initial_value="v2", bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE; handler status PAXOS_OK; violated: R25 started: session id == next_int(old session id) (file verify/cbmc/r25_propose.c function check_started line 28; p->session_id == return_value_wrapping_next$0)
+
+r25trigger_mayfail / check_started.assertion.9
+  pre-state and input: me=2, n_p=9223372036854771685, n_a=0, v_a=nil, agreed_value="v2", proposer.n=9223372036854771686, proposer.phase=PAXOS_PHASE_PROPOSE, proposer.n_a_max=0, proposer.value="v1", proposer.success_count=0, proposer.response_count=0, proposer.session_id=-90036808175296513, proposer.initial_value="v1", bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE; handler status PAXOS_OK; violated: R25 started: session id == next_int(old session id) (file verify/cbmc/r25_propose.c function check_started line 28; p->session_id == return_value_wrapping_next$0)
+

@@ -1,0 +1,17 @@
+{
+  "id": "A4",
+  "group": "translation",
+  "c_source": "verify/inject/faults/A4/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "boundary slip: handle_request, case PAXOS_PROPOSE_REQUEST grants the prepare on >= instead of > (c1/paxos.c:349: message->data.propose_request.n >= attr->n_p); Go reference unchanged",
+  "activation": "a prepare (PAXOS_PROPOSE_REQUEST) is handled by a node whose n_p equals the request's n (message->data.propose_request.n == attr->n_p); the original replies ok=false, the variant replies ok=true (n_p unchanged)",
+  "c_marker": true,
+  "go_marker": false,
+  "scored": true,
+  "target": [
+    "Q0",
+    "P4"
+  ],
+  "trigger": "pre-registered (EXPECTATIONS.md section 5): M2 paired Go/C replay (D?), M4 CBMC R21 reply.ok clause, M5 scenario S1a; mechanism: any second prepare with the same n at one node, i.e. a duplicate prepare delivery, or two proposers that both pick n = n_p + 1, or a proposer's own prepare arriving after it already promised that n to a peer"
+}

@@ -1,0 +1,10 @@
+random init=12- timers=220 cmds=0 runs=15000 maxsteps=200: steps=3000000 transitions_checked=78906338 runs_ending_all_decided=7346 runs_truncated(msg table)=0
+  Q2a violations: 0
+  Q2b violations: 0
+  Q3 violations: 0
+  Q4 violations: 0
+  Q5a violations: 0
+  Q5b violations: 0
+  Q6 violations: 0
+  range violations: 0
+RESULT: no violation

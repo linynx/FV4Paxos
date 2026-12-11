@@ -1,0 +1,5 @@
+minority: only s3's Decide dropped; decisions v1/v1/nil after 12 empty s1 timeouts
+fast retry: all requests and replies delivered for 12 sessions; 0 accepts and 0 learned
+wait branch: 12 prepare quorums, 0 AcceptRequests, all s1/s2 traffic delivered
+duplicate prepares: 24 remote grants arrived after refusals; 12 rounds, 0 accepts and 0 learned
+competition: 12 alternating accept phases, all 36 AcceptRequests rejected, 0 learned

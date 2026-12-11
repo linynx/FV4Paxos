@@ -1,0 +1,3 @@
+$ ./progress idle_timer
+empty pool, no proposal and no learner; all three zero-delay timers had successors
+{"exit": 0, "stop": "", "wall_s": 0.099, "sampled_group_peak_kb": 12368}

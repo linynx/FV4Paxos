@@ -1,0 +1,14 @@
+reviewed	t04_explore	seed7	0	134	7 60000 300 350
+c1	t04_explore	seed7	0	133	7 60000 300 350
+reviewed	t04_explore	seed11_nilcmd	0	130	11 60000 300 350 nilcmd
+c1	t04_explore	seed11_nilcmd	0	129	11 60000 300 350 nilcmd
+reviewed	t05_exhaustive	A	0	29	v1,nil,v2 1,0,1 0 0 0 6000000 600
+c1	t05_exhaustive	A	0	29	v1,nil,v2 1,0,1 0 0 0 6000000 600
+reviewed	t05_exhaustive	B	0	123	v1,nil,nil 1,0,0 1 0 0 6000000 600
+c1	t05_exhaustive	B	0	124	v1,nil,nil 1,0,0 1 0 0 6000000 600
+reviewed	t05_exhaustive	C	0	2	v1,nil,nil 2,0,0 0 0 0 6000000 600
+c1	t05_exhaustive	C	0	2	v1,nil,nil 2,0,0 0 0 0 6000000 600
+reviewed	t05_exhaustive	D	0	100	v1,nil,v2 1,0,1 0 0 1 6000000 600
+c1	t05_exhaustive	D	0	100	v1,nil,v2 1,0,1 0 0 1 6000000 600
+reviewed	t05_exhaustive	E	0	345	v1,nil,v2 1,0,1 0 1 0 6000000 600
+c1	t05_exhaustive	E	0	345	v1,nil,v2 1,0,1 0 1 0 6000000 600

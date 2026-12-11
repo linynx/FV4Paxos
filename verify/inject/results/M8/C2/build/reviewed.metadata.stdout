@@ -1,0 +1,3 @@
+metadata: equal prepare refusals with n_p=1 and n_p=2 have different hashes
+metadata: learning can change a server hash without changing equality
+metadata: s3 learned v1 with v_a=v1 and n_a=0, before accepting

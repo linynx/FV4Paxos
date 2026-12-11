@@ -1,0 +1,1 @@
+snapshot regression: restart resets the reply bit and advances the live session

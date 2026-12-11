@@ -1,0 +1,32 @@
+== ./build/exhaustive 1 2 0 2 0 0 0 3000000 18
+exhaustive: init=(v1,v2,nil) timers=2 dups=0 drops=0 cmds=0 depth_bound=18
+  distinct states=1627815 transitions=6892888 max depth=17
+  states where all nodes decided=25124, states where v1 and v2 were both accepted=38600
+  states with no enabled event (budget exhausted, pool empty)=7
+  complete: no violation of Q1 Q2a Q2b Q3 Q4 Q5a Q5b Q6 BALLOT in any execution within these bounds
+       78.96 real        78.68 user         0.11 sys
+           140689408  maximum resident set size
+== ./build/exhaustive 1 0 0 1 0 0 1 3000000 15
+exhaustive: init=(v1,nil,nil) timers=1 dups=0 drops=0 cmds=1 depth_bound=15
+  distinct states=1534579 transitions=5665290 max depth=14
+  states where all nodes decided=3104, states where v1 and v2 were both accepted=5235
+  states with no enabled event (budget exhausted, pool empty)=12
+  complete: no violation of Q1 Q2a Q2b Q3 Q4 Q5a Q5b Q6 BALLOT in any execution within these bounds
+       63.35 real        63.17 user         0.07 sys
+           135151616  maximum resident set size
+== ./build/exhaustive 1 2 0 2 1 0 0 3000000 14
+exhaustive: init=(v1,v2,nil) timers=2 dups=1 drops=0 cmds=0 depth_bound=14
+  distinct states=2846146 transitions=11256735 max depth=13
+  states where all nodes decided=1416, states where v1 and v2 were both accepted=3908
+  states with no enabled event (budget exhausted, pool empty)=1
+  complete: no violation of Q1 Q2a Q2b Q3 Q4 Q5a Q5b Q6 BALLOT in any execution within these bounds
+      131.17 real       130.32 user         0.26 sys
+           139608064  maximum resident set size
+== ./build/exhaustive 1 2 2 3 0 0 0 3000000 13
+exhaustive: init=(v1,v2,v2) timers=3 dups=0 drops=0 cmds=0 depth_bound=13
+  distinct states=3000003 transitions=11104530 max depth=12
+  states where all nodes decided=9, states where v1 and v2 were both accepted=42
+  states with no enabled event (budget exhausted, pool empty)=0
+  STATE CAP HIT (3000000): search incomplete, no violation so far
+      131.54 real       130.49 user         0.23 sys
+           141901824  maximum resident set size

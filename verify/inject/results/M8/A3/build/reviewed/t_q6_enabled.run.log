@@ -1,0 +1,6 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A3/build/reviewed/t_q6_enabled' 5000 120
+states checked=605000 undecided=459123 deadlocked=0 undecided-with-only-stuttering-timers=22506
+  ok   : every undecided state has an enabled event (Q6)
+  ok   : some undecided states can only stutter (all nodes valueless, nothing in flight)
+RESULT: Q6 holds in all sampled states; progress may need a command
+exit=0 wall=7.49s peak_rss_mib=72.0 

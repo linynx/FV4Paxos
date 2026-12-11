@@ -1,0 +1,25 @@
+init r51_S2C v1 v2 -
+timer 0 0 0
+deliver 1 0 2 0
+deliver 2 1 0 0
+deliver 3 0 1 0
+deliver 4 3 0 0
+deliver 5 4 2 0
+deliver 6 5 0 0
+deliver 7 4 1 0
+deliver 8 7 0 0
+deliver 9 8 2 0
+deliver 10 8 1 0
+deliver 11 8 0 0
+deliver 12 4 0 0
+deliver 13 12 0 0
+deliver 14 0 0 0
+deliver 15 14 0 0
+timer 16 1 0
+deliver 17 16 2 0
+deliver 18 17 0 0
+deliver 19 16 1 0
+deliver 20 19 0 0
+deliver 21 20 2 0
+deliver 22 21 0 0
+deliver 23 20 1 0

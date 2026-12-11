@@ -1,0 +1,20 @@
+{
+  "reviewed": {
+    "duplicate": 0,
+    "prepare-stall": 0,
+    "accept-stall": 0,
+    "lost-decide": 0,
+    "competing": 0,
+    "reordered-duplicate": 0
+  },
+  "baseline": {
+    "duplicate": 0,
+    "prepare-stall": -6,
+    "accept-stall": -6,
+    "lost-decide": -6,
+    "competing": -6,
+    "reordered-duplicate": -6
+  },
+  "wall_s": 1.014,
+  "max_child_rss_bytes": 45694976
+}

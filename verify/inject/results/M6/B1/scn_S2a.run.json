@@ -1,0 +1,12 @@
+{
+ "fingerprint": "029f875421839386ac458c74b1ea17656517082e6b7ee2a6e1cf8b5f257b0972",
+ "rec": {
+  "name": "scenario S2a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 7.53,
+  "log": "verify/inject/results/M6/B1/scn_S2a.log",
+  "peak_mb": 228.0
+ },
+ "run": "direct"
+}

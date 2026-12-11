@@ -1,0 +1,12 @@
+{
+  "group": "calibration",
+  "c_source": "verify/inject/faults/K1/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": "verify/inject/faults/K1/server.go",
+  "description": "both quorum thresholds weakened to >= total/2 (Go server_k1.go from verify/monitor; C analog at paxos.c:459)",
+  "activation": null,
+  "c_marker": false,
+  "go_marker": false,
+  "id": "K1",
+  "scored": false
+}

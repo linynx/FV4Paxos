@@ -1,0 +1,41 @@
+command [./reviewed/h03_split_learning]
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s2
+deliver Prepare s1->s1
+deliver Prepare s1->s3
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver PrepareResp s3->s1
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+drop Accept s1->s3
+deliver(dup) AcceptResp s2->s1
+deliver AcceptResp s2->s1
+  s1 broadcasts Decide(v1) in round b=1; acceptors holding (b,v): 1
+  !! Q5b violated
+timer s3 -> proposer n=2 session=1 value=v2
+deliver Prepare s3->s3
+deliver Prepare s3->s1
+deliver PrepareResp s3->s3
+deliver PrepareResp s1->s3
+deliver Accept s3->s3
+  s3 accepted (2,v2)
+deliver Accept s3->s1
+  s1 accepted (2,v2)
+deliver Accept s1->s1
+deliver AcceptResp s3->s3
+deliver AcceptResp s1->s3
+  s3 broadcasts Decide(v2) in round b=2; acceptors holding (b,v): 2
+deliver Decide s1->s2
+  s2 learns v1 (chosen already: NO)
+  !! Q5a violated
+deliver Decide s3->s3
+  s3 learns v2 (chosen already: yes)
+  !! Q2b violated: agreed values s1=nil s2=v1 s3=v2
+deliver Decide s3->s2
+  !! Q4 violated: s2 agreed_value v1 -> v2
+  s2 learns v2 (chosen already: yes)
+[H3] violations: Q2a=0 Q2b=1 Q3=0 Q4=1 Q5a=1 Q5b=1 | agreed s1=nil s2=v2 s3=v2
+RESULT: confirmed (Q2b and Q4 violated)
+wall_s=0.080 sampled_group_rss_bytes=32768 child_maxrss_bytes=18415616
+exit=0

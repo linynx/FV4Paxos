@@ -1,0 +1,17 @@
+{
+  "method": "M6",
+  "variant": "B2",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "Go marker (INJECT_TRACE_FILE) fired in 5 of 10 scenario processes: S1c,S3r,S2b,S1b,S2c; not in: S3,S3d,S0,S1a,S2a",
+  "evidence_kind": "counterexample",
+  "evidence": "S2b event 12: H3: s2 emitted AcceptRequest(2,\"v2\") sid=1 but the highest accepted ballot among its Ok promises is 1 with another value; promises={s1:sid=1[] s2:sid=1[(s3,na=1,va=\"v1\")]}; path: timer s1; prepare s1->s1; promise s1->s1; prepare s1->s3; promise s3->s1 #0/2; accept-request s1->s3; accept-request s1->s2; timer s2; prepare s2->s1; promise s1->s2; prepare s2->s3; promise s3->s2 #0/2; fixture verify/inject/results/M6/B2/ex1_S2b_alarm.fixture.txt; replay: Go variant reached, C variant reached, Go BASE different-end-state",
+  "detections": 1,
+  "population": 10,
+  "wall_s": 1369.6,
+  "peak_mb": 6789,
+  "dnf_runs": [
+    "S2c"
+  ],
+  "notes": "S3: alarms 0, goal s1+s2_learned states 1, terminals by learners [2, 0, 1, 0] (BASE [2, 0, 1, 0]), dead 2 (live on BASE 0), activated False | S3d: alarms 0, goal s1+s2_learned states 1, terminals by learners [6, 1, 1, 0] (BASE [6, 1, 1, 0]), dead 16 (live on BASE 0), activated False | S1c: alarms 0, goal all3_learned states 991, terminals by learners [0, 0, 0, 4] (BASE [0, 0, 0, 4]), dead 0 (live on BASE 0), activated True | S0: alarms 0, goal all3_learned states 79, terminals by learners [0, 0, 0, 1] (BASE [0, 0, 0, 1]), dead 0 (live on BASE 0), activated False | S3r: alarms 0, goal s1+s2_learned states 79, terminals by learners [14, 0, 9, 0] (BASE [14, 0, 9, 0]), dead 212 (live on BASE 0), activated True | S1a: alarms 0, goal all3_learned states 1636, terminals by learners [20, 0, 4, 8] (BASE [20, 0, 4, 8]), dead 7062 (live on BASE 0), activated False | S2a: alarms 0, goal all3_learned states 17242, terminals by learners [0, 0, 0, 4] (BASE [0, 0, 0, 4]), dead 0 (live on BASE 0), activated False | S2b: alarms 37309070 H3:28827,Q2a:37280243,Q2b:17475963,Q4:13492264, first alarm H3 at event 12, goal all3_learned states 3599740, terminals by learners [0, 0, 0, 370] (BASE [0, 0, 0, 15]), activated True | S1b: alarms 0, goal all3_learned states 640494, terminals by learners [4, 0, 0, 24] (BASE [4, 0, 0, 27]), activated True | S2c: DNF (time limit 900 s)"
+}

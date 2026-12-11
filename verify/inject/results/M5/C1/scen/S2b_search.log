@@ -1,0 +1,3 @@
+EQUIV_SCN name=S2b mode=lean finished=true states=2806 edges=10255 expanded=2806 frontier=0 max_depth=n/a max_pending=6 terminal=2 deliveries=10227 duplicates=0 drops=0 timer_events=28 two_successor_handler_events=0 distinct_local=436 local_two_successors=0 local_TIMER=4 local_PRQ=42 local_PRS=82 local_ARQ=83 local_ARS=172 local_DRQ=53 node_states=162 messages=36 seconds=0.0 maxrss_mb=10
+PASS
+run_capped: finished wall=0.2s peak_rss=0.00GB cap=8GB limit=900s

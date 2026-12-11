@@ -1,0 +1,6 @@
+r21_mayfail / main.assertion.23
+  pre-state and input: me=0, n_p=-8058, n_a=2, v_a="v1", agreed_value="v1", proposer.n=0, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=0, proposer.value=nil, proposer.success_count=0, proposer.response_count=0, proposer.session_id=0, proposer.initial_value=nil, bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE, msg.kind=PAXOS_PROPOSE_REQUEST, msg.from="s2", msg.to="s3", msg.session_id=0, msg.n=-8059; handler status PAXOS_OK; violated: R21 reply n_a equals pre-state n_a (file verify/cbmc/r21_prepare.c function main line 192; byte_extract_little_endian(reply->data.propose_request, 0l, const struct).n_a == pre.n_a)
+
+r21_mayfail / main.assertion.24
+  pre-state and input: me=0, n_p=-8058, n_a=0, v_a="v1", agreed_value="v1", proposer.n=0, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=0, proposer.value=nil, proposer.success_count=0, proposer.response_count=0, proposer.session_id=0, proposer.initial_value=nil, bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE, msg.kind=PAXOS_PROPOSE_REQUEST, msg.from="s2", msg.to="s3", msg.session_id=0, msg.n=-8059; handler status PAXOS_OK; violated: R21 reply v_a equals pre-state v_a (file verify/cbmc/r21_prepare.c function main line 193; return_value_same_value$1 != FALSE)
+

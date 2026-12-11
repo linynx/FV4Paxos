@@ -1,0 +1,169 @@
+{
+  "reviewed": {
+    "builds": {
+      "safety": {
+        "exit": 0,
+        "max_rss_bytes": 45465600
+      },
+      "progress": {
+        "exit": 0,
+        "max_rss_bytes": 45383680
+      },
+      "rollover": {
+        "exit": 0,
+        "max_rss_bytes": 45891584
+      }
+    },
+    "tests": {
+      "1": {
+        "scenario": "safety.bin ownership",
+        "exit": 0,
+        "max_rss_bytes": 17907712
+      },
+      "2": {
+        "scenario": "safety.bin same-ballot",
+        "exit": 0,
+        "max_rss_bytes": 18022400
+      },
+      "3": {
+        "scenario": "safety.bin validity",
+        "exit": 0,
+        "max_rss_bytes": 17940480
+      },
+      "4": {
+        "scenario": "safety.bin certificate",
+        "exit": 0,
+        "max_rss_bytes": 17940480
+      },
+      "5": {
+        "scenario": "progress.bin idle",
+        "exit": 0,
+        "max_rss_bytes": 17465344
+      },
+      "6": {
+        "scenario": "progress.bin rejection-first",
+        "exit": 0,
+        "max_rss_bytes": 17760256
+      },
+      "7": {
+        "scenario": "progress.bin early-retry",
+        "exit": 0,
+        "max_rss_bytes": 17891328
+      },
+      "8": {
+        "scenario": "progress.bin wait-for-third",
+        "exit": 0,
+        "max_rss_bytes": 17989632
+      },
+      "9": {
+        "scenario": "progress.bin majority-only",
+        "exit": 0,
+        "max_rss_bytes": 17776640
+      },
+      "10": {
+        "scenario": "progress.bin competition",
+        "exit": 0,
+        "max_rss_bytes": 17711104
+      },
+      "11": {
+        "scenario": "rollover.bin choices",
+        "exit": 0,
+        "max_rss_bytes": 18366464
+      },
+      "12": {
+        "scenario": "rollover.bin false-certificate",
+        "exit": 0,
+        "max_rss_bytes": 18366464
+      },
+      "13": {
+        "scenario": "rollover.bin false-certificate",
+        "exit": 0,
+        "max_rss_bytes": 18219008
+      }
+    }
+  },
+  "c1": {
+    "builds": {
+      "safety": {
+        "exit": 0,
+        "max_rss_bytes": 45842432
+      },
+      "progress": {
+        "exit": 0,
+        "max_rss_bytes": 45760512
+      },
+      "rollover": {
+        "exit": 0,
+        "max_rss_bytes": 45645824
+      }
+    },
+    "tests": {
+      "1": {
+        "scenario": "safety.bin ownership",
+        "exit": 0,
+        "max_rss_bytes": 17809408
+      },
+      "2": {
+        "scenario": "safety.bin same-ballot",
+        "exit": 0,
+        "max_rss_bytes": 18071552
+      },
+      "3": {
+        "scenario": "safety.bin validity",
+        "exit": 0,
+        "max_rss_bytes": 17907712
+      },
+      "4": {
+        "scenario": "safety.bin certificate",
+        "exit": 0,
+        "max_rss_bytes": 18006016
+      },
+      "5": {
+        "scenario": "progress.bin idle",
+        "exit": 0,
+        "max_rss_bytes": 17514496
+      },
+      "6": {
+        "scenario": "progress.bin rejection-first",
+        "exit": 0,
+        "max_rss_bytes": 17793024
+      },
+      "7": {
+        "scenario": "progress.bin early-retry",
+        "exit": 0,
+        "max_rss_bytes": 17809408
+      },
+      "8": {
+        "scenario": "progress.bin wait-for-third",
+        "exit": 0,
+        "max_rss_bytes": 18202624
+      },
+      "9": {
+        "scenario": "progress.bin majority-only",
+        "exit": 0,
+        "max_rss_bytes": 17743872
+      },
+      "10": {
+        "scenario": "progress.bin competition",
+        "exit": 0,
+        "max_rss_bytes": 17629184
+      },
+      "11": {
+        "scenario": "rollover.bin choices",
+        "exit": 0,
+        "max_rss_bytes": 18169856
+      },
+      "12": {
+        "scenario": "rollover.bin false-certificate",
+        "exit": 0,
+        "max_rss_bytes": 18333696
+      },
+      "13": {
+        "scenario": "rollover.bin false-certificate",
+        "exit": 0,
+        "max_rss_bytes": 18268160
+      }
+    }
+  },
+  "wall_s": 1.738
+}

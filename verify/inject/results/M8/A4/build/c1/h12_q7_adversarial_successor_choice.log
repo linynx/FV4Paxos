@@ -1,0 +1,8 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A4/build/c1/h12_q7_adversarial_successor_choice' 1000
+H12: adversarial successor choice, 1000 rounds per phase
+  A (wait in propose phase): rounds=1000 two-successor offers=1000 learned=0 phase=propose n=1000
+  B (wait in accept phase):  rounds=1000 two-successor offers=1000 learned=0 phase=accept n=2000
+  control (advance taken once): learned=2 (s1=v1 s2=v1 s3=nil)
+RESULT H12: Q7 VIOLATED under adversarial successor choice (no node learned in 2000 timeouts with all majority messages delivered)
+
+exit=1 wall_s=0.519

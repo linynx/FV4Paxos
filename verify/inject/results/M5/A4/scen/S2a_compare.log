@@ -1,0 +1,37 @@
+MISMATCH 1 of A4:S2a (REC 9): go_successors=1 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=1
+  STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  EVENT MSG PRQ s2 s1 1 1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  GO [0] OUT 1
+  GO [0]   MSG PRS s1 s2 1 false 1 0 nil
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  C  [0] OUT 1
+  C  [0]   MSG PRS s1 s2 1 true 1 0 nil
+MISMATCH 2 of A4:S2a (REC 11): go_successors=1 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=1
+  STATE me=1 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v2 success=0 responses=0 bits=000 session=1 initial=s:v2 timer=true
+  EVENT MSG PRQ s2 s2 1 1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=1 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v2 success=0 responses=0 bits=000 session=1 initial=s:v2 timer=true
+  GO [0] OUT 1
+  GO [0]   MSG PRS s2 s2 1 false 1 0 nil
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=1 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v2 success=0 responses=0 bits=000 session=1 initial=s:v2 timer=true
+  C  [0] OUT 1
+  C  [0]   MSG PRS s2 s2 1 true 1 0 nil
+MISMATCH 3 of A4:S2a (REC 13): go_successors=1 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=1
+  STATE me=2 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true
+  EVENT MSG PRQ s2 s3 1 1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=2 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true
+  GO [0] OUT 1
+  GO [0]   MSG PRS s3 s2 1 false 1 0 nil
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=2 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true
+  C  [0] OUT 1
+  C  [0]   MSG PRS s3 s2 1 true 1 0 nil
+COMPARE label=A4:S2a records=1484 input_lines_equal=1484 c_status_ok=1484 set_equal=1260 ordered_equal=1260 multiset_equal=1260 nil_flag_equal=1484 mismatching_records=224
+COMPARE_DIRECTIONS label=A4:S2a go_successors_missing_in_c=224 (in 224 records) c_successors_missing_in_go=224 (in 224 records)
+COMPARE_TOTALS label=A4:S2a go_successors=1536 c_successors=1536 go_two_successor_records=52 c_two_successor_records=52
+COMPARE_MISMATCH_KINDS label=A4:S2a status_not_ok=0 successor_count_differs=0 same_count_node_state_differs=0 same_count_same_node_states_outbox_differs=224 first_ids=9,11,13,14,16,18,20,36,43,46

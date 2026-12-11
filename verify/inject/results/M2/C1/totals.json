@@ -1,0 +1,57 @@
+{
+  "sets": {
+    "retained": {
+      "cases": 1027,
+      "steps": 21248,
+      "go_lines": 500999,
+      "c_lines": 500999,
+      "compared_lines": 500999,
+      "events": [
+        8804,
+        4986,
+        1010,
+        4630,
+        739,
+        1079
+      ],
+      "branches": [
+        0,
+        0
+      ],
+      "go_s": 0.66,
+      "c_s": 0.77,
+      "compare_s": 0.24,
+      "c_processes": 1
+    },
+    "random": {
+      "cases": 4096,
+      "steps": 96287,
+      "go_lines": 3199481,
+      "c_lines": 3199481,
+      "compared_lines": 3199481,
+      "events": [
+        30321,
+        11950,
+        12187,
+        17911,
+        11475,
+        12443
+      ],
+      "branches": [
+        0,
+        0
+      ],
+      "go_s": 2.21,
+      "c_s": 4.01,
+      "compare_s": 1.46,
+      "c_processes": 1
+    }
+  },
+  "by_result": {
+    "match": 5123
+  },
+  "go_hit": {
+    "retained": true,
+    "random": true
+  }
+}

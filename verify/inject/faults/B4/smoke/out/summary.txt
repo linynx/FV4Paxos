@@ -1,0 +1,17 @@
+date: 2026-12-10T22:01:02Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+fixture: tests/scenarios.txt sha256=bffea794b031d45f
+go test results: BASE=--- PASS: TestPaxosTranslationTrace (0.00s) ok  	coms4113/hw5/pkg/paxos	0.070s  B4=--- PASS: TestPaxosTranslationTrace (0.00s) ok  	coms4113/hw5/pkg/paxos	0.103s 
+BASE: go_lines=642 c_lines=642 go_vs_c=IDENTICAL sanitizer=CLEAN
+B4: go_lines=642 c_lines=642 go_vs_c=IDENTICAL sanitizer=CLEAN
+go BASE vs go B4: IDENTICAL
+c BASE vs c B4: IDENTICAL
+B4 C traced build (all six cases): rc=0 c_marker_hits=0
+B4 Go run (all six cases): go_marker=NOT_FIRED
+  case bfs1: goB4_vs_cB4 IDENTICAL goB4_vs_goBASE IDENTICAL c_marker_hits=0 go_marker=NOT_FIRED
+  case basic2: goB4_vs_cB4 IDENTICAL goB4_vs_goBASE IDENTICAL c_marker_hits=0 go_marker=NOT_FIRED
+  case retries: goB4_vs_cB4 IDENTICAL goB4_vs_goBASE IDENTICAL c_marker_hits=0 go_marker=NOT_FIRED
+  case single: goB4_vs_cB4 IDENTICAL goB4_vs_goBASE IDENTICAL c_marker_hits=0 go_marker=NOT_FIRED
+  case even: goB4_vs_cB4 IDENTICAL goB4_vs_goBASE IDENTICAL c_marker_hits=0 go_marker=NOT_FIRED
+  case adopt: goB4_vs_cB4 IDENTICAL goB4_vs_goBASE IDENTICAL c_marker_hits=0 go_marker=NOT_FIRED

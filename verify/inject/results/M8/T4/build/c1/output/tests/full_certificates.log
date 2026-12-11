@@ -1,0 +1,2 @@
+$ ./session full_certificates
+{"exit": -9, "stop": "time limit", "wall_s": 2.031, "sampled_group_peak_kb": 333280}

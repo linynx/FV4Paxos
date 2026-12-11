@@ -1,0 +1,2 @@
+advance to Accept on the third reply with 3 queued requests
+Assertion failed: (proposer(&net, S1)->phase == PAXOS_PHASE_PROPOSE), function reordered_duplicate, file progress.c, line 171.

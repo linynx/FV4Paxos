@@ -1,0 +1,29 @@
+trigger_timer status=0 count=1
+input responses ptr  : 0x602000000930 (still referenced by the input state)
+input ptr before call: 0x602000000930
+successor responses  : 0x602000000950
+freeing the predecessor state...
+=================================================================
+==48267==ERROR: AddressSanitizer: attempting double-free on 0x602000000930 in thread T0:
+    #0 0x00010150d368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000100ae7650 in paxos_server_free paxos.c:141
+    #2 0x000100ae50b4 in main t01_timer_frees_input.c:42
+    #3 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+0x602000000930 is located 0 bytes inside of 3-byte region [0x602000000930,0x602000000933)
+freed by thread T0 here:
+    #0 0x00010150d368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000100ae8c18 in paxos_start_propose paxos.c:251
+    #2 0x000100aea5b4 in paxos_trigger_timer paxos.c:311
+    #3 0x000100ae4d8c in main t01_timer_frees_input.c:29
+    #4 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+    #0 0x00010150d560 in calloc+0x80 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x000100ae6b0c in new_responses paxos.c:71
+    #2 0x000100ae632c in paxos_new_server paxos.c:81
+    #3 0x000100ae4c5c in main t01_timer_frees_input.c:24
+    #4 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+SUMMARY: AddressSanitizer: double-free paxos.c:141 in paxos_server_free
+==48267==ABORTING

@@ -32,7 +32,7 @@ these scenarios. The pilot numbers come from throwaway code
 (`reference/zz_pilot4_test.go` and a sibling); reproduce them or explain any
 difference.
 
-## Resource rules (mandatory)
+## Resources for explicit-state search
 
 On 2026-11-25 uncapped parallel solver runs crashed this machine.
 
@@ -50,4 +50,4 @@ On 2026-11-25 uncapped parallel solver runs crashed this machine.
 - A run killed by the cap or the time limit is reported as "did not finish"
   with the states reached. Do not raise the cap, and do not retry with a larger
   one.
-- CBMC is started only through `verify/tools/cbmc_capped`.
+- SPIN and CBMC use separate caps through the same wrapper. See the [method limits](README.md#reproduction-rules).

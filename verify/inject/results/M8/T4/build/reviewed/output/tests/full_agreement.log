@@ -1,0 +1,2 @@
+$ ./session full_agreement
+{"exit": -9, "stop": "time limit", "wall_s": 2.023, "sampled_group_peak_kb": 321024}

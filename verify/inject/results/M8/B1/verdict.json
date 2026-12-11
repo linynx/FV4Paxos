@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "B1",
+  "reviewer": "claude",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H1 (Q5b, Q5a): after a duplicated positive AcceptResponse from s2, B1 broadcast Decide(v1) at ballot 1 with one distinct acceptor and s2 learned unchosen v1 (Q5b=1, Q5a=1). C1 stayed in Accept and emitted no Decide. The C1 continuation completed with Q5b=0 and Q5a=0.",
+  "detections": 5,
+  "population": 15,
+  "wall_s": 79.71,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "H1–H4 and H6 are attributable. Ten hypotheses are BASELINE. All nine numbered reviewer confirmations reproduced, as did the H12 retry side effect. All original tests built on both source trees without API adaptation. The original C1 replays of H1, H3, and H4 stopped at an absent Decide. Separate guarded continuations complete on C1 with zero monitored violations and preserve B1's verdicts. wall_s sums the final paired build and run stages, including the continuations."
+}

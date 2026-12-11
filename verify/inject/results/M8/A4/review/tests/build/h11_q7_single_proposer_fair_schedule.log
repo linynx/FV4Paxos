@@ -1,0 +1,13 @@
+H11: single proposer, fair schedule, competitor history gap=20
+  state after competitor history (s2 now silent):
+    s1: n_p=0 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=v1
+    s2: n_p=20 n_a=0 v_a=nil agreed=nil | proposer n=20 phase=propose sess=20 value=v2 succ=1 resp=1 init=v2
+    s3: n_p=20 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    pool: 0 messages
+  state end:
+    s1: n_p=20 n_a=20 v_a=v1 agreed=v1 | proposer n=20 phase=decide sess=20 value=v1 succ=0 resp=0 init=v1
+    s2: n_p=20 n_a=20 v_a=v1 agreed=v1 | proposer n=20 phase=propose sess=20 value=v2 succ=1 resp=1 init=v2
+    s3: n_p=20 n_a=20 v_a=v1 agreed=v1 | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    pool: 0 messages
+  timeouts of s1 needed: 20 (others' n_p was 20, s1's own n_p was 0)
+RESULT H11: Q7 held under this fair schedule (learned=3/3)

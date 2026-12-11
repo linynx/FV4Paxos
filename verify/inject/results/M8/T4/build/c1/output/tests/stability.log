@@ -1,0 +1,3 @@
+$ ./safety stability
+s1 retried and submitted v2; ballot 2 chose v1; late duplicate left every learner at v1
+{"exit": 0, "stop": "", "wall_s": 0.024, "sampled_group_peak_kb": 352}

@@ -1,0 +1,3 @@
+EQUIV_SCN name=S1a mode=full finished=true states=25952 edges=127018 expanded=25952 frontier=0 max_depth=17 max_pending=6 terminal=32 deliveries=90913 duplicates=3798 drops=28944 timer_events=1 two_successor_handler_events=3362 distinct_local=433 local_two_successors=36 local_TIMER=1 local_PRQ=38 local_PRS=253 local_ARQ=28 local_ARS=98 local_DRQ=15 node_states=59 messages=28 seconds=1.4 maxrss_mb=88
+PASS
+run_capped: finished wall=1.6s peak_rss=0.09GB cap=8GB limit=900s

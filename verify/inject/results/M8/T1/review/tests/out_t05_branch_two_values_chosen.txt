@@ -1,0 +1,73 @@
+--- ballot 1 by s1
+  step: timer s1
+    + Prepare(s1->s1 sess=1 n=1)
+    + Prepare(s1->s2 sess=1 n=1)
+    + Prepare(s1->s3 sess=1 n=1)
+  step: deliver Prepare(s1->s1 sess=1 n=1)
+    + PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s2 sess=1 n=1)
+    + PrepareResp(s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+    + Accept(s1->s1 sess=1 n=1 v=v1)
+    + Accept(s1->s2 sess=1 n=1 v=v1)
+    + Accept(s1->s3 sess=1 n=1 v=v1)
+  step: deliver Accept(s1->s1 sess=1 n=1 v=v1)
+    + AcceptResp(s1->s1 sess=1 ok=1 n_p=1)
+  step: deliver Accept(s1->s2 sess=1 n=1 v=v1)
+    + AcceptResp(s2->s1 sess=1 ok=1 n_p=1)
+v1 chosen after ballot 1: 1
+  step: deliver AcceptResp(s1->s1 sess=1 ok=1 n_p=1)
+  step: deliver AcceptResp(s2->s1 sess=1 ok=1 n_p=1)
+    + Decide(s1->s1 sess=1 v=v1)
+  [Q5b] s1 broadcasts Decide(v1) in round n=1; acceptors that accepted (1,v1): 2 of 3
+    + Decide(s1->s2 sess=1 v=v1)
+    + Decide(s1->s3 sess=1 v=v1)
+  step: deliver Decide(s1->s1 sess=1 v=v1)
+  [Q5a] s1 learns v1; chosen already: yes
+--- ballot 2 by s2
+  step: timer s2
+    + Prepare(s2->s1 sess=1 n=2)
+    + Prepare(s2->s2 sess=1 n=2)
+    + Prepare(s2->s3 sess=1 n=2)
+  step: deliver Prepare(s2->s3 sess=1 n=2)
+    + PrepareResp(s3->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s2->s1 sess=1 n=2)
+    + PrepareResp(s1->s2 sess=1 ok=1 n_p=1 n_a=1 v_a=v1)
+  step: deliver(dup) PrepareResp(s3->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+--- branch A (explored first, then abandoned)
+  step: deliver PrepareResp(s1->s2 sess=1 ok=1 n_p=1 n_a=1 v_a=v1)
+    + Accept(s2->s1 sess=1 n=2 v=v1)
+    + Accept(s2->s2 sess=1 n=2 v=v1)
+    + Accept(s2->s3 sess=1 n=2 v=v1)
+branch A: s2 proposes value v1 in ballot 2 (adopted from s1)
+--- branch B (from the same stored G)
+  step: deliver PrepareResp(s3->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+    + Accept(s2->s1 sess=1 n=2 v=v2)
+    + Accept(s2->s2 sess=1 n=2 v=v2)
+    + Accept(s2->s3 sess=1 n=2 v=v2)
+branch B: s2 proposes value v2 in ballot 2
+  step: deliver Accept(s2->s3 sess=1 n=2 v=v2)
+    + AcceptResp(s3->s2 sess=1 ok=1 n_p=2)
+  step: deliver Accept(s2->s2 sess=1 n=2 v=v2)
+    + AcceptResp(s2->s2 sess=1 ok=1 n_p=1)
+[Q2a] chosen values now: v1=1 v2=1
+  VIOLATION Q2a: two different values chosen
+  step: deliver AcceptResp(s3->s2 sess=1 ok=1 n_p=2)
+  step: deliver AcceptResp(s2->s2 sess=1 ok=1 n_p=1)
+    + Decide(s2->s1 sess=1 v=v2)
+  [Q5b] s2 broadcasts Decide(v2) in round n=2; acceptors that accepted (2,v2): 2 of 3
+    + Decide(s2->s2 sess=1 v=v2)
+    + Decide(s2->s3 sess=1 v=v2)
+  step: deliver Decide(s2->s3 sess=1 v=v2)
+  [Q5a] s3 learns v2; chosen already: yes
+  [Q2b] s1 agreed v1 but s3 agreed v2
+  VIOLATION Q2b: nodes hold different agreed_value
+  step: deliver Decide(s2->s1 sess=1 v=v2)
+  [Q5a] s1 learns v2; chosen already: yes
+  [Q4] s1 agreed_value changed v1 -> v2
+  VIOLATION Q4: agreed_value changed
+  s1: n_p=2 n_a=1 v_a=v2 agreed=v2 | prop n=1 phase=decide val=v1 succ=0 resp=0 sess=1 init=v1
+  s2: n_p=2 n_a=2 v_a=v2 agreed=nil | prop n=2 phase=decide val=v2 succ=0 resp=0 sess=1 init=v2
+  s3: n_p=2 n_a=2 v_a=v2 agreed=v2 | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=nil
+RESULT: 3 property violations in branch B

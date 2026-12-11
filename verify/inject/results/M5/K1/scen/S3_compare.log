@@ -1,0 +1,4 @@
+COMPARE label=K1:S3 records=99 input_lines_equal=99 c_status_ok=99 set_equal=99 ordered_equal=99 multiset_equal=99 nil_flag_equal=99 mismatching_records=0
+COMPARE_DIRECTIONS label=K1:S3 go_successors_missing_in_c=0 (in 0 records) c_successors_missing_in_go=0 (in 0 records)
+COMPARE_TOTALS label=K1:S3 go_successors=115 c_successors=115 go_two_successor_records=16 c_two_successor_records=16
+COMPARE_MISMATCH_KINDS label=K1:S3 status_not_ok=0 successor_count_differs=0 same_count_node_state_differs=0 same_count_same_node_states_outbox_differs=0 first_ids=

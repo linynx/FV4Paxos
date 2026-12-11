@@ -1,0 +1,40 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A3/build/c1/t_nil_sole_proposer' 1000
+  timer s1
+      send Prepare s1->s1 n=1 sess=1
+      send Prepare s1->s2 n=1 sess=1
+      send Prepare s1->s3 n=1 sess=1
+  deliver Prepare s1->s1 n=1 sess=1
+      send Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s2 n=1 sess=1
+      send Promise s2->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s3 n=1 sess=1
+      send Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s2->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+      (handler returned 2 successors, picked #0)
+      send Accept s1->s1 n=1 v=v1 sess=1
+      send Accept s1->s2 n=1 v=v1 sess=1
+      send Accept s1->s3 n=1 v=v1 sess=1
+  deliver Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Accept s1->s1 n=1 v=v1 sess=1
+      send Accepted s1->s1 ok=1 n_p=1 sess=1
+  deliver Accept s1->s2 n=1 v=v1 sess=1
+      send Accepted s2->s1 ok=1 n_p=1 sess=1
+  drop Accept s1->s3 n=1 v=v1 sess=1
+  deliver Accepted s1->s1 ok=1 n_p=1 sess=1
+  drop Accepted s2->s1 ok=1 n_p=1 sess=1
+    s1: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=1 phase=accept sess=1 value=v1 init=v1 succ=1 resp=1
+    s2: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=0 phase=none sess=0 value=nil init=nil succ=0 resp=0
+    s3: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sess=0 value=nil init=nil succ=0 resp=0
+    pool (0):
+  ok   : v1 is chosen (accepted by s1 and s2), nobody has learned, no message pending
+    s1: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=1 phase=accept sess=1 value=v1 init=v1 succ=1 resp=1
+    s2: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=0 phase=none sess=0 value=nil init=nil succ=0 resp=0
+    s3: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sess=0 value=nil init=nil succ=0 resp=0
+    pool (0):
+  ok   : every timeout of s2/s3 returns the unchanged node and sends nothing
+  ok   : after 1000 timeouts each of s3 and s2, no node has learned the chosen v1 [confirmed]
+  ok   : control: a single timeout of s1 makes every node learn v1
+  ok   : no safety violation recorded (none)
+RESULT: a valueless node never drives a chosen value to the learners (Q7)
+exit=0 wall=0.11s peak_rss_mib=0.0 

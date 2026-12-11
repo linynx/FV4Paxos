@@ -1,0 +1,6 @@
+command [./reviewed/h14_equals_hash]
+  server_equals(agreed nil/session 0 vs agreed v2/session 7) = 1; hash equal = 0
+  message_equals(PrepareResp n_p=3 vs n_p=4) = 1; hash equal = 0
+RESULT: confirmed (equality is coarser than the property-relevant state; equal messages hash differently)
+wall_s=0.077 sampled_group_rss_bytes=32768 child_maxrss_bytes=17776640
+exit=0

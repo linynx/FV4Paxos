@@ -1,0 +1,233 @@
+{
+  "wall_s": 10.677,
+  "runs": {
+    "reviewed/output/tests/build-safety.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.173,
+      "sampled_group_peak_kb": 59088
+    },
+    "reviewed/output/tests/ownership.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.1,
+      "sampled_group_peak_kb": 32
+    },
+    "reviewed/output/tests/collision.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.024,
+      "sampled_group_peak_kb": 176
+    },
+    "reviewed/output/tests/stability.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.027,
+      "sampled_group_peak_kb": 32
+    },
+    "reviewed/output/tests/validity.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.028,
+      "sampled_group_peak_kb": 176
+    },
+    "reviewed/output/tests/certificates.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.027,
+      "sampled_group_peak_kb": 32
+    },
+    "reviewed/output/tests/build-progress.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.173,
+      "sampled_group_peak_kb": 59552
+    },
+    "reviewed/output/tests/idle_timer.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.102,
+      "sampled_group_peak_kb": 224
+    },
+    "reviewed/output/tests/stale_votes.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.028,
+      "sampled_group_peak_kb": 32
+    },
+    "reviewed/output/tests/majority_only.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.023,
+      "sampled_group_peak_kb": 304
+    },
+    "reviewed/output/tests/fast_timer.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.023,
+      "sampled_group_peak_kb": 32
+    },
+    "reviewed/output/tests/competitors.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.024,
+      "sampled_group_peak_kb": 400
+    },
+    "reviewed/output/tests/build-session.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.175,
+      "sampled_group_peak_kb": 59584
+    },
+    "reviewed/output/tests/prefix.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.099,
+      "sampled_group_peak_kb": 304
+    },
+    "reviewed/output/tests/full_agreement.log": {
+      "exit": -9,
+      "stop": "time limit",
+      "wall_s": 2.023,
+      "sampled_group_peak_kb": 321024
+    },
+    "reviewed/output/tests/full_certificates.log": {
+      "exit": -9,
+      "stop": "time limit",
+      "wall_s": 2.008,
+      "sampled_group_peak_kb": 321248
+    },
+    "reviewed/output/tests/build-progress_oracle.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.175,
+      "sampled_group_peak_kb": 57104
+    },
+    "reviewed/output/tests/h7_progress.log": {
+      "exit": -6,
+      "stop": "",
+      "wall_s": 0.076,
+      "sampled_group_peak_kb": 32
+    },
+    "reviewed/output/tests/h10_progress.log": {
+      "exit": -6,
+      "stop": "",
+      "wall_s": 0.027,
+      "sampled_group_peak_kb": 32
+    },
+    "c1/output/tests/build-safety.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.17,
+      "sampled_group_peak_kb": 58416
+    },
+    "c1/output/tests/ownership.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.073,
+      "sampled_group_peak_kb": 32
+    },
+    "c1/output/tests/collision.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.026,
+      "sampled_group_peak_kb": 32
+    },
+    "c1/output/tests/stability.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.024,
+      "sampled_group_peak_kb": 352
+    },
+    "c1/output/tests/validity.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.027,
+      "sampled_group_peak_kb": 464
+    },
+    "c1/output/tests/certificates.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.028,
+      "sampled_group_peak_kb": 256
+    },
+    "c1/output/tests/build-progress.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.169,
+      "sampled_group_peak_kb": 57712
+    },
+    "c1/output/tests/idle_timer.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.099,
+      "sampled_group_peak_kb": 12368
+    },
+    "c1/output/tests/stale_votes.log": {
+      "exit": -6,
+      "stop": "",
+      "wall_s": 0.027,
+      "sampled_group_peak_kb": 32
+    },
+    "c1/output/tests/majority_only.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.027,
+      "sampled_group_peak_kb": 304
+    },
+    "c1/output/tests/fast_timer.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.028,
+      "sampled_group_peak_kb": 32
+    },
+    "c1/output/tests/competitors.log": {
+      "exit": -6,
+      "stop": "",
+      "wall_s": 0.025,
+      "sampled_group_peak_kb": 224
+    },
+    "c1/output/tests/build-session.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.192,
+      "sampled_group_peak_kb": 58384
+    },
+    "c1/output/tests/prefix.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.074,
+      "sampled_group_peak_kb": 32
+    },
+    "c1/output/tests/full_agreement.log": {
+      "exit": -9,
+      "stop": "time limit",
+      "wall_s": 2.024,
+      "sampled_group_peak_kb": 330064
+    },
+    "c1/output/tests/full_certificates.log": {
+      "exit": -9,
+      "stop": "time limit",
+      "wall_s": 2.031,
+      "sampled_group_peak_kb": 333280
+    },
+    "c1/output/tests/build-progress_oracle.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.176,
+      "sampled_group_peak_kb": 56432
+    },
+    "c1/output/tests/h7_progress.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.076,
+      "sampled_group_peak_kb": 32
+    },
+    "c1/output/tests/h10_progress.log": {
+      "exit": 0,
+      "stop": "",
+      "wall_s": 0.027,
+      "sampled_group_peak_kb": 256
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "method": "M7",
+  "variant": "X1",
+  "outcome": "MISS",
+  "activated": true,
+  "activation_detail": "The X1 Go marker fired in S0, S1c and S3. S0 model and Go local transitions show fresh positive replies from s2 to s1 in session 1 raising the count from one to two and advancing both quorum checks, from propose to accept and from accept to decide.",
+  "evidence_kind": "none",
+  "evidence": "S0 conformance matched 883 states, 2,842 edges and 211 local transition records, including both quorum advances. R51 reported zero errors in all six scenarios. R52 D+Q+W held with two retries, 617 stored states and 16,231 transitions.",
+  "detections": 0,
+  "population": 7,
+  "wall_s": 14.9,
+  "peak_mb": 931.84,
+  "dnf_runs": [],
+  "notes": "X1 is an equivalent control. S0, S1c and S3 conformance matched the marker-verified X1 Go exports. The population counts deciding property runs. Wall time sums the ten completed capped pan runs, including conformance, and excludes lock waits, compilation and Go exports. Peak is approximate sampled RSS in MiB. One setup attempt was discarded after the sandbox denied watchdog process inspection and was repeated with the cap unchanged. The weaker goal and trail replay were not run because D+Q+W held and no trail was generated."
+}

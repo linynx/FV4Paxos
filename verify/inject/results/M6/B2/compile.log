@@ -1,0 +1,5 @@
+# cwd: /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/go_original
+# env: 
+# cmd: go test -vet=off -overlay /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/B2/overlay_search.json ./pkg/paxos -run ^$ -count=1
+ok  	coms4113/hw5/pkg/paxos	0.093s [no tests to run]
+exit=0

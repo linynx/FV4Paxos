@@ -1,0 +1,15 @@
+all: go_rc=1 gobase_rc=0 go_lines=397 c_lines=397 c3go_vs_c3c=IDENTICAL c3c_rc=1 c3c_stderr_bytes=36 go_marker=fired c_hits=1 hits_build_same_trace=IDENTICAL gobase_vs_c3go=DIFFER(first:332) cbase_vs_gobase=IDENTICAL cbase_rc=0 cbase_stderr_bytes=0
+  leaks(all, no sanitizer): rc=0 Process 2584: 0 leaks for 0 total leaked bytes.
+adopt: go_rc=0 gobase_rc=0 go_lines=101 c_lines=101 c3go_vs_c3c=IDENTICAL c3c_rc=0 c3c_stderr_bytes=0 go_marker=none c_hits=0 hits_build_same_trace=IDENTICAL gobase_vs_c3go=IDENTICAL cbase_vs_gobase=IDENTICAL cbase_rc=0 cbase_stderr_bytes=0
+  leaks(adopt, no sanitizer): rc=0 Process 2769: 0 leaks for 0 total leaked bytes.
+basic2: go_rc=0 gobase_rc=0 go_lines=163 c_lines=163 c3go_vs_c3c=IDENTICAL c3c_rc=0 c3c_stderr_bytes=0 go_marker=none c_hits=0 hits_build_same_trace=IDENTICAL gobase_vs_c3go=IDENTICAL cbase_vs_gobase=IDENTICAL cbase_rc=0 cbase_stderr_bytes=0
+  leaks(basic2, no sanitizer): rc=0 Process 2951: 0 leaks for 0 total leaked bytes.
+bfs1: go_rc=0 gobase_rc=0 go_lines=122 c_lines=122 c3go_vs_c3c=IDENTICAL c3c_rc=0 c3c_stderr_bytes=0 go_marker=none c_hits=0 hits_build_same_trace=IDENTICAL gobase_vs_c3go=IDENTICAL cbase_vs_gobase=IDENTICAL cbase_rc=0 cbase_stderr_bytes=0
+  leaks(bfs1, no sanitizer): rc=0 Process 3115: 0 leaks for 0 total leaked bytes.
+even: go_rc=0 gobase_rc=0 go_lines=67 c_lines=67 c3go_vs_c3c=IDENTICAL c3c_rc=0 c3c_stderr_bytes=0 go_marker=none c_hits=0 hits_build_same_trace=IDENTICAL gobase_vs_c3go=IDENTICAL cbase_vs_gobase=IDENTICAL cbase_rc=0 cbase_stderr_bytes=0
+  leaks(even, no sanitizer): rc=0 Process 3251: 0 leaks for 0 total leaked bytes.
+retries: go_rc=1 gobase_rc=0 go_lines=114 c_lines=114 c3go_vs_c3c=IDENTICAL c3c_rc=1 c3c_stderr_bytes=36 go_marker=fired c_hits=1 hits_build_same_trace=IDENTICAL gobase_vs_c3go=DIFFER(first:49) cbase_vs_gobase=IDENTICAL cbase_rc=0 cbase_stderr_bytes=0
+  leaks(retries, no sanitizer): rc=0 Process 3443: 0 leaks for 0 total leaked bytes.
+single: go_rc=0 gobase_rc=0 go_lines=49 c_lines=49 c3go_vs_c3c=IDENTICAL c3c_rc=0 c3c_stderr_bytes=0 go_marker=none c_hits=0 hits_build_same_trace=IDENTICAL gobase_vs_c3go=IDENTICAL cbase_vs_gobase=IDENTICAL cbase_rc=0 cbase_stderr_bytes=0
+  leaks(single, no sanitizer): rc=0 Process 3638: 0 leaks for 0 total leaked bytes.
+snapshot-unit: go_c3_rc=1 go_marker=fired go_c3_msg=translation_trace_test.go:29: restart did not reset the live reply bits go_base_rc=0 c_c3_rc=1 c_hits=1 c_c3_msg=snapshot regression: restart resets the reply bit and advances the live session c_base_rc=0

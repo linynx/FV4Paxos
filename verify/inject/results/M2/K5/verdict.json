@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "K5",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "no activation marker in this variant",
+  "evidence_kind": "trace-difference",
+  "evidence": "input retained:2 (global index 1), step 4, trace line 388: trace differs. Go: PAXOS_TRACE SUCCESSORS 2/false chosen=1 | C: PAXOS_TRACE SUCCESSORS 1/false chosen=0",
+  "detections": 2059,
+  "population": 5123,
+  "wall_s": 10.19,
+  "peak_mb": 81.9,
+  "dnf_runs": [],
+  "notes": "retained: 1027 inputs, 21248 steps, Go 520392 lines, C 522848 lines (equal to Part A's 1027/21248/520392); events deliver=8867, duplicate=5058, drop=1020, timeout=4485, propose-v1=739, propose-v2=1079; two-successor choices first=542, second=447; Go 0.55 s, C 0.76 s in 1 process(es), compare 0.25 s. random: 4096 inputs, 96287 steps, Go 3227676 lines, C 3239758 lines (equal to Part A's 4096/96287/3227676); events deliver=30459, duplicate=11952, drop=12193, timeout=17765, propose-v1=11475, propose-v2=12443; two-successor choices first=1673, second=545; Go 2.27 s, C 4.05 s in 1 process(es), compare 1.5 s. Per-input results: differ 2059, match 3064. Build 0.5 s; capped run wall 9.6 s (run_capped, 8 GB / 600 s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

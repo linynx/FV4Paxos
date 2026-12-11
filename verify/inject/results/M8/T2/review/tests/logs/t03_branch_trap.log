@@ -1,0 +1,11 @@
+  (alternative branch nodes[0]: s1 enters phase accept with 3 AcceptRequests)
+  -- round 0 after choosing the waiting successor (pool=0)
+    s1: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=1 phase=propose sid=1 value=v1 success=2 responses=2 init=v1
+    s2: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+    s3: n_p=0 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  -- round 99 after choosing the waiting successor (pool=0)
+    s1: n_p=100 n_a=0 v_a=nil agreed=nil | proposer n=100 phase=propose sid=100 value=v1 success=2 responses=2 init=v1
+    s2: n_p=100 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+    s3: n_p=0 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+rounds=100, two-successor choice points=100 (nodes[1] taken each time), only s1->s3 ProposeRequests dropped, only s1 timed out, timer fired only with an empty pool
+VERDICT H3: confirmed - no node learns although every message among the majority {s1,s2} is delivered

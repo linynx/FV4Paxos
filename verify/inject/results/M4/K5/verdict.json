@@ -1,0 +1,15 @@
+{
+  "method": "M4",
+  "variant": "K5",
+  "activated": null,
+  "detections": 4,
+  "population": 15,
+  "dnf_runs": [],
+  "peak_mb": 456,
+  "outcome": "DET",
+  "activation_detail": "M4 has no execution, so no marker can fire (EXPECTATIONS.md section 4); the variant has no C activation marker",
+  "evidence_kind": "contract-clause",
+  "evidence": "r24_mayfail (R24, allocation mayfail): 1 of 1879 properties failed: [main.assertion.13] line 160 R24 counted reply: successor count is advance + keep. Counterexample for main.assertion.13: pre-state and input: me=0, preparing=FALSE, sender=2, ok=FALSE, reply_n_a=9223372036854761472, n_p=0, n_a=0, proposer.n=-9223372036854775808, proposer.phase=PAXOS_PHASE_ACCEPT, proposer.n_a_max=0, proposer.success_count=9223372036854775807, proposer.response_count=0, proposer.session_id=-1153484454614794241, bits[0]=TRUE, bits[1]=FALSE, bits[2]=FALSE, msg.kind=PAXOS_ACCEPT_RESPONSE, msg.from=\"s3\", msg.to=\"s3\", msg.session_id=-1153484454614794241, msg.ok=FALSE, msg.n_p=0, v_a=nil, agreed_value=nil, proposer.value=\"v2\", proposer.initial_value=nil; handler status PAXOS_OK; violated: R24 counted reply: successor count is advance + keep (file verify/cbmc/r24_reply.c function main line 160; out.count == (size_t)advance + (size_t)keep)",
+  "wall_s": 48.0,
+  "notes": "CBMC 6.11.0 (cbmc-6.11.0). Runs (verdict, wall, peak RSS): r21_mayfail PASS 0.7s 48MB; r21_nofail PASS 0.5s 35MB; r23a_mayfail PASS 0.8s 50MB; r23a_nofail PASS 0.7s 39MB; r23b_mayfail PASS 0.7s 42MB; r23b_nofail PASS 0.6s 36MB; r24_mayfail FAIL 5.1s 451MB; r24_nofail FAIL 3.2s 361MB; r24inv_mayfail FAIL 5.0s 456MB; r24inv_nofail FAIL 3.1s 361MB; r25start_mayfail PASS 1.4s 115MB; r25start_nofail PASS 0.6s 40MB; r25trigger_mayfail PASS 1.8s 128MB; r25trigger_nofail PASS 0.9s 57MB; r22_sliced_k1 PASS 2.1s 109MB. Baseline for 'passes on BASE': verify/inject/results/M4/BASE/runs.json. CBMC time 43.6 s in 15 main runs, 4 trace reruns, 0 probes; driver elapsed 48.0 s (includes waiting for the machine-wide heavy-run lock)."
+}

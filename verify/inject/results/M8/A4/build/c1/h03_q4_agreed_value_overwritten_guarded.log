@@ -1,0 +1,33 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A4/build/c1/h03_q4_agreed_value_overwritten_guarded'
+H3: decision stability
+  [1] timer s1
+  [2] timer s2
+  [3] deliver PREPARE(n=1) s1->s1 sess=1
+  [4] deliver PREPARE(n=1) s1->s2 sess=1
+  [5] deliver PREPARE(n=1) s2->s2 sess=1
+  [6] deliver PREPARE(n=1) s2->s3 sess=1
+  [7] deliver PROMISE(ok=1 n_p=0 n_a=0 v_a=nil) s1->s1 sess=1
+  [8] deliver PROMISE(ok=1 n_p=0 n_a=0 v_a=nil) s2->s1 sess=1
+    handler offered 2 successors; picking #0 (advance)
+  [9] deliver PROMISE(ok=0 n_p=1 n_a=0 v_a=nil) s2->s2 sess=1
+  [10] deliver PROMISE(ok=1 n_p=0 n_a=0 v_a=nil) s3->s2 sess=1
+  [11] deliver ACCEPT(n=1, v1) s1->s1 sess=1
+    s1 accepted (n=1, v1)
+  [12] deliver ACCEPT(n=1, v1) s1->s2 sess=1
+    s2 accepted (n=1, v1)
+  absent ACCEPT s2->s2 session=-1
+  absent ACCEPT s2->s3 session=-1
+  [13] deliver ACCEPTED(ok=1 n_p=1) s1->s1 sess=1
+  [14] deliver ACCEPTED(ok=1 n_p=1) s2->s1 sess=1
+    handler offered 2 successors; picking #0 (advance)
+    s1 emits DECIDE(v1) for round n=1
+  absent ACCEPTED s2->s2 session=-1
+  absent ACCEPTED s3->s2 session=-1
+  absent DECIDE s2->s3 session=-1
+  s3 agreed=nil
+  [15] deliver DECIDE(v1) s1->s3 sess=1
+    s3 learns v1
+  s3 agreed=v1
+RESULT H3: Q4 held
+
+exit=0 wall_s=0.065

@@ -1,0 +1,87 @@
+== environment (report run)
+date: 2026-11-26T04:24:04Z
+host: Darwin 27.2.0 arm64, 16 cpus, 64 GB
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+commit: 06596fb9cdf0b0f6ec3e90125321fb6956b7719b (yuxuan/part-c-verify)
+frozen directories: clean against the commit
+sha256 93ff4b5aa0c992d9d1480e1c929b7becc8e06ac01d57feee526d3c8331d17e8c  go_original/pkg/paxos/server.go
+sha256 5aa2ed03c276511a94ea5ba6be4296d0fe1b712ad8cb635195f7a7dbfc952348  go_original/pkg/paxos/message.go
+sha256 959b53725257cf68bac9920e5f118a272323949862cff812758122d893afc2b2  go_original/pkg/base/state.go
+sha256 52a3754dd98d1127a6df75a9008e1c59de77c15a4f1472fcbaae203f96a9bcd1  c1/paxos.c
+sha256 cdb8a8e8bd85ebe58379f80d3b18cf28a91807b00a1daf0c8eb128d3ef42a445  c1/paxos.h
+sha256 8e8b9d35d53ecedd607a7f064bcaae39cb992553aaa4edf378682b0541ce741d  c1/hash.c
+
+== table (new = local transitions not in any scenario above it)
+| Scenario | States | Edges | Distinct local transitions | New | Set-equal | Ordered-equal | Mismatches | Search time (s) | Peak RSS (MB) | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S0 | 883 | 2842 | 211 | 211 | 211 | 211 | 0 | 0.0 | 13 | yes |
+| S1a | 24676 | 121270 | 385 | 174 | 385 | 385 | 0 | 1.3 | 82 | yes |
+| S1c | 847 | 2746 | 176 | 176 | 176 | 176 | 0 | 0.0 | 14 | yes |
+| S2a | 152462 | 796736 | 1484 | 1224 | 1484 | 1484 | 0 | 12.0 | 511 | yes |
+| S3 | 23 | 33 | 19 | 0 | 19 | 19 | 0 | 0.0 | 6 | yes |
+| S3d | 37 | 56 | 19 | 0 | 19 | 19 | 0 | 0.0 | 6 | yes |
+| S3r | 1114 | 2989 | 399 | 358 | 399 | 399 | 0 | 0.0 | 13 | yes |
+| S2b | 1625357 | 10412010 | 3440 | 2970 | 3440 | 3440 | 0 | 24.1 | 87 | yes |
+| S1b | 2305022 | 14283573 | 5593 | 4822 | 5593 | 5593 | 0 | 33.5 | 159 | yes |
+| S2c | 5149125 | 31935104 | 13384 | 8927 | 13384 | 13384 | 0 | 76.4 | 312 | yes |
+UNION_TOTAL distinct=18862 conflicts=0
+
+== handler-branch census of the union of local transitions (records per branch)
+  306 ARQ reply ok=false
+  1117 ARQ reply ok=true
+  484 ARS counted ok=false successors=1
+  972 ARS counted ok=true successors=1
+  472 ARS counted ok=true successors=2
+  24 ARS duplicate-from-same-peer
+  224 ARS phase-moved-on(phase=decide)
+  976 ARS stale-session
+  779 DRQ
+  1322 PRQ reply ok=false
+  600 PRQ reply ok=true
+  824 PRS counted ok=false successors=1
+  63 PRS counted ok=true adopts-value successors=1
+  60 PRS counted ok=true adopts-value successors=2
+  613 PRS counted ok=true no-adopt successors=1
+  432 PRS counted ok=true no-adopt successors=2
+  30 PRS duplicate-from-same-peer
+  6537 PRS phase-moved-on(phase=accept)
+  766 PRS phase-moved-on(phase=decide)
+  2217 PRS stale-session
+  44 TIMER
+  18862 TOTAL
+
+== Go statement coverage of server.go, union of: S0 S1a S1c S2a S3 S3d S3r S2b S1b S2c
+  coms4113/hw5/pkg/paxos/server.go:16:		DPrintf			66.7%
+  coms4113/hw5/pkg/paxos/server.go:63:		NewServer		100.0%
+  coms4113/hw5/pkg/paxos/server.go:79:		MessageHandler		100.0%
+  coms4113/hw5/pkg/paxos/server.go:285:		serverIndex		75.0%
+  coms4113/hw5/pkg/paxos/server.go:295:		StartPropose		94.4%
+  coms4113/hw5/pkg/paxos/server.go:328:		copy			100.0%
+  coms4113/hw5/pkg/paxos/server.go:360:		NextTimer		100.0%
+  coms4113/hw5/pkg/paxos/server.go:368:		TriggerTimer		80.0%
+  coms4113/hw5/pkg/paxos/server.go:379:		Attribute		0.0%
+  coms4113/hw5/pkg/paxos/server.go:383:		Copy			0.0%
+  coms4113/hw5/pkg/paxos/server.go:387:		Hash			100.0%
+  coms4113/hw5/pkg/paxos/server.go:391:		Equals			100.0%
+  coms4113/hw5/pkg/paxos/server.go:417:		Address			0.0%
+server.go blocks never executed (file:start,end statements count):
+  coms4113/hw5/pkg/paxos/server.go:17.15,19.3 1 0
+  coms4113/hw5/pkg/paxos/server.go:291.2,291.11 1 0
+  coms4113/hw5/pkg/paxos/server.go:296.41,298.3 1 0
+  coms4113/hw5/pkg/paxos/server.go:369.27,371.3 1 0
+  coms4113/hw5/pkg/paxos/server.go:379.47,381.2 1 0
+  coms4113/hw5/pkg/paxos/server.go:383.40,385.2 1 0
+  coms4113/hw5/pkg/paxos/server.go:417.46,419.2 1 0
+handler branches that S0 alone never reached, and the scenarios that execute them:
+  server.go:129.9,131.4 AcceptRequest-rejected: S3r S2b S1b S2c
+  server.go:166.46,169.6 adopt-accepted-value: S1c S3r S2b S1b S2c
+  server.go:205.9,208.4 duplicate-ProposeResponse: S1a
+  server.go:214.61,217.3 stale-session-ProposeResponse: S3r S1b
+  server.go:268.9,271.4 duplicate-AcceptResponse: S1a
+  server.go:277.60,280.3 stale-session-AcceptResponse: S3r S1b
+  server.go:296.41,298.3 StartPropose-nil-initial-value: NEVER
+  server.go:369.27,371.3 TriggerTimer-nil-timer: NEVER
+  server.go:291.2,291.11 serverIndex-miss: NEVER
+
+ALL CHECKS PASSED

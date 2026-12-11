@@ -1,0 +1,15 @@
+{
+  "method": "M4",
+  "variant": "A2",
+  "activated": null,
+  "detections": 2,
+  "population": 15,
+  "dnf_runs": [],
+  "peak_mb": 615,
+  "outcome": "DET",
+  "activation_detail": "M4 has no execution, so no marker can fire (EXPECTATIONS.md section 4: non-detection is MISS). Static probe (not scored): INJECT_HIT() reachable in [r21]; unreachable in [r23a, r23b, r24, r25start, r25trigger, r22_k1]",
+  "evidence_kind": "contract-clause",
+  "evidence": "r21_mayfail (R21, allocation mayfail): 2 of 1369 properties failed: [main.assertion.23] line 192 R21 reply n_a equals pre-state n_a; [main.assertion.24] line 193 R21 reply v_a equals pre-state v_a. Counterexample for main.assertion.23: pre-state and input: me=0, n_p=-8058, n_a=2, v_a=\"v1\", agreed_value=\"v1\", proposer.n=0, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=0, proposer.value=nil, proposer.success_count=0, proposer.response_count=0, proposer.session_id=0, proposer.initial_value=nil, bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE, msg.kind=PAXOS_PROPOSE_REQUEST, msg.from=\"s2\", msg.to=\"s3\", msg.session_id=0, msg.n=-8059; handler status PAXOS_OK; violated: R21 reply n_a equals pre-state n_a (file verify/cbmc/r21_prepare.c function main line 192; byte_extract_little_endian(reply->data.propose_request, 0l, const struct).n_a == pre.n_a). Other failing runs: r21_nofail [main.assertion.23, main.assertion.24]",
+  "wall_s": 38.5,
+  "notes": "CBMC 6.11.0 (cbmc-6.11.0). Runs (verdict, wall, peak RSS): r21_mayfail FAIL 0.6s 46MB; r21_nofail FAIL 0.5s 36MB; r23a_mayfail PASS 0.8s 50MB; r23a_nofail PASS 0.7s 39MB; r23b_mayfail PASS 0.7s 43MB; r23b_nofail PASS 0.6s 36MB; r24_mayfail PASS 5.8s 609MB; r24_nofail PASS 3.8s 485MB; r24inv_mayfail PASS 5.5s 615MB; r24inv_nofail PASS 3.8s 485MB; r25start_mayfail PASS 1.5s 122MB; r25start_nofail PASS 0.6s 41MB; r25trigger_mayfail PASS 1.8s 132MB; r25trigger_nofail PASS 0.9s 55MB; r22_sliced_k1 PASS 2.0s 111MB. Baseline for 'passes on BASE': verify/inject/results/M4/BASE/runs.json. CBMC time 34.1 s in 15 main runs, 1 trace reruns, 7 probes; driver elapsed 38.5 s (includes waiting for the machine-wide heavy-run lock)."
+}

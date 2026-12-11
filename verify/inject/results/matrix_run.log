@@ -1,0 +1,151 @@
+== run_matrix started 2026-12-10T23:29:30Z methods: M3 M1 M1s M2 M4 M5 M6
+HEAD a73e7e8c679149272b3d5d1d40b487bb4389d9d7; frozen dirs dirty: []
+f68fee4e9b6af4556eee49de54969015ca1a1c76321889eccdaa20aa7a4aa48f  verify/inject/EXPECTATIONS.md
+23:29:37 M3 BASE exit=0 7s :: CLEAN | two runs of BASE agree: 6 diagnostics, none new
+23:29:44 M3 N1 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:29:51 M3 A1 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:29:57 M3 A2 exit=0 6s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:30:04 M3 A3 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:30:11 M3 A4 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:30:17 M3 T1 exit=0 6s :: DET | paxos.c:151:5 [unix.Malloc] Attempt to free released memory (in paxos_server_free()) link: path-executes-changed-line; tier path-linked; pat
+23:30:25 M3 T2 exit=0 8s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:30:32 M3 T3 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:30:39 M3 T4 exit=0 6s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:30:45 M3 B1 exit=0 6s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:30:52 M3 B2 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:30:59 M3 B3 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:31:05 M3 B4 exit=0 6s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:31:13 M3 C1 exit=0 8s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:31:19 M3 C2 exit=0 6s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:31:26 M3 C3 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:31:33 M3 V1 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:31:40 M3 D1 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:31:47 M3 X1 exit=0 7s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:31:53 M3 X2 exit=0 6s :: MISS | no diagnostic absent from BASE is linked to the changed code
+23:31:55 M1 BASE exit=0 2s :: CLEAN | 
+23:31:56 M1 N1 exit=0 1s :: NOT-ACT | 
+23:31:57 M1 A1 exit=0 1s :: MISS-ACT | 
+23:31:58 M1 A2 exit=0 1s :: MISS-ACT | 
+23:31:59 M1 A3 exit=0 1s :: MISS-ACT | 
+23:32:00 M1 A4 exit=0 1s :: MISS-ACT | 
+23:33:34 M1 T1 exit=0 94s :: DET | input retained:1 (global index 0), step 0: AddressSanitizer double-free; symbolized rerun: ERROR: AddressSanitizer: attempting double-free o
+23:33:35 M1 T2 exit=0 1s :: NOT-ACT | 
+23:33:37 M1 T3 exit=0 2s :: NOT-ACT | 
+23:34:01 M1 T4 exit=0 24s :: DET | input retained:2 (global index 1), step 5: fuzz target abort (abort() in the fuzz target); failed check: schedule_inconsistent_after_step
+23:34:03 M1 B1 exit=0 2s :: DET | input retained:94 (global index 93), step 12: fuzz target abort (abort() in the fuzz target); failed check: schedule_inconsistent_after_step
+23:34:04 M1 B2 exit=0 1s :: MISS-ACT | 
+23:34:05 M1 B3 exit=0 1s :: MISS-ACT | 
+23:34:06 M1 B4 exit=0 1s :: MISS-ACT | 
+23:34:07 M1 C1 exit=0 1s :: MISS-ACT | 
+23:34:10 M1 C2 exit=0 3s :: MISS-ACT | 
+23:34:34 M1 C3 exit=0 24s :: DET | input retained:2 (global index 1), step 5: fuzz target abort (abort() in the fuzz target); failed check: schedule_inconsistent_after_step
+23:34:35 M1 V1 exit=0 1s :: MISS-ACT | 
+23:34:37 M1 D1 exit=0 2s :: MISS-ACT | 
+23:34:38 M1 X1 exit=0 1s :: CLEAN | 
+23:34:39 M1 X2 exit=0 1s :: CLEAN | 
+23:34:40 M1s BASE exit=0 1s :: CLEAN | 
+23:36:14 M1s N1 exit=0 94s :: DET | input retained:1 (global index 0), step 0: AddressSanitizer heap-use-after-free; symbolized rerun: ERROR: AddressSanitizer: heap-use-after-f
+23:36:15 M1s A1 exit=0 1s :: MISS-ACT | 
+23:36:17 M1s A2 exit=0 2s :: MISS-ACT | 
+23:36:19 M1s A3 exit=0 2s :: MISS-ACT | 
+23:36:20 M1s A4 exit=0 1s :: MISS-ACT | 
+23:37:50 M1s T1 exit=0 90s :: DET | input retained:1 (global index 0), step 0: AddressSanitizer double-free; symbolized rerun: ERROR: AddressSanitizer: attempting double-free o
+23:37:55 M1s T2 exit=0 5s :: NOT-ACT | 
+23:38:05 M1s T3 exit=0 10s :: NOT-ACT | 
+23:38:49 M1s T4 exit=0 44s :: DET | input retained:2 (global index 1), step 5: fuzz target abort (schedule_inconsistent_after_step); failed check: schedule_inconsistent_after_s
+23:38:51 M1s B1 exit=0 2s :: DET | input retained:94 (global index 93), step 12: fuzz target abort (schedule_inconsistent_after_step); failed check: schedule_inconsistent_afte
+23:38:53 M1s B2 exit=0 2s :: MISS-ACT | 
+23:38:54 M1s B3 exit=0 1s :: MISS-ACT | 
+23:38:55 M1s B4 exit=0 1s :: MISS-ACT | 
+23:38:57 M1s C1 exit=0 1s :: MISS-ACT | 
+23:38:58 M1s C2 exit=0 1s :: MISS-ACT | 
+23:39:23 M1s C3 exit=0 25s :: DET | input retained:2 (global index 1), step 5: fuzz target abort (schedule_inconsistent_after_step); failed check: schedule_inconsistent_after_s
+23:39:24 M1s V1 exit=0 1s :: MISS-ACT | 
+23:39:25 M1s D1 exit=0 1s :: MISS-ACT | 
+23:39:27 M1s X1 exit=0 2s :: CLEAN | 
+23:39:28 M1s X2 exit=0 1s :: CLEAN | 
+23:39:38 M2 BASE exit=0 10s :: CLEAN | 
+23:39:49 M2 N1 exit=0 11s :: NOT-ACT | 
+23:39:59 M2 A1 exit=0 10s :: DET | input retained:14 (global index 13), step 14, trace line 4577: trace differs. Go: PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=1 na=0 va=s:
+23:40:09 M2 A2 exit=0 10s :: DET | input retained:25 (global index 24), step 28, trace line 9359: trace differs. Go: PAXOS_TRACE MESSAGE PRS s1 s3 1 false 2 2 s:v1 hash=aa8a19
+23:40:19 M2 A3 exit=0 10s :: DET | input retained:10 (global index 9), step 6, trace line 3163: trace differs. Go: PAXOS_TRACE SUCCESSORS 1/false chosen=0 | C: PAXOS_TRACE SUC
+23:40:30 M2 A4 exit=0 11s :: DET | input retained:6 (global index 5), step 9, trace line 1696: trace differs. Go: PAXOS_TRACE MESSAGE PRS s3 s1 3 false 1 0 nil hash=1f40bb330e
+23:42:05 M2 T1 exit=0 95s :: DET | input retained:1 (global index 0), C side, step 0: sanitizer: AddressSanitizer double-free; symbolized rerun: ERROR: AddressSanitizer: attem
+23:42:16 M2 T2 exit=0 10s :: NOT-ACT | 
+23:42:26 M2 T3 exit=0 10s :: NOT-ACT | 
+23:42:59 M2 T4 exit=0 33s :: DET | input retained:2 (global index 1), step 5, trace line 407: trace differs. Go: PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=1 na=0 va=nil ag
+23:43:10 M2 B1 exit=0 11s :: DET | input retained:94 (global index 93), step 12, trace line 50408: trace differs. Go: PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil ag
+23:43:20 M2 B2 exit=0 10s :: MISS-ACT | 
+23:43:31 M2 B3 exit=0 11s :: MISS-ACT | 
+23:43:41 M2 B4 exit=0 10s :: MISS-ACT | 
+23:43:51 M2 C1 exit=0 10s :: MISS-ACT | 
+23:44:01 M2 C2 exit=0 10s :: MISS-ACT | 
+23:44:35 M2 C3 exit=0 34s :: DET | input retained:2 (global index 1), step 5, trace line 412: trace differs. Go: PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=
+23:44:50 M2 V1 exit=0 15s :: MISS-ACT | 
+23:45:08 M2 D1 exit=0 18s :: MISS-ACT | 
+23:45:19 M2 X1 exit=0 11s :: CLEAN | 
+23:45:29 M2 X2 exit=0 10s :: DET | order-only: input retained:2 (global index 1), step 4, trace line 389: the successors are the same multiset in Go and C, listed in a differe
+23:46:03 M4 BASE exit=0 34s :: CLEAN | 
+23:46:38 M4 N1 exit=0 35s :: MISS | 
+23:47:17 M4 A1 exit=0 39s :: DET | r23b_mayfail (R23b, allocation mayfail): 1 of 1458 properties failed: [main.assertion.6] line 41 R23b v_a == msg.value. Counterexample for m
+23:47:55 M4 A2 exit=0 38s :: DET | r21_mayfail (R21, allocation mayfail): 2 of 1369 properties failed: [main.assertion.23] line 192 R21 reply n_a equals pre-state n_a; [main.a
+23:48:47 M4 A3 exit=0 52s :: DET | r24_mayfail (R24, allocation mayfail): 1 of 1885 properties failed: [main.assertion.13] line 160 R24 counted reply: successor count is advan
+23:49:39 M4 A4 exit=0 52s :: DET | r21_mayfail (R21, allocation mayfail): 1 of 1357 properties failed: [main.assertion.21] line 190 R21 reply.ok == (msg.n > pre n_p). Countere
+23:50:39 M4 T1 exit=0 60s :: DET | r21_mayfail (R21, allocation mayfail): 9 of 1316 properties failed: [main.pointer_arithmetic.39] line 145 pointer arithmetic: deallocated dy
+23:51:14 M4 T2 exit=0 35s :: MISS | 
+23:52:01 M4 T3 exit=0 47s :: DET | r24_mayfail (R24, allocation mayfail): 1 of 1885 properties failed: [next_int.overflow.1] line 219 arithmetic overflow on signed + in number
+23:52:43 M4 T4 exit=0 42s :: DET | r25start_mayfail (R25 start, allocation mayfail): 1 of 1004 properties failed: [check_started.assertion.4] line 31 R25 started: counters and
+23:53:33 M4 B1 exit=0 50s :: DET | r24_mayfail (R24, allocation mayfail): 3 of 1903 properties failed: [main.assertion.11] line 155 R24 duplicate reply: one unchanged successo
+23:54:21 M4 B2 exit=0 48s :: DET | r24_mayfail (R24, allocation mayfail): 3 of 1873 properties failed: [main.assertion.16] line 171 R24 advance: n_a_max and value as after cou
+23:55:09 M4 B3 exit=0 48s :: DET | r24_mayfail (R24, allocation mayfail): 3 of 1915 properties failed: [main.assertion.16] line 171 R24 advance: n_a_max and value as after cou
+23:55:57 M4 B4 exit=0 48s :: DET | r24_mayfail (R24, allocation mayfail): 2 of 1897 properties failed: [main.assertion.6] line 146 R24 wrong phase or session: PAXOS_OK; [main.
+23:56:46 M4 C1 exit=0 49s :: DET | r24_mayfail (R24, allocation mayfail): 4 of 1897 properties failed: [main.assertion.13] line 160 R24 counted reply: successor count is advan
+23:57:24 M4 C2 exit=0 38s :: DET | r25trigger_mayfail (R25 trigger, allocation mayfail): 7 of 1206 properties failed: [check_started.assertion.1] line 27 R25 started: proposer
+23:58:06 M4 C3 exit=0 42s :: DET | r25start_mayfail (R25 start, allocation mayfail): 1 of 1004 properties failed: [check_started.assertion.4] line 31 R25 started: counters and
+23:58:47 M4 V1 exit=0 41s :: DET | r25start_mayfail (R25 start, allocation mayfail): 2 of 1070 properties failed: [main.assertion.1] line 64 R25 start: PAXOS_OK (or PAXOS_NO_M
+23:59:27 M4 D1 exit=0 40s :: DET | r25start_mayfail (R25 start, allocation mayfail): 1 of 1082 properties failed: [check_started.assertion.8] line 36 R25 started: n_p, n_a, v_
+00:00:03 M4 X1 exit=0 36s :: MISS | 
+00:00:55 M4 X2 exit=0 52s :: DET | r24_mayfail (R24, allocation mayfail): 8 of 1906 properties failed: [main.assertion.14] line 166 R24 advance: next phase; [main.assertion.15
+00:00:58 M5 BASE exit=0 3s :: CLEAN | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18862 distinct local transitions
+00:01:01 M5 N1 exit=0 3s :: NOT-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18862 distinct local transitions
+00:01:05 M5 A1 exit=0 4s :: DET | S0 REC 93: STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 ti
+00:01:08 M5 A2 exit=0 3s :: DET | S0 REC 30: STATE me=1 np=1 na=1 va=s:v1 agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=tru
+00:01:11 M5 A3 exit=0 3s :: DET | S0 REC 32: STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=2 responses=2 bits=101 session=1 initial=s:v1 t
+00:01:14 M5 A4 exit=0 3s :: DET | S0 REC 30: STATE me=1 np=1 na=1 va=s:v1 agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=tru
+00:01:19 M5 T1 exit=0 5s :: DET | S0: ==52691==ERROR: AddressSanitizer: attempting double-free on 0x6020000009b0 in thread T0: | first paxos.c frame: #1 0x00010223eb10 in pax
+00:01:22 M5 T2 exit=0 3s :: DET | S0 REC 4: STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 ti
+00:01:25 M5 T3 exit=0 3s :: NOT-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18862 distinct local transitions
+00:01:29 M5 T4 exit=0 4s :: DET | S3r REC 10: STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=1 responses=1 bits=100 session=1 initial=s:v1 
+00:03:55 M5 B1 exit=0 146s :: MISS-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18910 distinct local transitions
+00:08:38 M5 B2 exit=0 283s :: MISS-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 16914 distinct local transitions
+00:11:10 M5 B3 exit=0 152s :: NOT-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18862 distinct local transitions
+00:13:59 M5 B4 exit=0 169s :: MISS-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 21808 distinct local transitions
+00:14:06 M5 C1 exit=0 7s :: MISS-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 3309 distinct local transitions
+00:16:33 M5 C2 exit=0 147s :: MISS-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18804 distinct local transitions
+00:19:00 M5 C3 exit=0 147s :: MISS-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 20093 distinct local transitions
+00:21:26 M5 V1 exit=0 146s :: NOT-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18862 distinct local transitions
+00:24:15 M5 D1 exit=0 169s :: MISS-ACT | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 19591 distinct local transitions
+00:26:42 M5 X1 exit=0 147s :: CLEAN | none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18862 distinct local transitions
+00:26:45 M5 X2 exit=0 3s :: CLEAN | order-only difference (successor sets equal, ordered lists differ; not a detection): 1407 records in S0, S1a, S1c, S2a, S3, S3d, S3r, S2b, S
+00:34:21 M6 BASE exit=0 456s :: CLEAN | 
+00:34:21 M6 N1 exit=0 0s :: N/A | 
+00:34:21 M6 A1 exit=0 0s :: N/A | 
+00:34:21 M6 A2 exit=0 0s :: N/A | 
+00:34:21 M6 A3 exit=0 0s :: N/A | 
+00:34:21 M6 A4 exit=0 0s :: N/A | 
+00:34:21 M6 T1 exit=0 0s :: N/A | 
+00:34:22 M6 T2 exit=0 1s :: N/A | 
+00:34:22 M6 T3 exit=0 0s :: N/A | 
+00:34:22 M6 T4 exit=0 0s :: N/A | 
+00:41:54 M6 B1 exit=0 452s :: DET | S1a event 8: Q5b: s1 emitted DecideRequest("v1") sid=1, ballot 1, but chosenAt(1,"v1") is false; votes={(s3,1,"v1")}; path: timer s1; prepar
+01:04:44 M6 B2 exit=0 1370s :: DET | S2b event 12: H3: s2 emitted AcceptRequest(2,"v2") sid=1 but the highest accepted ballot among its Ok promises is 1 with another value; prom
+01:12:06 M6 B3 exit=0 442s :: NOT-ACT | 
+01:20:24 M6 B4 exit=0 498s :: DET | S3r event 14: Q5b: s1 emitted DecideRequest("v1") sid=2, ballot 2, but chosenAt(2,"v1") is false; votes={(s1,1,"v1") (s2,1,"v1")}; path: tim
+01:20:31 M6 C1 exit=0 7s :: DET | S3: goal s1+s2_learned unreachable: 0 goal states (BASE: 1 states with s1 and s2 learned); 9 dead state(s) (9 protocol configurations) whose
+01:27:48 M6 C2 exit=0 437s :: MISS-ACT | 
+01:35:18 M6 C3 exit=0 450s :: DET | S3r: 2 dead state(s) (2 protocol configurations) whose configuration is live on BASE (goal s1+s2_learned); example (S3r, progress-dead): tim
+01:42:40 M6 V1 exit=0 442s :: NOT-ACT | 
+01:51:24 M6 D1 exit=0 524s :: DET | S3r event 11: Q4: agreedValue of s1 changed from "v1" to <nil> | Q4: agreedValue of s1 is <nil> but it first learned "v1"; path: timer s1; p
+01:58:54 M6 X1 exit=0 450s :: CLEAN | 
+01:58:54 M6 X2 exit=0 0s :: N/A | 
+== run_matrix finished 2026-12-11T01:58:54Z

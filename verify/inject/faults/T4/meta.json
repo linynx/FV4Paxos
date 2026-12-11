@@ -1,0 +1,17 @@
+{
+  "id": "T4",
+  "group": "translation",
+  "c_source": "verify/inject/faults/T4/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "missing reset: paxos_start_propose keeps the old reply bitmap (responses, responses_count) instead of installing a fresh all-false one as Go does with make([]bool, len(peers)); the fresh bitmap is no longer allocated, so the NO_MEMORY path is only broadcast's; response_count and success_count are still reset to 0 and the new number, session, phase, n_a_max and value are set as before. Go is unchanged.",
+  "activation": "paxos_start_propose (timer retry, send_command, or an in-place start) gets past broadcast (status other than PAXOS_NO_MEMORY, i.e. PAXOS_OK or the PAXOS_PANIC of a failed address lookup) while at least one bit of the node's existing reply bitmap is true, i.e. a retry from the propose or accept phase after at least one reply of the current phase was counted (advance_proposer clears the bits, so a fresh node or a node in the decide phase does not activate). Marker: C INJECT_HIT() at verify/inject/faults/T4/paxos.c:262-269, a scan of the old bitmap inside #ifdef INJECT_TRACE placed where free(proposer->responses) was deleted; without -DINJECT_TRACE the scan is compiled out, so the preprocessed variant equals preprocessed c1/paxos.c minus the eight deleted lines (allocation, its NULL check, the two frees, the two installing assignments).",
+  "c_marker": true,
+  "go_marker": false,
+  "scored": true,
+  "target": [
+    "Q0",
+    "Q7"
+  ],
+  "trigger": "M2 and M5: the node right after a retry differs from Go (stale true bits in responses), so a Go/C comparison of every node field flags the timer step itself; pre-registered scenario S1b (s1 timer at most twice, at any time; only a second timer after a counted reply activates). Q7: with 3 peers and two or more stale bits at most one peer can be counted in the new round (replies of stale peers are dropped as duplicates), so the retried proposal cannot reach a majority. Not expected to be visible to sanitizers (no memory error, no leak). Measured in the smoke test (smoke/replay.sh): of the six fixed scenarios of tests/scenarios.txt only 'retries' activates it (timer step 5 at s1 after s1's own prepare reply was counted, bits=100 kept); Go and C traces first differ at that successor and the C driver stops at fixture line 15 because step 13 yields 1 successor instead of 2. The smoke test was re-run after the marker scan was put under #ifdef INJECT_TRACE and gave the same summary (smoke/out/summary.txt)."
+}

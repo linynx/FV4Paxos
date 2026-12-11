@@ -1,0 +1,3 @@
+r23b_mayfail / main.assertion.6
+  pre-state and input: me=0, n_p=0, n_a=0, v_a="v2", agreed_value="v2", proposer.n=0, proposer.phase=PAXOS_PHASE_NONE, proposer.n_a_max=0, proposer.value=nil, proposer.success_count=0, proposer.response_count=0, proposer.session_id=0, proposer.initial_value=nil, bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE, msg.kind=PAXOS_DECIDE_REQUEST, msg.from="s3", msg.to="s2", msg.session_id=0, msg.value=nil; handler status PAXOS_OK; violated: R23b v_a == msg.value (file verify/cbmc/r23b_decide.c function main line 41; return_value_same_value$1 != FALSE)
+

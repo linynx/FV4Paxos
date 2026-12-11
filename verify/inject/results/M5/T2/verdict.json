@@ -1,0 +1,15 @@
+{
+  "method": "M5",
+  "variant": "T2",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker hits per scenario (INJECT_TRACE evaluator build): S0=52 S1a=127 S1c=52 S2a=686 S3=10 S3d=10 S3r=71 S2b=780 S1b=674 S2c=3298, total 5760",
+  "evidence_kind": "counterexample",
+  "evidence": "S0 REC 4: STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRS s1 s1 1 true 0 0 nil | Go 1 successor(s), C 0, C status PAXOS_PANIC | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=1 responses=1 bits=100 session=1 initial=s:v1 timer=true / OUT 0 | only in C: - (52 of 211 records of S0 mismatch) | single-record replay: variant differs from Go, C1 matches Go",
+  "detections": 3974,
+  "population": 18862,
+  "wall_s": 3.1,
+  "peak_mb": 71.1,
+  "dnf_runs": [],
+  "notes": "detections/population: distinct local transitions (state, event) with a successor-set mismatch or a non-OK C status, out of the distinct local transitions evaluated | per scenario (status(mismatching/records)): S0:DET(52/211) S1a:DET(127/385) S1c:DET(52/176) S2a:DET(686/1484) S3:DET(10/19) S3d:DET(10/19) S3r:DET(71/399) S2b:DET(780/3440) S1b:DET(674/5593) S2c:DET(3298/13384) | union of the exports: 18862 distinct local transitions | Go side: baseline exports verify/equiv/out/scen/<S>_go.txt reused, sha256 verified"
+}

@@ -1,0 +1,4 @@
+(a) undecided vs decided(v1): equals=1 hash_equal=0
+(b) session 1 vs session 2: equals=1 hash_equal=0
+    same reply (session 1): success_count after = 1 vs 0
+(c) PrepareResp differing only in n_p: equals=1 hash_equal=0

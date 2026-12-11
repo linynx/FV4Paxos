@@ -1,0 +1,5 @@
+t05_exhaustive init=v1,nil,nil timers=2,0,0 cmds=0 dups=0 drops=0
+states=23516 transitions=188442 max_depth=22 complete=yes elapsed=2s reduction=on (eager decides=33900, stale responses removed=54373)
+stats: status_err=0 Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b(history)=0 Q6=0
+info: decides_sent=13406 learn_events=33900 accept_events=40914 q5b_current_state_short=0 same_n_distinct_rounds=19 same_n_distinct_values=0 cross_accepts=844
+RESULT: no violation of Q2a/Q2b/Q3/Q4/Q5a/Q5b (0 violation(s))

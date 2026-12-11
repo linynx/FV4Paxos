@@ -1,0 +1,12 @@
+explore: walks=100000 depth=150 seed=2 timer_budget=20 cmd_budget=3 steps=14242291
+  walks with a chosen value      : 62245
+  walks where some node learned  : 35993
+  walks where all nodes learned  : 29682
+  walks with v1 and v2 both accepted somewhere : 1314
+  walks where one ballot was used by two sessions in AcceptRequests : 0
+  walks where Decide overwrote a different v_a : 37
+  walks where Decide reached an already-decided node : 13386
+  deliveries that returned two successors : 230418
+  max proposer ballot seen : 16
+  no violation of Q1 Q2a Q2b Q3 Q4 Q5a Q5b Q6 BALLOT
+wall_s=33.684 peak_rss_bytes=21315584

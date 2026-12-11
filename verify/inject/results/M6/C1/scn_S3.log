@@ -1,0 +1,73 @@
+# cwd: /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/go_original
+# env: INJECT_TRACE_FILE=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C1/act_S3.hit M6_BASE_CLASSES=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C1/base_classes_S3.txt M6_BASE_MAXLEARN=2 M6_BASE_MINLEARN=0 M6_REF_IN=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/methods/m6/base_ref/S3.ref M6_SELF_LIMIT_MB=800 MON_SCENARIOS=S3
+# cmd: go test -vet=off -timeout 30m -overlay /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C1/overlay_search.json ./pkg/paxos -run ^TestM6Search$ -count=1 -v
+=== RUN   TestM6Search
+MON mode=m6 monitor_quorum=2
+MON S3 scenario: init=[v1 <nil> <nil>] prefix_timers=[0] any_time_timers=[0 0 0] s2_guard=false dup=0 drop=0 isolate_s3=true from_S0_terminal=false lean=false
+MON S3/protocol-only FINISHED states=10 edges=13 max_depth=5 max_frontier=3 max_pending=3 zero_successor_deliveries=0 time=0.00s peak_rss=6MB mode=lean (hashed visited set only)
+MON S3/protocol-only pilot check: states DIFFERS from pilot 23, edges DIFFERS from pilot 33
+MON S3/protocol-only events: timer=1 deliver=12 duplicate=0 drop=0
+MON S3/protocol-only terminal states: total=1 by_number_of_learned_nodes: 0=1 1=0 2=0 3=0
+MON S3/protocol-only   terminal class x1 (first at depth 5): learned=0 s1:phase=propose,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=1
+MON S3/with-history FINISHED states=10 edges=13 max_depth=5 max_frontier=3 max_pending=3 zero_successor_deliveries=0 time=0.00s peak_rss=6MB mode=full (parent indices and edge list kept)
+MON S3/with-history projection: protocol_states=10 (DIFFERS from pilot 23) protocol_edges=13 (DIFFERS from pilot 33) distinct_monitor_histories=2
+MON S3/with-history events: timer=1 deliver=12 duplicate=0 drop=0
+MON S3/with-history terminal states: total=1 by_number_of_learned_nodes: 0=1 1=0 2=0 3=0
+MON S3/with-history   terminal class x1 (first at depth 5): learned=0 s1:phase=propose,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=1
+MON S3 projection cross-check against the separate protocol-only search: states 10 vs 10, edges 13 vs 13: true
+M6 CROSSCHECK S3 ok=true
+MON S3/with-history alarm_edges=0
+MON S3/with-history ALARMS: none (Q2a Q2b Q3 Q4 Q5a Q5b accept-evidence-mismatch H1 H2 H3)
+MON S3/with-history antecedents (edges): Q5a learn_transitions=0 | Q5b decide_emissions=0 | Q4 handler_already_learned=0 (decide_redelivered=0 timer=0) | votes: accept_requests_handled=0 answered_ok=0 new_votes=0 answered_not_ok=0 | H1: n_p_increased=6 accept_request_below_promise=0 | H2: accept_emissions=0 of_which_ballot_already_used_by_other_sender_or_session=0 | H3: accept_emissions=0 of_which_promise_log_had_accepted_value=0 ok_promises_with_accepted_ballot_logged=0 ok_promises_with_va_but_na_zero_delivered=0
+MON S3/with-history antecedents (states): Q2a some_value_chosen=0 two_values_activated=0 | Q2b at_least_two_nodes_learned=0 | W9 s1_and_s2_learned=0
+MON S3/with-history witness counts: W1 chosen_states=0 W2 learned_states=0 W3 two_successor_deliveries=0 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=0 prepare_rejected_edges=0
+MON S3/with-history W1 (some value is chosen): states=0
+MON S3/with-history W2 (some node has learned): states=0
+MON S3/with-history W3 (a delivery returns two successors): deliveries=0 with_two_distinct_successor_states_both_expanded=0
+MON S3/with-history W4 (prepare rejected before anything is chosen, value chosen later on the path): edges=0 (all prepare_rejected_edges=0)
+MON S3/with-history W5 (a reply from a peer already counted in this session and phase): edges=0
+MON S3/with-history W6 (a reply from an old session): edges=0
+MON S3/with-history W7 (AcceptRequest value differs from the proposer's initial value): edges=0
+MON S3/with-history W8a (Ok promises with two different non-zero n_a in one session): edges=0
+MON S3/with-history W9 (both s1 and s2 have learned): states=0
+MON S3/with-history W10 (a node has learned but never voted): states=0
+MON S3/with-history PROGRESS goal=both s1 and s2 learned: states=10 goal_states=0 live_states=0 dead_states=10 (dead and terminal=1)
+MON S3/with-history PROGRESS dead states by remaining budget: retry_timer_budget_left=0 retry_timer_budget_exhausted=10 | drop_budget_left=0
+MON S3/with-history PROGRESS edges from a live state into a dead state: 0 (distinct dead states entered: 0)
+MON S3/with-history PROGRESS   entry by keep-waiting successor (successor 1 of 2): 0 edges
+MON S3/with-history PROGRESS   entry by drop: 0 edges
+MON S3/with-history PROGRESS   entry by timer: 0 edges
+MON S3/with-history PROGRESS   entry by other delivery: 0 edges
+M6 SCN S3 finished=true states=10 edges=13 protocol_states=10 protocol_edges=13 max_depth=5 time=0.00s peak_rss=6MB mode=full
+M6 GOAL S3 goal=s1+s2_learned goal_states=0 s1s2_states=0 all3_states=0
+M6 TERMINALS S3 total=1 l0=1 l1=0 l2=0 l3=0 deficit=0 new_deficient=0 base_min_learners=0 base_max_learners=2 base_classes_loaded=true
+M6 TCLASS S3 count=1 depth=5 new_deficient=false class=learned=0 s1:phase=propose,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=1
+M6 ALARMS S3 edges=0 props=-
+M6 DEAD S3 goal=s1+s2_learned states=10 goal_states=0 dead_states=10 dead_terminal=1 dead_with_retry_budget_left=0 ref_loaded=true dead_live_on_base=9 dead_live_on_base_protocol_keys=9 dead_not_on_base=0 dead_also_dead_on_base=1
+M6_EXAMPLE_BEGIN S3 progress-dead events=5 prefix_events=0
+M6_EXAMPLE_NOTE events 1..0: shortest path to a configuration from which s1+s2_learned is unreachable here although it is live on BASE; events 1..5: shortest continuation to a terminal state (learned=0 s1:phase=propose,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=1)
+M6_EXAMPLE_PATH timer s1; prepare s1->s1; promise s1->s1; prepare s1->s2; promise s2->s1
+M6_EXAMPLE_DROPS 0
+M6_FIXTURE init m6_S3_progress-dead v1 - -
+M6_FIXTURE timer 0 0 0
+M6_FIXTURE deliver 1 0 0 0
+M6_FIXTURE deliver 2 1 0 0
+M6_FIXTURE deliver 3 0 1 0
+M6_FIXTURE deliver 4 3 0 0
+M6_EXPECT 0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=2 responses=2 bits=110 session=1 initial=s:v1
+M6_EXPECT 1 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil
+M6_EXPECT 2 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil
+M6_EXPECT_LAST target=0
+MON S3/example:progress-dead   event 1: timer s1 [successor 0 of 1; emits prepare s1->s1 (sid=1 N=1), prepare s1->s2 (sid=1 N=1), prepare s1->s3 (sid=1 N=1)]
+MON S3/example:progress-dead   event 2: deliver prepare s1->s1 (sid=1 N=1) [successor 0 of 1; emits promise s1->s1 (sid=1 ok=true Np=0 Na=0 Va=<nil>)]
+MON S3/example:progress-dead   event 3: deliver promise s1->s1 (sid=1 ok=true Np=0 Na=0 Va=<nil>) [successor 0 of 1; emits nothing]
+MON S3/example:progress-dead   event 4: deliver prepare s1->s2 (sid=1 N=1) [successor 0 of 1; emits promise s2->s1 (sid=1 ok=true Np=0 Na=0 Va=<nil>)]
+MON S3/example:progress-dead   event 5: deliver promise s2->s1 (sid=1 ok=true Np=0 Na=0 Va=<nil>) [successor 0 of 1; emits nothing]   <== progress-dead
+MON S3/example:progress-dead   end state: learned: s1=<nil> s2=<nil> s3=<nil>; votes={}
+M6_EXAMPLE_END S3 progress-dead
+MON S3 process peak_rss=6MB
+M6 SCENARIO_DONE S3 peak_rss=6MB
+--- PASS: TestM6Search (0.00s)
+PASS
+ok  	coms4113/hw5/pkg/paxos	0.082s
+exit=0

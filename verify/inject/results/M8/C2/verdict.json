@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "C2",
+  "reviewer": "codex",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H6 (Q7), progress.c:drop_decide_to_minority. After dropping only s3's DecideRequest, reviewed C2 exited 0 with v1/v1/nil after 12 empty s1 timeouts. c1 exited 134 at progress.c:20 because the first learned s1 timeout queued three prepare requests. In the paired follow-up, delivering all retry traffic left s3 nil on C2 and taught s3 v1 on c1.",
+  "detections": 2,
+  "population": 12,
+  "wall_s": 8.045,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "H4 and H6 are ATTRIBUTABLE. H4's explicit empty-outbox assertion distinguishes the builds, while its Q2b/Q4 decision-preservation observation holds on both after delivering any retry traffic. The other ten hypotheses are BASELINE. All ten reviewer confirmations reproduced on the reviewed sources within their stated bounds. wall_s measures the final paired execution, including isolated checks and follow-up probes."
+}

@@ -1,0 +1,3 @@
+advance to Accept on the third reply with 3 queued requests
+No Decide was sent after two distinct acceptors.
+s2's duplicated Prepare and Accept replies each counted once; no premature certificate.

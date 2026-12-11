@@ -1,0 +1,23 @@
+20:04:44 variant B3 (reference): go_source=verify/inject/faults/B3/server.go c_source=verify/inject/faults/B3/paxos.c
+20:04:44 BASE reference verify/inject/methods/m6/base_ref is current
+20:04:44 scenario S3: direct
+20:04:44 scenario S3: finished, alarm edges 0, flags [], activated False
+20:04:44 scenario S3d: direct
+20:04:44 scenario S3d: finished, alarm edges 0, flags [], activated False
+20:04:44 scenario S1c: direct
+20:04:45 scenario S1c: finished, alarm edges 0, flags [], activated False
+20:04:45 scenario S0: direct
+20:04:45 scenario S0: finished, alarm edges 0, flags [], activated False
+20:04:45 scenario S3r: direct
+20:04:45 scenario S3r: finished, alarm edges 0, flags [], activated False
+20:04:45 scenario S1a: direct
+20:04:46 scenario S1a: finished, alarm edges 0, flags [], activated False
+20:04:46 scenario S2a: direct
+20:04:53 scenario S2a: finished, alarm edges 0, flags [], activated False
+20:04:53 scenario S2b: capped 8 GB / 900 s, lean
+20:06:18 scenario S2b: finished, alarm edges 0, flags [], activated False
+20:06:18 scenario S1b: capped 8 GB / 900 s, lean
+20:08:13 scenario S1b: finished, alarm edges 0, flags [], activated False
+20:08:13 scenario S2c: capped 8 GB / 900 s, lean
+20:12:06 scenario S2c: finished, alarm edges 0, flags [], activated False
+20:12:06 verdict: NOT-ACT ()

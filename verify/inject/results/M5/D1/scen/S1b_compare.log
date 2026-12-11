@@ -1,0 +1,4 @@
+COMPARE label=D1:S1b records=5980 input_lines_equal=5980 c_status_ok=5980 set_equal=5980 ordered_equal=5980 multiset_equal=5980 nil_flag_equal=5980 mismatching_records=0
+COMPARE_DIRECTIONS label=D1:S1b go_successors_missing_in_c=0 (in 0 records) c_successors_missing_in_go=0 (in 0 records)
+COMPARE_TOTALS label=D1:S1b go_successors=6264 c_successors=6264 go_two_successor_records=284 c_two_successor_records=284
+COMPARE_MISMATCH_KINDS label=D1:S1b status_not_ok=0 successor_count_differs=0 same_count_node_state_differs=0 same_count_same_node_states_outbox_differs=0 first_ids=

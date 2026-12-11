@@ -1,0 +1,13 @@
+VIOLATION Q5b: DecideRequest(v) sent in round b without a majority having accepted (b, v)
+  trace (5 steps):
+     1. timer(s1)
+     2. deliver-and-consume[ProposeRequest s1->s1 sess=1 n=1] pick successor 0
+     3. deliver-and-consume[ProposeResponse s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=v0] pick successor 0
+     4. deliver-and-consume[AcceptRequest s1->s1 sess=1 n=1 value=v1] pick successor 0
+     5. deliver-and-consume[AcceptResponse s1->s1 sess=1 ok=1 n_p=0] pick successor 0
+  state after the violating step:
+    s1: n_p=1 n_a=1 v_a=v1 agreed=v0 | proposer n=1 phase=3 n_a_max=0 value=v1 succ=0 resp=0 r=[000] sess=1 init=v1
+    s2: n_p=0 n_a=0 v_a=v0 agreed=v0 | proposer n=0 phase=0 n_a_max=0 value=v0 succ=0 resp=0 r=[000] sess=0 init=v2
+    s3: n_p=0 n_a=0 v_a=v0 agreed=v0 | proposer n=0 phase=0 n_a_max=0 value=v0 succ=0 resp=0 r=[000] sess=0 init=v0
+RESULT: VIOLATION after 441 states, 877 transitions
+exit=1

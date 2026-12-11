@@ -8,13 +8,13 @@ this harness, under the listed assumptions and bounds".
 
 | Item | Value |
 | --- | --- |
-| Tool | `CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos`, `/opt/homebrew/bin/cbmc` |
+| Tool | `CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos`, on PATH |
 | Machine | Apple M3 Max, 64 GB, macOS 27.2.1 |
 | Code | branch `yuxuan/part-c-verify`, commit `06596fb` (`06596fb9cdf0b0f6ec3e90125321fb6956b7719b`); `verify/` is untracked on top of it; `c1/`, `fuzzing/` unmodified |
 | Date | 2026-11-25 |
 | Driver | `verify/cbmc/run.sh [group or run name ...]`, from anywhere |
 | Limits | every cbmc process goes through `verify/tools/run_capped.py`: one run at a time, killed above a memory cap or a time limit. R22 runs: 8 GB, 600 s (one run, `r22_sliced_k3`, was given a longer time limit by the coordinator and hit the 8 GB cap after 838 s). R23a to R25: 4 GB, 300 s (the limits of `verify/tools/cbmc_capped`) |
-| Evidence | `verify/cbmc/logs_capped/NAME.cmd` (exact command), `NAME.log` (cbmc output, `--verbosity 8`), `NAME.time` (`/usr/bin/time -l`), `summary.tsv` (one line per run) |
+| Evidence | `verify/cbmc/logs_capped/NAME.cmd` (exact command), `NAME.log` (cbmc output, `--verbosity 8`), `NAME.time` (`time -l`), `summary.tsv` (one line per run) |
 
 Reproduce: `OUT=verify/cbmc/logs_capped verify/cbmc/run.sh r20 r21 r23a r23b r24 r25`
 (about one minute in total), and the `r22*` groups for R22 (tens of minutes;
@@ -92,7 +92,7 @@ One row per run, from `verify/cbmc/logs_capped/summary.tsv` (the last row of a
 run name wins). "may fail" / "cannot fail" is the allocation model. "variables"
 and "clauses" are the SAT instance sizes CBMC prints; the program size in SSA
 steps is in the `program_steps` column of `summary.tsv`. Max RSS is from
-`/usr/bin/time -l`; for a killed run it is the peak the wrapper polled.
+`time -l`; for a killed run it is the peak the wrapper polled.
 
 | run | exp. | harness | K | target | checks; allocation | result | wall s | max RSS MB | variables | clauses |
 | --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -577,3 +577,7 @@ Measured without the cap, kept for reference only: the table in section 10.
 Not run: K = 4, 6, 8 under the cap; `c1/hash.c`; `paxos_send_command`; any
 contract with values or peer sets outside section 9; any multi-step check of the
 two R24 observations; the agreement property itself (no harness here states it).
+
+## Retained evidence and reruns
+
+[Published capped runs](logs_capped/summary.tsv) include the original command, log, and time for each retained probe. [Uncapped comparison](logs/summary.tsv) retains the Section 10 run triples and unwind probes. [Recheck](logs_recheck/summary.tsv) retains every command and timing, and the shorter logs. Larger recheck logs and uncapped logs outside the comparison table are archived. In a reproduction copy, generate comparable capped output into a fresh directory, for example `OUT=verify/cbmc/build/reproduction bash verify/cbmc/run.sh r22_sliced_k2`. Read the recorded `.cmd` and cap limits for the specific measurement, especially for earlier uncapped runs.

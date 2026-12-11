@@ -1,0 +1,145 @@
++ '[' 2 -eq 0 ']'
++ for s in '"$@"'
+++ printf %s S3
+++ tr '[:lower:]' '[:upper:]'
++ model_s=S3
++ name=r50_S3_dump
++ DUMP=1
++ sh verify/inject/spin_codex/C2/tools/one.sh r50_S3_dump '-DS3 -DFAULT_C2 -DDUMP' '-DSAFETY -DPRINTF' -m10000
+[r50_S3_dump] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r50_S3_dump] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r50_S3_dump] State-vector 84 byte, depth reached 11, errors: 0
+[r50_S3_dump]        23 states, stored
+[r50_S3_dump]        34 transitions (= stored+matched)
+[r50_S3_dump] pan: elapsed time 0 seconds
+[r50_S3_dump] # exit status: 0
++ rg -q '^run_capped: finished ' verify/inject/spin_codex/C2/out/r50_S3_dump.log
++ rg -q '^# exit status: 0$' verify/inject/spin_codex/C2/out/r50_S3_dump.log
++ rg -q 'errors: 0$' verify/inject/spin_codex/C2/out/r50_S3_dump.log
++ rg -q 'max search depth too small|reached -DMEMLIM bound|out of memory' verify/inject/spin_codex/C2/out/r50_S3_dump.log
+++ rg '^EQUIV_SCN ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3.search.log'
++ summary='EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6'
+++ field states
+++ printf '%s\n' 'EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6'
+++ sed -En 's/^.* states=([^ ]+).*$/\1/p'
++ states=23
+++ field edges
+++ printf '%s\n' 'EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6'
+++ sed -En 's/^.* edges=([^ ]+).*$/\1/p'
++ edges=33
+++ field max_depth
+++ printf '%s\n' 'EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6'
+++ sed -En 's/^.* max_depth=([^ ]+).*$/\1/p'
++ depth=11
+++ field terminal
+++ printf '%s\n' 'EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6'
+++ sed -En 's/^.* terminal=([^ ]+).*$/\1/p'
++ terminals=3
+++ field distinct_local
+++ printf '%s\n' 'EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6'
+++ sed -En 's/^.* distinct_local=([^ ]+).*$/\1/p'
++ local_count=19
++ rg -q '^[[:space:]]*23 states, stored' verify/inject/spin_codex/C2/out/r50_S3_dump.log
++ rg -q '^[[:space:]]*34 transitions ' verify/inject/spin_codex/C2/out/r50_S3_dump.log
++ set --
++ '[' S3 = S1c ']'
++ python3 verify/inject/spin_codex/C2/tools/conformance.py verify/inject/spin_codex/C2/build/r50_S3_dump/dump.txt --go '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3_go.txt' --expect-states 23 --expect-edges 33 --expect-depth 11 --expect-terminals 3 --expect-local 19 --list-terminals
++ cat verify/inject/spin_codex/C2/out/r50_S3_dump.conf.txt
+distinct global states (printed keys): 23 (reference 23) MATCH
+edges (printed transitions): 33 (reference 33) MATCH
+max BFS depth from the root: 11 (reference 11) MATCH
+root states (never a target): 1
+terminal states (no outgoing edge): 3 (reference 3) MATCH
+(global state, delivery) pairs: 28 = 24 with one successor + 4 with two + 0 other
+deliveries with two successors: 4
+distinct (node state, event) local transitions: 19 (reference 19) MATCH
+local transitions by event: ARQ=3 ARS=5 DRQ=2 PRQ=3 PRS=5 TIMER=1
+local transitions with two successors: 4; successors in total: 23
+terminal: 0,1,0,0,0,1,1,0,1,2,2,3,1;1,1,0,0,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#9472000,0,0,0,0,0,0,0,#
+terminal: 0,1,1,1,1,1,3,0,1,0,0,0,1;1,1,1,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43024385,26249217,9472000,0,0,0,0,0,#
+terminal: 0,1,1,1,0,1,2,0,1,2,2,3,1;1,1,1,1,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26249217,9472000,0,0,0,0,0,0,#
+Go export: 19 records; model: 19 local transitions
+records only in Go: 0; only in the model: 0; same (state,event) but different successor set: 0
+local transition relation identical to the Go export (states, events, successor sets, ordered outboxes): True
+RESULT: ALL CHECKS PASSED
++ for s in '"$@"'
+++ printf %s S3r
+++ tr '[:lower:]' '[:upper:]'
++ model_s=S3R
++ name=r50_S3R_dump
++ DUMP=1
++ sh verify/inject/spin_codex/C2/tools/one.sh r50_S3R_dump '-DS3R -DFAULT_C2 -DDUMP' '-DSAFETY -DPRINTF' -m10000
+[r50_S3R_dump] # execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+[r50_S3R_dump] run_capped: finished wall=0.2s peak_rss=0.00GB cap=6GB limit=600s
+[r50_S3R_dump] State-vector 100 byte, depth reached 22, errors: 0
+[r50_S3R_dump]      1116 states, stored
+[r50_S3R_dump]      2991 transitions (= stored+matched)
+[r50_S3R_dump] pan: elapsed time 0.02 seconds
+[r50_S3R_dump] pan: rate     55800 states/second
+[r50_S3R_dump] # exit status: 0
++ rg -q '^run_capped: finished ' verify/inject/spin_codex/C2/out/r50_S3R_dump.log
++ rg -q '^# exit status: 0$' verify/inject/spin_codex/C2/out/r50_S3R_dump.log
++ rg -q 'errors: 0$' verify/inject/spin_codex/C2/out/r50_S3R_dump.log
++ rg -q 'max search depth too small|reached -DMEMLIM bound|out of memory' verify/inject/spin_codex/C2/out/r50_S3R_dump.log
+++ rg '^EQUIV_SCN ' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3r.search.log'
++ summary='EQUIV_SCN name=S3r mode=full finished=true states=1116 edges=2990 expanded=1116 frontier=0 max_depth=22 max_pending=10 terminal=20 deliveries=2767 duplicates=0 drops=0 timer_events=23 two_successor_handler_events=200 distinct_local=399 local_two_successors=25 local_TIMER=15 local_PRQ=46 local_PRS=153 local_ARQ=45 local_ARS=114 local_DRQ=26 node_states=91 messages=48 seconds=0.1 maxrss_mb=13'
+++ field states
+++ printf '%s\n' 'EQUIV_SCN name=S3r mode=full finished=true states=1116 edges=2990 expanded=1116 frontier=0 max_depth=22 max_pending=10 terminal=20 deliveries=2767 duplicates=0 drops=0 timer_events=23 two_successor_handler_events=200 distinct_local=399 local_two_successors=25 local_TIMER=15 local_PRQ=46 local_PRS=153 local_ARQ=45 local_ARS=114 local_DRQ=26 node_states=91 messages=48 seconds=0.1 maxrss_mb=13'
+++ sed -En 's/^.* states=([^ ]+).*$/\1/p'
++ states=1116
+++ field edges
+++ printf '%s\n' 'EQUIV_SCN name=S3r mode=full finished=true states=1116 edges=2990 expanded=1116 frontier=0 max_depth=22 max_pending=10 terminal=20 deliveries=2767 duplicates=0 drops=0 timer_events=23 two_successor_handler_events=200 distinct_local=399 local_two_successors=25 local_TIMER=15 local_PRQ=46 local_PRS=153 local_ARQ=45 local_ARS=114 local_DRQ=26 node_states=91 messages=48 seconds=0.1 maxrss_mb=13'
+++ sed -En 's/^.* edges=([^ ]+).*$/\1/p'
++ edges=2990
+++ field max_depth
+++ printf '%s\n' 'EQUIV_SCN name=S3r mode=full finished=true states=1116 edges=2990 expanded=1116 frontier=0 max_depth=22 max_pending=10 terminal=20 deliveries=2767 duplicates=0 drops=0 timer_events=23 two_successor_handler_events=200 distinct_local=399 local_two_successors=25 local_TIMER=15 local_PRQ=46 local_PRS=153 local_ARQ=45 local_ARS=114 local_DRQ=26 node_states=91 messages=48 seconds=0.1 maxrss_mb=13'
+++ sed -En 's/^.* max_depth=([^ ]+).*$/\1/p'
++ depth=22
+++ field terminal
+++ printf '%s\n' 'EQUIV_SCN name=S3r mode=full finished=true states=1116 edges=2990 expanded=1116 frontier=0 max_depth=22 max_pending=10 terminal=20 deliveries=2767 duplicates=0 drops=0 timer_events=23 two_successor_handler_events=200 distinct_local=399 local_two_successors=25 local_TIMER=15 local_PRQ=46 local_PRS=153 local_ARQ=45 local_ARS=114 local_DRQ=26 node_states=91 messages=48 seconds=0.1 maxrss_mb=13'
+++ sed -En 's/^.* terminal=([^ ]+).*$/\1/p'
++ terminals=20
+++ field distinct_local
+++ printf '%s\n' 'EQUIV_SCN name=S3r mode=full finished=true states=1116 edges=2990 expanded=1116 frontier=0 max_depth=22 max_pending=10 terminal=20 deliveries=2767 duplicates=0 drops=0 timer_events=23 two_successor_handler_events=200 distinct_local=399 local_two_successors=25 local_TIMER=15 local_PRQ=46 local_PRS=153 local_ARQ=45 local_ARS=114 local_DRQ=26 node_states=91 messages=48 seconds=0.1 maxrss_mb=13'
+++ sed -En 's/^.* distinct_local=([^ ]+).*$/\1/p'
++ local_count=399
++ rg -q '^[[:space:]]*1116 states, stored' verify/inject/spin_codex/C2/out/r50_S3R_dump.log
++ rg -q '^[[:space:]]*2991 transitions ' verify/inject/spin_codex/C2/out/r50_S3R_dump.log
++ set --
++ '[' S3r = S1c ']'
++ python3 verify/inject/spin_codex/C2/tools/conformance.py verify/inject/spin_codex/C2/build/r50_S3R_dump/dump.txt --go '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3r_go.txt' --expect-states 1116 --expect-edges 2990 --expect-depth 22 --expect-terminals 20 --expect-local 399 --list-terminals
++ cat verify/inject/spin_codex/C2/out/r50_S3R_dump.conf.txt
+distinct global states (printed keys): 1116 (reference 1116) MATCH
+edges (printed transitions): 2990 (reference 2990) MATCH
+max BFS depth from the root: 22 (reference 22) MATCH
+root states (never a target): 1
+terminal states (no outgoing edge): 20 (reference 20) MATCH
+(global state, delivery) pairs: 2767 = 2567 with one successor + 200 with two + 0 other
+deliveries with two successors: 200
+distinct (node state, event) local transitions: 399 (reference 399) MATCH
+local transitions by event: ARQ=45 ARS=114 DRQ=26 PRQ=46 PRS=153 TIMER=15
+local transitions with two successors: 25; successors in total: 424
+terminal: 0,1,1,1,1,1,3,0,1,0,0,0,1;1,1,1,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43024385,26249217,9472000,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,2,1,1,2,3,0,1,0,0,0,2;1,2,2,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43057153,26284033,26249217,9506816,9472000,0,0,0,0,0,0,0,#0,0
+terminal: 0,1,0,0,0,1,1,0,1,1,2,3,2;1,1,0,0,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#9504768,9472000,0,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,1,1,1,2,1,1,1,2,2,3,2;1,2,1,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43024385,26249217,9506816,9472000,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,2,1,0,2,2,0,1,2,2,3,2;1,2,2,1,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26284033,9506816,9472000,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,2,1,0,2,2,0,1,2,2,3,2;1,2,2,1,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26284033,26249217,9506816,9472000,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,2,1,1,2,2,1,1,2,2,3,2;1,2,2,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43024385,26284033,26249217,9506816,9472000,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,0,0,0,2,1,0,1,2,2,3,2;1,2,0,0,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26249217,9506816,9472000,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,1,0,0,0,1,1,0,1,2,2,3,2;1,1,0,0,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#9504768,9472000,0,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,2,1,1,2,3,0,1,0,0,0,2;1,2,2,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43057153,26284033,9506816,9472000,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,1,1,0,2,1,1,1,2,2,3,2;1,2,1,1,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26249217,9506816,9472000,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,2,1,0,2,2,1,1,2,2,3,2;1,2,2,1,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26284033,26249217,9506816,9472000,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,1,1,0,2,1,1,1,2,2,3,2;1,2,0,0,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26249217,9506816,9472000,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,0,0,0,2,1,1,1,2,2,3,2;1,2,1,1,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26249217,9506816,9472000,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,2,1,1,2,3,1,1,0,0,0,2;1,2,2,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43057153,26284033,26249217,9506816,9472000,0,0,0,0,0,0,0,#0,0
+terminal: 0,1,0,0,0,1,1,0,1,0,2,3,2;1,1,0,0,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#9504768,9472000,0,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,1,1,1,1,1,3,0,1,0,0,0,2;1,1,1,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43057153,26281985,9504768,9472000,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,2,1,1,2,3,1,1,0,0,0,2;1,2,2,1,1,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#43057153,43024385,26284033,26249217,9506816,9472000,0,0,0,0,0,0,#0,0
+terminal: 0,1,1,1,0,1,2,0,1,2,2,3,2;1,1,1,1,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#26281985,9504768,9472000,0,0,0,0,0,0,0,0,0,#0,0
+terminal: 0,2,0,0,0,2,1,0,1,2,2,3,2;1,2,0,0,0,0,0,0,0,0,0,0,0;2,0,0,0,0,0,0,0,0,0,0,0,0#9506816,9472000,0,0,0,0,0,0,0,0,0,0,#0,0
+Go export: 399 records; model: 399 local transitions
+records only in Go: 0; only in the model: 0; same (state,event) but different successor set: 0
+local transition relation identical to the Go export (states, events, successor sets, ordered outboxes): True
+RESULT: ALL CHECKS PASSED

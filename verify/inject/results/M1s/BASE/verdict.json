@@ -1,0 +1,15 @@
+{
+  "method": "M1s",
+  "variant": "BASE",
+  "outcome": "CLEAN",
+  "activated": null,
+  "activation_detail": "no activation marker in this variant",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 5123,
+  "wall_s": 1.16,
+  "peak_mb": 71.7,
+  "dnf_runs": [],
+  "notes": "Target replay/snapshot_target.c; variant c1/paxos.c compiled against c1/paxos.h; 5123 inputs (retained 1,027 + random 4,096) replayed in 1 process(es). Snapshots taken: 352605 (one per node before each step, read after it, then freed). Build 0.2 s; capped replay wall 0.9 s (run_capped, 8 GB / 600 s); queued 0.1 s for the run_capped lock (not in wall_s). LeakSanitizer is not supported on this platform, so leaks are not observed."
+}

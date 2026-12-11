@@ -1,0 +1,5 @@
+$ timeout 300 ./build/t_bounded_exhaustive 100 1 0 0 1 23 240 1
+init s1=v1 s2=nil s3=nil timers<=1 dups<=0 drops<=0 commands<=1
+distinct states=2622048 transitions=14610877 max depth=28 pool overflows=0 ignored replies removed=5018300 (reduction on)
+RESULT: exhaustive within the bounds; no violation of Q1, Q2a, Q2b, Q3, Q4, Q5a, Q5b
+exit=0

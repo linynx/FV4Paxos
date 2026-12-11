@@ -1,0 +1,29 @@
+20:20:24 variant C1 (reference): go_source=verify/inject/faults/C1/server.go c_source=verify/inject/faults/C1/paxos.c
+20:20:24 BASE reference verify/inject/methods/m6/base_ref is current
+20:20:24 scenario S3: direct
+20:20:24 scenario S3: finished, alarm edges 0, flags ['progress-loss'], activated True
+20:20:24 scenario S3d: direct
+20:20:25 scenario S3d: finished, alarm edges 0, flags ['progress-loss'], activated True
+20:20:25 scenario S1c: direct
+20:20:25 scenario S1c: finished, alarm edges 0, flags [], activated True
+20:20:25 scenario S0: direct
+20:20:25 scenario S0: finished, alarm edges 0, flags [], activated True
+20:20:25 scenario S3r: direct
+20:20:25 scenario S3r: finished, alarm edges 0, flags ['progress-loss'], activated True
+20:20:25 scenario S1a: direct
+20:20:25 scenario S1a: finished, alarm edges 0, flags ['progress-loss'], activated True
+20:20:25 scenario S2a: direct
+20:20:26 scenario S2a: finished, alarm edges 0, flags ['progress-loss'], activated True
+20:20:26 scenario S2b: capped 8 GB / 900 s, lean
+20:20:26 scenario S2b: finished, alarm edges 0, flags [], activated True
+20:20:26 scenario S1b: capped 8 GB / 900 s, lean
+20:20:27 scenario S1b: finished, alarm edges 0, flags [], activated True
+20:20:27 scenario S2c: capped 8 GB / 900 s, lean
+20:20:28 scenario S2c: finished, alarm edges 0, flags ['progress-loss'], activated True
+20:20:29 replay ex1_S3_progress-dead: Go variant reached, C variant reached, Go BASE different-end-state
+20:20:29 replay ex2_S3d_progress-dead: Go variant reached, C variant reached, Go BASE reached
+20:20:30 replay ex3_S3r_progress-dead: Go variant reached, C variant reached, Go BASE different-end-state
+20:20:30 replay ex4_S1a_progress-dead: Go variant reached, C variant reached, Go BASE different-end-state
+20:20:30 replay ex5_S2a_progress-dead: Go variant reached, C variant reached, Go BASE different-end-state
+20:20:31 replay ex6_S2a_progress-terminal: Go variant reached, C variant reached, Go BASE different-end-state
+20:20:31 verdict: DET (S3: goal s1+s2_learned unreachable: 0 goal states (BASE: 1 states with s1 and s2 learned); 9 dead state(s) (9 protocol configurations) whose configuration is li)

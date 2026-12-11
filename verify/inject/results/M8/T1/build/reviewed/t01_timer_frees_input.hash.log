@@ -1,0 +1,89 @@
+trigger_timer status=0 count=1
+input responses ptr  : 0x602000000af0 (still referenced by the input state)
+input ptr before call: 0x602000000af0
+successor responses  : 0x602000000b10
+hashing the predecessor state...
+=================================================================
+==76602==ERROR: AddressSanitizer: heap-use-after-free on address 0x602000000af0 at pc 0x0001028ee7d0 bp 0x00016d520fd0 sp 0x00016d520fc8
+READ of size 1 at 0x602000000af0 thread T0
+==76602==WARNING: external symbolizer didn't start up correctly!
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1028ee7cc"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1028dd028"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1987ccd78"
+    #0 0x0001028ee7cc in paxos_server_hash+0x1064 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t01_timer_frees_input:arm64+0x1000127cc)
+    #1 0x0001028dd028 in main+0x730 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t01_timer_frees_input:arm64+0x100001028)
+    #2 0x0001987ccd78 in start+0x19f8 (/usr/lib/dyld:arm64e+0x31d78)
+
+0x602000000af0 is located 0 bytes inside of 3-byte region [0x602000000af0,0x602000000af3)
+freed by thread T0 here:
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x103451368"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1028e0c18"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1028e25b4"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1028dcd8c"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1987ccd78"
+    #0 0x000103451368 in free+0x7c (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x0001028e0c18 in paxos_start_propose+0x6f4 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t01_timer_frees_input:arm64+0x100004c18)
+    #2 0x0001028e25b4 in paxos_trigger_timer+0x344 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t01_timer_frees_input:arm64+0x1000065b4)
+    #3 0x0001028dcd8c in main+0x494 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t01_timer_frees_input:arm64+0x100000d8c)
+    #4 0x0001987ccd78 in start+0x19f8 (/usr/lib/dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x103451560"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1028deb0c"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1028de32c"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1028dcc5c"
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1987ccd78"
+    #0 0x000103451560 in calloc+0x80 (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x0001028deb0c in new_responses+0x3c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t01_timer_frees_input:arm64+0x100002b0c)
+    #2 0x0001028de32c in paxos_new_server+0xc8 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t01_timer_frees_input:arm64+0x10000232c)
+    #3 0x0001028dcc5c in main+0x364 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t01_timer_frees_input:arm64+0x100000c5c)
+    #4 0x0001987ccd78 in start+0x19f8 (/usr/lib/dyld:arm64e+0x31d78)
+
+==76602==WARNING: Can't read from symbolizer at fd 3
+==76602==WARNING: atos failed to symbolize address "0x1028ee7cc"
+SUMMARY: AddressSanitizer: heap-use-after-free (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t01_timer_frees_input:arm64+0x1000127cc) in paxos_server_hash+0x1064
+Shadow bytes around the buggy address:
+  0x602000000800: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000880: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000900: fa fa fd fa fa fa fd fa fa fa fd fa fa fa fd fd
+  0x602000000980: fa fa fd fa fa fa fd fa fa fa fd fa fa fa fd fa
+  0x602000000a00: fa fa fd fd fa fa fd fa fa fa fd fa fa fa fd fa
+=>0x602000000a80: fa fa fd fa fa fa 00 00 fa fa 00 fa fa fa[fd]fa
+  0x602000000b00: fa fa 03 fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==76602==ABORTING

@@ -1,0 +1,6 @@
+learned=0 s1:phase=accept,sid=1,N=1,ok=1/1 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=2
+learned=0 s1:phase=accept,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=2
+learned=0 s1:phase=propose,sid=1,N=1,ok=1/1 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=1
+learned=0 s1:phase=propose,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=1
+learned=1 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=3
+learned=2 s1:phase=decide,sid=1,N=1,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=3

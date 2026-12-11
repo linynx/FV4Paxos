@@ -1,0 +1,13 @@
+EQUIV_FORMAT 1
+PEERS s1 s2 s3
+REC 0
+STATE me=0 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=s:v1 timer=true
+EVENT TIMER
+STATUS PAXOS_OK
+SUCCESSORS 1 nil=false
+SUCC me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+OUT 3
+MSG PRQ s1 s1 1 1
+MSG PRQ s1 s2 1 1
+MSG PRQ s1 s3 1 1
+END

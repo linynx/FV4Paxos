@@ -1,0 +1,15 @@
+{
+  "method": "M7",
+  "variant": "B3",
+  "outcome": "NOT-ACT",
+  "activated": false,
+  "activation_detail": "B3 differs from the reference only when a fresh positive promise of the current prepare has n_a > pNaMax > 0. R51 supplies at most one distinct positive accepted ballot to any prepare. In R52 D+Q+W, quiet-only retries and isolation of s3 ensure s1 and s2 have equal accepted ballots when each prepare starts. The three conformance dumps contained zero triggering edges, and the faulty Go marker did not fire in any of the three exports.",
+  "evidence_kind": "none",
+  "evidence": "S1c exercised first-positive adoption on 12 transition edges and had zero later-higher edges. All six R51 runs completed with zero errors. The exhaustive R52 D+Q+W run completed with zero errors, 617 stored states, and 16,231 transitions.",
+  "detections": 0,
+  "population": 7,
+  "wall_s": 15.1,
+  "peak_mb": 921.6,
+  "dnf_runs": [],
+  "notes": "Population is six R51 scenarios and one R52 property row. R50 matched states, edges, and local successor sets for S0, S1c, and S3 before property checks. The pre-registered trigger is S4, so S4 and additional conformance on S2a/S3r were not run. No weaker goal or Go trail replay was run because the primary property held and no trail was produced. Wall time sums the successful wrapper invocations for R50, R51, and all four R52 searches, excluding lock wait, build time, and Go exports. Peak is sampled wrapper RSS in MiB, converted from 0.90 GiB. An initial R50 S0 attempt was discarded after the sandbox denied the wrapper's ps call and was rerun at the original caps."
+}

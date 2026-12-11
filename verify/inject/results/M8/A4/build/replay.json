@@ -1,0 +1,396 @@
+{
+  "wall_s": 495.82,
+  "child_peak_rss_bytes": 48611328,
+  "invocations": [
+    {
+      "log": "reviewed/explore.build.log",
+      "exit": 0,
+      "wall_s": 0.186
+    },
+    {
+      "log": "reviewed/h01_q2a_two_proposers_same_ballot.build.log",
+      "exit": 0,
+      "wall_s": 0.156
+    },
+    {
+      "log": "reviewed/h01_q2a_two_proposers_same_ballot.log",
+      "exit": 1,
+      "wall_s": 0.2
+    },
+    {
+      "log": "reviewed/h02_q2b_learned_disagreement.build.log",
+      "exit": 0,
+      "wall_s": 0.161
+    },
+    {
+      "log": "reviewed/h02_q2b_learned_disagreement.log",
+      "exit": 1,
+      "wall_s": 0.068
+    },
+    {
+      "log": "reviewed/h03_q4_agreed_value_overwritten.build.log",
+      "exit": 0,
+      "wall_s": 0.166
+    },
+    {
+      "log": "reviewed/h03_q4_agreed_value_overwritten.log",
+      "exit": 1,
+      "wall_s": 0.072
+    },
+    {
+      "log": "reviewed/h04_q2a_single_proposer_reuses_ballot.build.log",
+      "exit": 0,
+      "wall_s": 0.197
+    },
+    {
+      "log": "reviewed/h04_q2a_single_proposer_reuses_ballot.log",
+      "exit": 1,
+      "wall_s": 0.074
+    },
+    {
+      "log": "reviewed/h08_q3_nil_command_mid_round.build.log",
+      "exit": 0,
+      "wall_s": 0.17
+    },
+    {
+      "log": "reviewed/h08_q3_nil_command_mid_round.log",
+      "exit": 0,
+      "wall_s": 0.067
+    },
+    {
+      "log": "reviewed/h09_q1_int64_boundary.build.log",
+      "exit": 0,
+      "wall_s": 0.199
+    },
+    {
+      "log": "reviewed/h09_q1_int64_boundary.log",
+      "exit": 0,
+      "wall_s": 0.078
+    },
+    {
+      "log": "reviewed/h10_q6_timer_always_enabled.build.log",
+      "exit": 0,
+      "wall_s": 0.16
+    },
+    {
+      "log": "reviewed/h10_q6_timer_always_enabled.log",
+      "exit": 0,
+      "wall_s": 0.104
+    },
+    {
+      "log": "reviewed/h11_q7_single_proposer_fair_schedule.build.log",
+      "exit": 0,
+      "wall_s": 0.184
+    },
+    {
+      "log": "reviewed/h11_q7_single_proposer_fair_schedule.log",
+      "exit": 0,
+      "wall_s": 0.068
+    },
+    {
+      "log": "reviewed/h12_q7_adversarial_successor_choice.build.log",
+      "exit": 0,
+      "wall_s": 0.189
+    },
+    {
+      "log": "reviewed/h12_q7_adversarial_successor_choice.log",
+      "exit": 1,
+      "wall_s": 0.519
+    },
+    {
+      "log": "reviewed/h13_q7_nil_node_never_catches_up.build.log",
+      "exit": 0,
+      "wall_s": 0.165
+    },
+    {
+      "log": "reviewed/h13_q7_nil_node_never_catches_up.log",
+      "exit": 1,
+      "wall_s": 0.089
+    },
+    {
+      "log": "reviewed/h14_q8_dueling_proposers.build.log",
+      "exit": 0,
+      "wall_s": 0.172
+    },
+    {
+      "log": "reviewed/h14_q8_dueling_proposers.log",
+      "exit": 1,
+      "wall_s": 0.09
+    },
+    {
+      "log": "reviewed/h15_q8_single_proposer_self_preemption.build.log",
+      "exit": 0,
+      "wall_s": 0.167
+    },
+    {
+      "log": "reviewed/h15_q8_single_proposer_self_preemption.log",
+      "exit": 1,
+      "wall_s": 0.081
+    },
+    {
+      "log": "reviewed/u01_unusual_behaviours.build.log",
+      "exit": 0,
+      "wall_s": 0.166
+    },
+    {
+      "log": "reviewed/u01_unusual_behaviours.log",
+      "exit": 0,
+      "wall_s": 0.073
+    },
+    {
+      "log": "reviewed/h01_q2a_two_proposers_same_ballot_guarded.build.log",
+      "exit": 0,
+      "wall_s": 0.192
+    },
+    {
+      "log": "reviewed/h01_q2a_two_proposers_same_ballot_guarded.log",
+      "exit": 1,
+      "wall_s": 0.07
+    },
+    {
+      "log": "reviewed/h02_q2b_learned_disagreement_guarded.build.log",
+      "exit": 0,
+      "wall_s": 0.16
+    },
+    {
+      "log": "reviewed/h02_q2b_learned_disagreement_guarded.log",
+      "exit": 1,
+      "wall_s": 0.071
+    },
+    {
+      "log": "reviewed/h03_q4_agreed_value_overwritten_guarded.build.log",
+      "exit": 0,
+      "wall_s": 0.186
+    },
+    {
+      "log": "reviewed/h03_q4_agreed_value_overwritten_guarded.log",
+      "exit": 1,
+      "wall_s": 0.072
+    },
+    {
+      "log": "reviewed/h04_q2a_single_proposer_reuses_ballot_guarded.build.log",
+      "exit": 0,
+      "wall_s": 0.161
+    },
+    {
+      "log": "reviewed/h04_q2a_single_proposer_reuses_ballot_guarded.log",
+      "exit": 1,
+      "wall_s": 0.069
+    },
+    {
+      "log": "c1/explore.build.log",
+      "exit": 0,
+      "wall_s": 0.19
+    },
+    {
+      "log": "c1/h01_q2a_two_proposers_same_ballot.build.log",
+      "exit": 0,
+      "wall_s": 0.187
+    },
+    {
+      "log": "c1/h01_q2a_two_proposers_same_ballot.log",
+      "exit": 2,
+      "wall_s": 0.07
+    },
+    {
+      "log": "c1/h02_q2b_learned_disagreement.build.log",
+      "exit": 0,
+      "wall_s": 0.163
+    },
+    {
+      "log": "c1/h02_q2b_learned_disagreement.log",
+      "exit": 2,
+      "wall_s": 0.064
+    },
+    {
+      "log": "c1/h03_q4_agreed_value_overwritten.build.log",
+      "exit": 0,
+      "wall_s": 0.186
+    },
+    {
+      "log": "c1/h03_q4_agreed_value_overwritten.log",
+      "exit": 2,
+      "wall_s": 0.07
+    },
+    {
+      "log": "c1/h04_q2a_single_proposer_reuses_ballot.build.log",
+      "exit": 0,
+      "wall_s": 0.161
+    },
+    {
+      "log": "c1/h04_q2a_single_proposer_reuses_ballot.log",
+      "exit": 2,
+      "wall_s": 0.065
+    },
+    {
+      "log": "c1/h08_q3_nil_command_mid_round.build.log",
+      "exit": 0,
+      "wall_s": 0.177
+    },
+    {
+      "log": "c1/h08_q3_nil_command_mid_round.log",
+      "exit": 0,
+      "wall_s": 0.077
+    },
+    {
+      "log": "c1/h09_q1_int64_boundary.build.log",
+      "exit": 0,
+      "wall_s": 0.16
+    },
+    {
+      "log": "c1/h09_q1_int64_boundary.log",
+      "exit": 0,
+      "wall_s": 0.072
+    },
+    {
+      "log": "c1/h10_q6_timer_always_enabled.build.log",
+      "exit": 0,
+      "wall_s": 0.162
+    },
+    {
+      "log": "c1/h10_q6_timer_always_enabled.log",
+      "exit": 0,
+      "wall_s": 0.068
+    },
+    {
+      "log": "c1/h11_q7_single_proposer_fair_schedule.build.log",
+      "exit": 0,
+      "wall_s": 0.192
+    },
+    {
+      "log": "c1/h11_q7_single_proposer_fair_schedule.log",
+      "exit": 0,
+      "wall_s": 0.072
+    },
+    {
+      "log": "c1/h12_q7_adversarial_successor_choice.build.log",
+      "exit": 0,
+      "wall_s": 0.16
+    },
+    {
+      "log": "c1/h12_q7_adversarial_successor_choice.log",
+      "exit": 1,
+      "wall_s": 0.519
+    },
+    {
+      "log": "c1/h13_q7_nil_node_never_catches_up.build.log",
+      "exit": 0,
+      "wall_s": 0.161
+    },
+    {
+      "log": "c1/h13_q7_nil_node_never_catches_up.log",
+      "exit": 1,
+      "wall_s": 0.078
+    },
+    {
+      "log": "c1/h14_q8_dueling_proposers.build.log",
+      "exit": 0,
+      "wall_s": 0.16
+    },
+    {
+      "log": "c1/h14_q8_dueling_proposers.log",
+      "exit": 1,
+      "wall_s": 0.09
+    },
+    {
+      "log": "c1/h15_q8_single_proposer_self_preemption.build.log",
+      "exit": 0,
+      "wall_s": 0.199
+    },
+    {
+      "log": "c1/h15_q8_single_proposer_self_preemption.log",
+      "exit": 1,
+      "wall_s": 0.091
+    },
+    {
+      "log": "c1/u01_unusual_behaviours.build.log",
+      "exit": 0,
+      "wall_s": 0.165
+    },
+    {
+      "log": "c1/u01_unusual_behaviours.log",
+      "exit": 2,
+      "wall_s": 0.07
+    },
+    {
+      "log": "c1/h01_q2a_two_proposers_same_ballot_guarded.build.log",
+      "exit": 0,
+      "wall_s": 0.159
+    },
+    {
+      "log": "c1/h01_q2a_two_proposers_same_ballot_guarded.log",
+      "exit": 0,
+      "wall_s": 0.081
+    },
+    {
+      "log": "c1/h02_q2b_learned_disagreement_guarded.build.log",
+      "exit": 0,
+      "wall_s": 0.171
+    },
+    {
+      "log": "c1/h02_q2b_learned_disagreement_guarded.log",
+      "exit": 0,
+      "wall_s": 0.071
+    },
+    {
+      "log": "c1/h03_q4_agreed_value_overwritten_guarded.build.log",
+      "exit": 0,
+      "wall_s": 0.158
+    },
+    {
+      "log": "c1/h03_q4_agreed_value_overwritten_guarded.log",
+      "exit": 0,
+      "wall_s": 0.065
+    },
+    {
+      "log": "c1/h04_q2a_single_proposer_reuses_ballot_guarded.build.log",
+      "exit": 0,
+      "wall_s": 0.189
+    },
+    {
+      "log": "c1/h04_q2a_single_proposer_reuses_ballot_guarded.log",
+      "exit": 0,
+      "wall_s": 0.076
+    },
+    {
+      "log": "reviewed/explore_default.log",
+      "exit": 1,
+      "wall_s": 73.293
+    },
+    {
+      "log": "reviewed/explore_nilcmd.log",
+      "exit": 1,
+      "wall_s": 19.158
+    },
+    {
+      "log": "reviewed/explore_long.log",
+      "exit": 1,
+      "wall_s": 109.639
+    },
+    {
+      "log": "reviewed/explore_unique.log",
+      "exit": 0,
+      "wall_s": 52.656
+    },
+    {
+      "log": "c1/explore_default.log",
+      "exit": 0,
+      "wall_s": 66.979
+    },
+    {
+      "log": "c1/explore_nilcmd.log",
+      "exit": 0,
+      "wall_s": 17.495
+    },
+    {
+      "log": "c1/explore_long.log",
+      "exit": 0,
+      "wall_s": 97.502
+    },
+    {
+      "log": "c1/explore_unique.log",
+      "exit": 0,
+      "wall_s": 49.26
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "method": "M4",
+  "variant": "T3",
+  "activated": null,
+  "detections": 6,
+  "population": 15,
+  "dnf_runs": [],
+  "peak_mb": 636,
+  "outcome": "DET",
+  "activation_detail": "M4 has no execution, so no marker can fire (EXPECTATIONS.md section 4: non-detection is MISS). Static probe (not scored): INJECT_HIT() reachable in [r24, r25start, r25trigger]; unreachable in [r21, r23a, r23b, r22_k1]",
+  "evidence_kind": "counterexample",
+  "evidence": "r24_mayfail (R24, allocation mayfail): 1 of 1885 properties failed: [next_int.overflow.1] line 219 arithmetic overflow on signed + in number + (signed long int)1. Counterexample for next_int.overflow.1: pre-state and input: me=2, preparing=FALSE, sender=2, ok=FALSE, reply_n_a=8646911301731221504, n_p=0, n_a=0, v_a=nil, agreed_value=\"v1\", proposer.n=0, proposer.phase=PAXOS_PHASE_ACCEPT, proposer.n_a_max=0, proposer.value=\"v2\", proposer.success_count=8, proposer.response_count=9223372036854775807, proposer.session_id=0, proposer.initial_value=nil, bits[0]=TRUE, bits[1]=TRUE, bits[2]=FALSE, msg.kind=PAXOS_ACCEPT_RESPONSE, msg.from=\"s3\", msg.to=\"s3\", msg.session_id=0, msg.ok=FALSE, msg.n_p=0; violated: arithmetic overflow on signed + in number + (signed long int)1 (file verify/inject/faults/T3/paxos.c function next_int line 219; !overflow(\"+\", PaxosInt, number, 1l)). Other failing runs: r24_nofail [next_int.overflow.1]; r25start_mayfail [next_int.overflow.1]; r25start_nofail [next_int.overflow.1]; r25trigger_mayfail [next_int.overflow.1]; r25trigger_nofail [next_int.overflow.1]",
+  "wall_s": 46.5,
+  "notes": "CBMC 6.11.0 (cbmc-6.11.0). Runs (verdict, wall, peak RSS): r21_mayfail PASS 0.6s 47MB; r21_nofail PASS 0.5s 35MB; r23a_mayfail PASS 0.8s 50MB; r23a_nofail PASS 0.7s 39MB; r23b_mayfail PASS 0.7s 43MB; r23b_nofail PASS 0.6s 37MB; r24_mayfail FAIL 5.8s 636MB; r24_nofail FAIL 3.5s 500MB; r24inv_mayfail PASS 5.7s 607MB; r24inv_nofail PASS 3.5s 494MB; r25start_mayfail FAIL 1.4s 118MB; r25start_nofail FAIL 0.6s 41MB; r25trigger_mayfail FAIL 1.8s 135MB; r25trigger_nofail FAIL 0.9s 55MB; r22_sliced_k1 PASS 2.0s 110MB. Baseline for 'passes on BASE': verify/inject/results/M4/BASE/runs.json. CBMC time 42.3 s in 15 main runs, 3 trace reruns, 7 probes; driver elapsed 46.5 s (includes waiting for the machine-wide heavy-run lock)."
+}

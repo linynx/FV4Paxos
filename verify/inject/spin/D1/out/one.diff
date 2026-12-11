@@ -1,0 +1,11 @@
+--- verify/spin/tools/one.sh	2026-11-26 00:12:58
++++ verify/inject/spin_codex/D1/tools/one.sh	2026-12-10 18:32:06
+@@ -15,7 +15,7 @@
+ set -u
+ SPINOPT=${SPINOPT--o2}
+ HERE=$(cd "$(dirname "$0")/.." && pwd)
+-ROOT=$(cd "$HERE/../.." && pwd)
++ROOT=$(cd "$HERE/../../../.." && pwd)
+ name=$1
+ sflags=$2
+ cflags=$3

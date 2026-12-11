@@ -1,0 +1,6 @@
+round 1 with s3 unreachable: learned=2, s3 agreed=nil, pending messages=0
+after 500 more rounds of the single proposer (majority {s1,s2} always delivered): s3 agreed=nil, DecideRequests sent=1503
+s3 reachable again, before any timer: pending messages=0
+one more timer on s1 -> full new round (3 new ProposeRequests): s3 agreed=v1
+RESULT: node outside the majority never learns while unreachable: OBSERVED; learns only via a whole new round: OBSERVED
+exit=0

@@ -1,0 +1,16 @@
+{
+  "id": "T2",
+  "group": "translation",
+  "c_source": "verify/inject/faults/T2/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "identity vs equality: text_equals compares lengths and data pointers instead of bytes (return left.length == right.length && (left.length == 0 || left.data == right.data)); Go compares string contents",
+  "activation": "text_equals called with equal non-zero lengths, different data pointers and equal bytes (memcmp == 0), i.e. exactly the case where the faulty result (false) differs from the original (true). Marker INJECT_HIT() at verify/inject/faults/T2/paxos.c:55; the guard and the call sit inside #ifdef INJECT_TRACE (lines 52-57), so without -DINJECT_TRACE the preprocessed file equals c1/paxos.c with only the return expression of text_equals changed (checked with clang -E -P). With -DINJECT_TRACE the guard calls memcmp only when lengths are equal, non-zero and the pointers differ, a subset of the reads c1 itself makes there; it has no other effect than incrementing inject_hit_count.",
+  "c_marker": true,
+  "go_marker": false,
+  "scored": true,
+  "target": [
+    "Q0"
+  ],
+  "trigger": "Only where two compared strings hold equal bytes at different addresses. Inside the handlers text_equals is reached only through server_index (message->from against attr->peers[i], c1/paxos.c:385, variant line 398), called by handle_reply (c1/paxos.c:437, variant line 450): a PROPOSE_RESPONSE or ACCEPT_RESPONSE in the current phase and session whose from-address is a byte-equal copy of a peer address makes server_index return SIZE_MAX and the handler return PAXOS_PANIC where Go (serverIndex compares string contents) finds the index. The handlers never call paxos_value_equals. Outside the handlers it is reached by paxos_message_equals (text_equals directly on from/to, c1/paxos.c:500, and paxos_value_equals on values) and paxos_server_equals (paxos_value_equals on v_a, value, initial_value), both public API on byte-equal values or addresses in different buffers. By code reading, harnesses that pass one shared peers array and route messages with addresses taken from it do not activate it: tests/trace.c, fuzzing/schedule.c (also used by tests/corpus.c), and the CBMC contract peers (verify/cbmc/contract.h, r21_prepare.c; the non-peer senders of r24_reply.c, \"s9\" and \"s\", differ in bytes or length). Run: the six tests/scenarios.txt cases through tests/trace.c (ASan+UBSan, -DINJECT_TRACE) gave inject_hit_count=0 and a trace identical to Go; a direct probe (smoke/probe.c) activates it (paxos_value_equals on two \"v1\" buffers: false, 1 hit; PROPOSE_RESPONSE from a byte copy of \"s2\": PAXOS_PANIC, 1 hit). Expected, not run: M5 shows it, because the verify/equiv evaluator decodes message addresses into separate buffers from the PEERS header (verify/equiv/equiv_codec.h:220-221, equiv_c.c:59), so the first prepare reply handled by s1 in S0 panics, and the equality checks of verify/equiv/equiv_eq.c compare decoded copies."
+}

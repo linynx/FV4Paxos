@@ -1,0 +1,8 @@
+# M6 example ex2_S3d_progress-dead: progress-dead in scenario S3d (variant C1)
+# path: timer s1; prepare s1->s1; promise s1->s1; DROP prepare s1->s2
+# 1 drop(s) left out: a dropped message is never delivered
+# Format: see the header of tests/scenarios.txt.
+init m6_S3d_progress-dead v1 - -
+timer 0 0 0
+deliver 1 0 0 0
+deliver 2 1 0 0

@@ -1,0 +1,8 @@
+Go event 8: chosen v1 at ballot 1 by s2, s3
+Go event 24: chosen v2 at ballot 2 by s2, s3
+model steps expected: 24 (prefix 24 + 0 x cycle 0); Go steps replayed: 24
+go test verdict line present ('ok'): True
+steps whose Go successor state differs from the model: 0
+Go successor states with agreedValue != nil: 15
+first Go chosen-agreement violation: event 24; model assertion events: [24]
+RESULT: path and chosen-agreement violation reproduced on the Go handlers

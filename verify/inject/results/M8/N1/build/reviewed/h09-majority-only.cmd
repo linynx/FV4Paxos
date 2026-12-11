@@ -1,0 +1,1 @@
+./progress.bin majority-only

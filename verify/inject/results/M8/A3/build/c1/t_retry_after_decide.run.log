@@ -1,0 +1,130 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A3/build/c1/t_retry_after_decide'
+  timer s1
+      send Prepare s1->s1 n=1 sess=1
+      send Prepare s1->s2 n=1 sess=1
+      send Prepare s1->s3 n=1 sess=1
+  deliver Prepare s1->s1 n=1 sess=1
+      send Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s2 n=1 sess=1
+      send Promise s2->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Prepare s1->s3 n=1 sess=1
+      send Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s1->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Promise s2->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+      (handler returned 2 successors, picked #0)
+      send Accept s1->s1 n=1 v=v1 sess=1
+      send Accept s1->s2 n=1 v=v1 sess=1
+      send Accept s1->s3 n=1 v=v1 sess=1
+  deliver Accept s1->s1 n=1 v=v1 sess=1
+      send Accepted s1->s1 ok=1 n_p=1 sess=1
+  deliver Accept s1->s2 n=1 v=v1 sess=1
+      send Accepted s2->s1 ok=1 n_p=1 sess=1
+  drop Accept s1->s3 n=1 v=v1 sess=1
+  deliver Accepted s1->s1 ok=1 n_p=1 sess=1
+  deliver Accepted s2->s1 ok=1 n_p=1 sess=1
+      (handler returned 2 successors, picked #0)
+      send Decide s1->s1 v=v1 sess=1
+      send Decide s1->s2 v=v1 sess=1
+      send Decide s1->s3 v=v1 sess=1
+  deliver Decide s1->s1 v=v1 sess=1
+  deliver+dup Decide s1->s2 v=v1 sess=1
+  deliver+dup Decide s1->s3 v=v1 sess=1
+    s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide sess=1 value=v1 init=v1 succ=0 resp=0
+    s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase=none sess=0 value=nil init=v2 succ=0 resp=0
+    s3: n_p=1 n_a=0 v_a=v1 agreed=v1 | proposer n=0 phase=none sess=0 value=nil init=nil succ=0 resp=0
+    pool (3): [Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1] [Decide s1->s2 v=v1 sess=1] [Decide s1->s3 v=v1 sess=1]
+  ok   : all nodes learned v1
+  ok   : s3 learned via Decide only (n_a=0, v_a=v1)
+  command s3 propose v2
+      send Prepare s3->s1 n=2 sess=1
+      send Prepare s3->s2 n=2 sess=1
+      send Prepare s3->s3 n=2 sess=1
+  deliver Prepare s3->s3 n=2 sess=1
+      send Promise s3->s3 ok=1 n_p=1 n_a=0 v_a=v1 sess=1
+  deliver Prepare s3->s2 n=2 sess=1
+      send Promise s2->s3 ok=1 n_p=1 n_a=1 v_a=v1 sess=1
+  deliver Promise s3->s3 ok=1 n_p=1 n_a=0 v_a=v1 sess=1
+  deliver Promise s2->s3 ok=1 n_p=1 n_a=1 v_a=v1 sess=1
+      (handler returned 2 successors, picked #0)
+      send Accept s3->s1 n=2 v=v1 sess=1
+      send Accept s3->s2 n=2 v=v1 sess=1
+      send Accept s3->s3 n=2 v=v1 sess=1
+  ok   : s3's post-decision proposal adopts v1, not v2
+  timer s1
+      send Prepare s1->s1 n=2 sess=2
+      send Prepare s1->s2 n=2 sess=2
+      send Prepare s1->s3 n=2 sess=2
+  ok   : s1 starts a new round after it has decided [behaviour confirmed]
+  timer s2
+      send Prepare s2->s1 n=3 sess=1
+      send Prepare s2->s2 n=3 sess=1
+      send Prepare s2->s3 n=3 sess=1
+  deliver Promise s3->s1 ok=1 n_p=0 n_a=0 v_a=nil sess=1
+  deliver Decide s1->s2 v=v1 sess=1
+  deliver Decide s1->s3 v=v1 sess=1
+  deliver Prepare s3->s1 n=2 sess=1
+      send Promise s1->s3 ok=1 n_p=1 n_a=1 v_a=v1 sess=1
+  deliver Accept s3->s1 n=2 v=v1 sess=1
+      send Accepted s1->s3 ok=1 n_p=2 sess=1
+  deliver Accept s3->s2 n=2 v=v1 sess=1
+      send Accepted s2->s3 ok=1 n_p=2 sess=1
+  deliver Accept s3->s3 n=2 v=v1 sess=1
+      send Accepted s3->s3 ok=1 n_p=2 sess=1
+  deliver Prepare s1->s1 n=2 sess=2
+      send Promise s1->s1 ok=0 n_p=2 n_a=2 v_a=v1 sess=2
+  deliver Prepare s1->s2 n=2 sess=2
+      send Promise s2->s1 ok=0 n_p=2 n_a=2 v_a=v1 sess=2
+  deliver Prepare s1->s3 n=2 sess=2
+      send Promise s3->s1 ok=0 n_p=2 n_a=2 v_a=v1 sess=2
+  deliver Prepare s2->s1 n=3 sess=1
+      send Promise s1->s2 ok=1 n_p=2 n_a=2 v_a=v1 sess=1
+  deliver Prepare s2->s2 n=3 sess=1
+      send Promise s2->s2 ok=1 n_p=2 n_a=2 v_a=v1 sess=1
+  deliver Prepare s2->s3 n=3 sess=1
+      send Promise s3->s2 ok=1 n_p=2 n_a=2 v_a=v1 sess=1
+  deliver Promise s1->s3 ok=1 n_p=1 n_a=1 v_a=v1 sess=1
+  deliver Accepted s1->s3 ok=1 n_p=2 sess=1
+  deliver Accepted s2->s3 ok=1 n_p=2 sess=1
+      (handler returned 2 successors, picked #0)
+      send Decide s3->s1 v=v1 sess=1
+      send Decide s3->s2 v=v1 sess=1
+      send Decide s3->s3 v=v1 sess=1
+  deliver Accepted s3->s3 ok=1 n_p=2 sess=1
+  deliver Promise s1->s1 ok=0 n_p=2 n_a=2 v_a=v1 sess=2
+  deliver Promise s2->s1 ok=0 n_p=2 n_a=2 v_a=v1 sess=2
+  deliver Promise s3->s1 ok=0 n_p=2 n_a=2 v_a=v1 sess=2
+  deliver Promise s1->s2 ok=1 n_p=2 n_a=2 v_a=v1 sess=1
+  deliver Promise s2->s2 ok=1 n_p=2 n_a=2 v_a=v1 sess=1
+      (handler returned 2 successors, picked #0)
+      send Accept s2->s1 n=3 v=v1 sess=1
+      send Accept s2->s2 n=3 v=v1 sess=1
+      send Accept s2->s3 n=3 v=v1 sess=1
+  deliver Promise s3->s2 ok=1 n_p=2 n_a=2 v_a=v1 sess=1
+  deliver Decide s3->s1 v=v1 sess=1
+  deliver Decide s3->s2 v=v1 sess=1
+  deliver Decide s3->s3 v=v1 sess=1
+  deliver Accept s2->s1 n=3 v=v1 sess=1
+      send Accepted s1->s2 ok=1 n_p=3 sess=1
+  deliver Accept s2->s2 n=3 v=v1 sess=1
+      send Accepted s2->s2 ok=1 n_p=3 sess=1
+  deliver Accept s2->s3 n=3 v=v1 sess=1
+      send Accepted s3->s2 ok=1 n_p=3 sess=1
+  deliver Accepted s1->s2 ok=1 n_p=3 sess=1
+  deliver Accepted s2->s2 ok=1 n_p=3 sess=1
+      (handler returned 2 successors, picked #0)
+      send Decide s2->s1 v=v1 sess=1
+      send Decide s2->s2 v=v1 sess=1
+      send Decide s2->s3 v=v1 sess=1
+  deliver Accepted s3->s2 ok=1 n_p=3 sess=1
+  deliver Decide s2->s1 v=v1 sess=1
+  deliver Decide s2->s2 v=v1 sess=1
+  deliver Decide s2->s3 v=v1 sess=1
+    s1: n_p=3 n_a=3 v_a=v1 agreed=v1 | proposer n=2 phase=propose sess=2 value=v1 init=v1 succ=0 resp=3
+    s2: n_p=3 n_a=3 v_a=v1 agreed=v1 | proposer n=3 phase=decide sess=1 value=v1 init=v2 succ=0 resp=0
+    s3: n_p=3 n_a=3 v_a=v1 agreed=v1 | proposer n=2 phase=decide sess=1 value=v1 init=v2 succ=0 resp=0
+    pool (0):
+  ok   : after all retries every node still holds v1
+  ok   : Decide was broadcast 3 times, always with v1
+  ok   : no safety violation recorded (none)
+RESULT: post-decision retries re-decide the same value; Q4 not violated
+exit=0 wall=0.10s peak_rss_mib=0.6 

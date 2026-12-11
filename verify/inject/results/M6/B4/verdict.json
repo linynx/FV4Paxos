@@ -1,0 +1,15 @@
+{
+  "method": "M6",
+  "variant": "B4",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "Go marker (INJECT_TRACE_FILE) fired in 2 of 10 scenario processes: S3r,S1b; not in: S3,S3d,S1c,S0,S1a,S2a,S2b,S2c",
+  "evidence_kind": "counterexample",
+  "evidence": "S3r event 14: Q5b: s1 emitted DecideRequest(\"v1\") sid=2, ballot 2, but chosenAt(2,\"v1\") is false; votes={(s1,1,\"v1\") (s2,1,\"v1\")}; path: timer s1; prepare s1->s1; promise s1->s1; prepare s1->s2; promise s2->s1 #0/2; accept-request s1->s1; accept-request s1->s2; timer s1; prepare s1->s1; promise s1->s1; prepare s1->s2; promise s2->s1 #0/2; accept-response s1->s1; accept-response s2->s1 #0/2; fixture verify/inject/results/M6/B4/ex1_S3r_alarm.fixture.txt; replay: Go variant reached, C variant reached, Go BASE different-end-state",
+  "detections": 2,
+  "population": 10,
+  "wall_s": 498.2,
+  "peak_mb": 3123,
+  "dnf_runs": [],
+  "notes": "S3: alarms 0, goal s1+s2_learned states 1, terminals by learners [2, 0, 1, 0] (BASE [2, 0, 1, 0]), dead 2 (live on BASE 0), activated False | S3d: alarms 0, goal s1+s2_learned states 1, terminals by learners [6, 1, 1, 0] (BASE [6, 1, 1, 0]), dead 16 (live on BASE 0), activated False | S1c: alarms 0, goal all3_learned states 991, terminals by learners [0, 0, 0, 4] (BASE [0, 0, 0, 4]), dead 0 (live on BASE 0), activated False | S0: alarms 0, goal all3_learned states 79, terminals by learners [0, 0, 0, 1] (BASE [0, 0, 0, 1]), dead 0 (live on BASE 0), activated False | S3r: alarms 50 Q5a:24,Q5b:26, first alarm Q5b at event 14, goal s1+s2_learned states 103, terminals by learners [18, 0, 9, 0] (BASE [14, 0, 9, 0]), dead 346 (live on BASE 0), diagnostic only: 4 terminal state(s) below the BASE maximum (2 learners) in 2 class(es) absent on BASE, e.g. 'learned=0 s1:phase=accept,sid=2,N=2,ok=0/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4', activated True | S1a: alarms 0, goal all3_learned states 1636, terminals by learners [20, 0, 4, 8] (BASE [20, 0, 4, 8]), dead 7062 (live on BASE 0), activated False | S2a: alarms 0, goal all3_learned states 17242, terminals by learners [0, 0, 0, 4] (BASE [0, 0, 0, 4]), dead 0 (live on BASE 0), activated False | S2b: alarms 0, goal all3_learned states 562908, terminals by learners [0, 0, 0, 15] (BASE [0, 0, 0, 15]), activated False | S1b: alarms 134526 Q5a:58872,Q5b:75654, first alarm Q5b at event 14, goal all3_learned states 817924, terminals by learners [15, 0, 0, 27] (BASE [4, 0, 0, 27]), diagnostic only: 11 terminal state(s) below the BASE maximum (3 learners) in 2 class(es) absent on BASE, e.g. 'learned=0 s1:phase=accept,sid=2,N=2,ok=0/3 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=0', activated True | S2c: alarms 0, goal all3_learned states 1335274, terminals by learners [0, 0, 0, 58] (BASE [0, 0, 0, 58]), activated False"
+}

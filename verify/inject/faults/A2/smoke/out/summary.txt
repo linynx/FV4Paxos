@@ -1,0 +1,10 @@
+A2 smoke 2026-12-10T22:05:25Z head=a73e7e8 go1.25.1 Apple clang version 21.0.0 (clang-2100.4.1.1)
+A2 all exit=0 sanitizer=clean hits=1
+BASE all exit=0 sanitizer=clean hits=none
+all: go_lines=642 a2_lines=642 go_vs_a2=DIFFER first_diff_line=277 go_vs_base=IDENTICAL
+case bfs1: exit=0 sanitizer=clean hits=0 go_vs_a2=IDENTICAL
+case basic2: exit=0 sanitizer=clean hits=1 go_vs_a2=DIFFER first_diff_line=155
+case retries: exit=0 sanitizer=clean hits=0 go_vs_a2=IDENTICAL
+case single: exit=0 sanitizer=clean hits=0 go_vs_a2=IDENTICAL
+case even: exit=0 sanitizer=clean hits=0 go_vs_a2=IDENTICAL
+case adopt: exit=0 sanitizer=clean hits=0 go_vs_a2=IDENTICAL

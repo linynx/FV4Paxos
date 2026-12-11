@@ -1,0 +1,33 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A4/build/reviewed/h01_q2a_two_proposers_same_ballot'
+H1: two proposers, same ballot
+  [1] timer s1
+  [2] timer s2
+  [3] deliver PREPARE(n=1) s1->s1 sess=1
+  [4] deliver PREPARE(n=1) s1->s2 sess=1
+  [5] deliver PREPARE(n=1) s2->s2 sess=1
+  [6] deliver PREPARE(n=1) s2->s3 sess=1
+  [7] deliver PROMISE(ok=1 n_p=0 n_a=0 v_a=nil) s1->s1 sess=1
+  [8] deliver PROMISE(ok=1 n_p=0 n_a=0 v_a=nil) s2->s1 sess=1
+    handler offered 2 successors; picking #0 (advance)
+  [9] deliver PROMISE(ok=1 n_p=1 n_a=0 v_a=nil) s2->s2 sess=1
+  [10] deliver PROMISE(ok=1 n_p=0 n_a=0 v_a=nil) s3->s2 sess=1
+    handler offered 2 successors; picking #0 (advance)
+  [11] deliver ACCEPT(n=1, v1) s1->s1 sess=1
+    s1 accepted (n=1, v1)
+  [12] deliver ACCEPT(n=1, v1) s1->s2 sess=1
+    s2 accepted (n=1, v1)
+  [13] deliver ACCEPT(n=1, v2) s2->s2 sess=1
+    s2 accepted (n=1, v2)
+  [14] deliver ACCEPT(n=1, v2) s2->s3 sess=1
+    s3 accepted (n=1, v2)
+    !! Q2a violated at step 14: both values chosen: v1 accepted by a majority at n=1, v2 at n=1 (same proposal number)
+  state after both ACCEPT broadcasts reached a majority:
+    s1: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=1 phase=accept sess=1 value=v1 succ=0 resp=0 init=v1
+    s2: n_p=1 n_a=1 v_a=v2 agreed=nil | proposer n=1 phase=accept sess=1 value=v2 succ=0 resp=0 init=v2
+    s3: n_p=1 n_a=1 v_a=v2 agreed=nil | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    pool: 8 messages
+  accepted (1,v1) by 2 acceptors; accepted (1,v2) by 2 acceptors
+  VIOLATION Q2a: both values chosen: v1 accepted by a majority at n=1, v2 at n=1 (same proposal number)
+RESULT H1: Q2a VIOLATED
+
+exit=1 wall_s=0.200

@@ -1,0 +1,12 @@
+init adopt v1 v2 -
+timer 0 0 0
+deliver 1 0 1 0
+deliver 2 1 0 0
+deliver 3 0 2 0
+deliver 4 3 0 0
+deliver 5 4 1 0
+timer 6 1 0
+deliver 7 6 1 0
+deliver 8 7 0 0
+deliver 9 6 2 0
+deliver 10 9 0 0

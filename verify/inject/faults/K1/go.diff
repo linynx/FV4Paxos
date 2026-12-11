@@ -1,0 +1,20 @@
+--- go_original/pkg/paxos/server.go	2026-11-25 08:14:12
++++ verify/inject/faults/K1/server.go	2026-12-10 16:53:43
+@@ -169,7 +169,7 @@
+ 				}
+ 			}
+ 
+-			if cur.proposer.SuccessCount >= (total/2)+1 {
++			if cur.proposer.SuccessCount >= (total/2) {
+ 				// branch: move to Accept
+ 				movingNode := cur.copy()
+ 				movingNode.proposer.Phase = Accept
+@@ -234,7 +234,7 @@
+ 				cur.proposer.SuccessCount++
+ 			}
+ 
+-			if cur.proposer.SuccessCount >= (total/2)+1 {
++			if cur.proposer.SuccessCount >= (total/2) {
+ 				// branch: move to Decide
+ 				movingNode := cur.copy()
+ 				movingNode.proposer.Phase = Decide

@@ -1,0 +1,13 @@
+t00_harness_selftest exit=0 :: RESULT: 4/4 oracles fired as expected
+t01_dueling exit=0 :: VERDICT H1: confirmed - 40 rounds of duelling proposers, every message delivered, no Decide sent, no node learned; the round pattern repeats (lasso)
+t02_timer_livelock exit=0 :: VERDICT H2: confirmed - with the timer firing between request and response, 100 timeouts of a single proposer, every message delivered, no node learned
+t03_branch_trap exit=0 :: VERDICT H3: confirmed - no node learns although every message among the majority {s1,s2} is delivered
+t04_catchup exit=0 :: VERDICT H5: refuted - the lagging proposer always catches up (its own promise raises n_p by one per round), but it needs gap+1 timeouts because rejection hints are ignored
+t05_same_ballot exit=0 :: VERDICT H6: refuted - ballots are reused (A: two proposers, B: one proposer across sessions), but only one session per ballot can collect a majority of promises; Q2a/Q2b/Q5b and the ballot->value invariant held
+t06_decide_overwrite exit=0 :: VERDICT H7: refuted as a safety defect - the inconsistent (n_a, v_a) pair is real (confirmed), but the overwrite only ever installs the chosen value, and any quorum also contains a node with n_a >= the chosen ballot, so no second value was chosen
+t07_after_decision exit=0 :: VERDICT H8: refuted - agreed_value never changed (Q4, Q2b held); confirmed side observation: the decided system is never quiescent, each timeout replays a full 15-message round
+t08_dropped_decide exit=0 :: VERDICT H4: confirmed (B) under the reading that any node whose timer keeps firing is a proposer: s3 never learns although s2 knows v1; refuted (A) when the retrying node has its own value
+t09_dup_stale exit=0 :: VERDICT H10: confirmed - duplicates and stale responses were never counted; every Decide broadcast was backed by a majority that accepted (b, v) (harness Q5b/Q5a checks passed)
+t10_c_safety exit=0 :: VERDICT H12: confirmed - no ASan/UBSan report on any of the paths above (PANIC is returned, not undefined behaviour)
+t11_deadlock exit=0 :: VERDICT H13: confirmed - an event (the timer) is enabled in every undecided state checked; with all-nil inputs it is only a stuttering step
+t12_equals_hash exit=0 :: RESULT: U1-U5 observed as described

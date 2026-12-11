@@ -24,7 +24,7 @@ sh verify/spin/run.sh r50        # one group
 
 | Item | Value |
 | --- | --- |
-| SPIN | `Spin Version 6.5.2 -- 6 December 2019` (`/opt/homebrew/bin/spin`) |
+| SPIN | `Spin Version 6.5.2 -- 6 December 2019` (on PATH) |
 | C compiler | `Apple clang version 21.0.0 (clang-2100.4.1.1)` |
 | Python / Go (replays only) | 3.15.2 / go1.25.1 darwin/arm64 |
 | Host | Darwin 27.2.0 arm64 |
@@ -177,7 +177,7 @@ Notes.
 - S2a: the model has 2 states and 2 edges more than the SCENARIOS.md table.
   It counts the initial state, the state between the two leading timers, and
   the two timer edges; the Go search of `verify/equiv`
-  (`out/scen/S2a_search.log`: `states=152462 edges=796736 timer_events=2`)
+  ([duel search log](../equiv/out/scen/S2a_search.log): `states=152462 edges=796736 timer_events=2`)
   counts the same way and agrees exactly. I did not inspect how the pilot that
   produced 152,460 counted, so "the pilot starts after both timers" is the
   likely explanation, not a checked one.
@@ -759,3 +759,9 @@ letters D/T/Q/W as in section 5.
 | `out/` | logs (`NAME.log`), trails, replays (`NAME.trace.txt`), conformance reports (`*.conf.txt`), matrices (`r52*_matrix_*.md`), `env.txt`, `run_stdout.txt`, `summary.md` |
 | `attempts/` | logs of two superseded attempts and of the stutter artefact (not reproduced by `run.sh`) |
 | `build/` | generated verifiers (ignored by git, recreated by `run.sh`) |
+
+## Retained evidence and reruns
+
+The verifier executables, generated `pan.*`, build-local model and trail copies, and Go replay overlay are generated output. Use `sh verify/spin/run.sh r50 r51 r52 r53` in a reproduction copy to generate them. [Recorded logs, trails, and replay fixtures](out/) · [Earlier failed attempts](attempts/)
+
+To inspect a retained trail in a reproduction copy, invoke `sh verify/spin/tools/replay.sh NAME "SPIN_DEFINES"` with the exact flags in that run’s log. The helper uses the build trail if present and otherwise stages the retained trail and model. Use the original `go_replay.sh` arguments to regenerate the Go overlay from the fixture.

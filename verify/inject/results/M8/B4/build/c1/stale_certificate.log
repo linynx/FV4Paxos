@@ -1,0 +1,1 @@
+Assertion failed: (net.nodes[S1].attribute.proposer.n == 2 && net.decide_messages == 3), function stale_certificate, file review_checks.c, line 359.

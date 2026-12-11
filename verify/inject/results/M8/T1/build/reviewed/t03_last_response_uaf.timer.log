@@ -1,0 +1,108 @@
+  step: timer s2
+    + Prepare(s2->s1 sess=1 n=1)
+    + Prepare(s2->s2 sess=1 n=1)
+    + Prepare(s2->s3 sess=1 n=1)
+  step: deliver Prepare(s2->s2 sess=1 n=1)
+    + PrepareResp(s2->s2 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: timer s1
+    + Prepare(s1->s1 sess=1 n=1)
+    + Prepare(s1->s2 sess=1 n=1)
+    + Prepare(s1->s3 sess=1 n=1)
+  step: deliver Prepare(s1->s2 sess=1 n=1)
+    + PrepareResp(s2->s1 sess=1 ok=0 n_p=1 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s1 sess=1 n=1)
+    + PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s3 sess=1 n=1)
+    + PrepareResp(s3->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s2->s1 sess=1 ok=0 n_p=1 n_a=0 v_a=nil)
+  successors offered: 1
+  step: deliver PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  successors offered: 1
+  step: deliver PrepareResp(s3->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+    + Accept(s1->s1 sess=1 n=1 v=v1)
+    + Accept(s1->s2 sess=1 n=1 v=v1)
+    + Accept(s1->s3 sess=1 n=1 v=v1)
+  successors offered: 1
+  s1: n_p=1 n_a=0 v_a=nil agreed=nil | prop n=1 phase=accept val=v1 succ=0 resp=0 sess=1 init=v1
+  s2: n_p=1 n_a=0 v_a=nil agreed=nil | prop n=1 phase=propose val=v2 succ=0 resp=0 sess=1 init=v2
+  s3: n_p=1 n_a=0 v_a=nil agreed=nil | prop n=0 phase= val=nil succ=0 resp=0 sess=0 init=nil
+s1 now in phase accept, responses=0x602000000b70
+firing s1's timer instead...
+=================================================================
+==76618==ERROR: AddressSanitizer: attempting double-free on 0x602000000b70 in thread T0:
+==76618==WARNING: external symbolizer didn't start up correctly!
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x101759368"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eb35ac"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eb4f48"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100ea5f1c"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100ea54b8"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x1987ccd78"
+    #0 0x000101759368 in free+0x7c (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000100eb35ac in paxos_start_propose+0x6f4 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x10000f5ac)
+    #2 0x000100eb4f48 in paxos_trigger_timer+0x344 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x100010f48)
+    #3 0x000100ea5f1c in timer+0x2e4 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x100001f1c)
+    #4 0x000100ea54b8 in main+0xbc0 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x1000014b8)
+    #5 0x0001987ccd78 in start+0x19f8 (/usr/lib/dyld:arm64e+0x31d78)
+
+0x602000000b70 is located 0 bytes inside of 3-byte region [0x602000000b70,0x602000000b73)
+freed by thread T0 here:
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x101759368"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eb1fe4"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eb8bc8"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eb52b0"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eab874"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100ea6618"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100ea50dc"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x1987ccd78"
+    #0 0x000101759368 in free+0x7c (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000100eb1fe4 in paxos_server_free+0x188 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x10000dfe4)
+    #2 0x000100eb8bc8 in handle_reply+0x1de8 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x100014bc8)
+    #3 0x000100eb52b0 in paxos_message_handler+0x20c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x1000112b0)
+    #4 0x000100eab874 in deliver_pick+0xa08 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x100007874)
+    #5 0x000100ea6618 in deliver+0x24 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x100002618)
+    #6 0x000100ea50dc in main+0x7e4 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x1000010dc)
+    #7 0x0001987ccd78 in start+0x19f8 (/usr/lib/dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x101759560"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eb14a0"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eb3424"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eb4f48"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100ea5f1c"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100ea4d1c"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x1987ccd78"
+    #0 0x000101759560 in calloc+0x80 (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x000100eb14a0 in new_responses+0x3c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x10000d4a0)
+    #2 0x000100eb3424 in paxos_start_propose+0x56c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x10000f424)
+    #3 0x000100eb4f48 in paxos_trigger_timer+0x344 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x100010f48)
+    #4 0x000100ea5f1c in timer+0x2e4 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x100001f1c)
+    #5 0x000100ea4d1c in main+0x424 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x100000d1c)
+    #6 0x0001987ccd78 in start+0x19f8 (/usr/lib/dyld:arm64e+0x31d78)
+
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x101759368"
+==76618==WARNING: Can't read from symbolizer at fd 3
+==76618==WARNING: atos failed to symbolize address "0x100eb35ac"
+SUMMARY: AddressSanitizer: double-free (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t03_last_response_uaf:arm64+0x10000f5ac) in paxos_start_propose+0x6f4
+==76618==ABORTING

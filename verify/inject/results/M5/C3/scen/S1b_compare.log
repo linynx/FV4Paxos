@@ -1,0 +1,4 @@
+COMPARE label=C3:S1b records=6824 input_lines_equal=6824 c_status_ok=6824 set_equal=6824 ordered_equal=6824 multiset_equal=6824 nil_flag_equal=6824 mismatching_records=0
+COMPARE_DIRECTIONS label=C3:S1b go_successors_missing_in_c=0 (in 0 records) c_successors_missing_in_go=0 (in 0 records)
+COMPARE_TOTALS label=C3:S1b go_successors=7135 c_successors=7135 go_two_successor_records=311 c_two_successor_records=311
+COMPARE_MISMATCH_KINDS label=C3:S1b status_not_ok=0 successor_count_differs=0 same_count_node_state_differs=0 same_count_same_node_states_outbox_differs=0 first_ids=

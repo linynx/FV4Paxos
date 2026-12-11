@@ -1,0 +1,1 @@
+Assertion failed: (learned(&s, S3) == 1), function command_clears, file safety-q4.c, line 29.

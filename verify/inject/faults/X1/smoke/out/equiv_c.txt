@@ -1,0 +1,1 @@
+c equivalence: totals 0..4096, success -3..total+3, checked=8419335 differ=0

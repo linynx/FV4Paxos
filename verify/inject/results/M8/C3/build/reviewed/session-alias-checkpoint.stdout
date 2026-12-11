@@ -1,0 +1,2 @@
+seeded replay: 3 uncertified Decide messages; s1 changed v1 to v2 before v2 was chosen
+seeded replay: two later Accept deliveries chose v2 after v1; full counter traversal omitted

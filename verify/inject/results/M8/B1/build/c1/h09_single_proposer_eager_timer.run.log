@@ -1,0 +1,6 @@
+command [./c1/h09_single_proposer_eager_timer] [100]
+  after 100 timeouts: s1 n=100 session=100 phase=propose, pending messages=3, accepts=0
+[H9] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=nil s2=nil s3=nil
+RESULT: confirmed (single eager proposer never completes a round)
+wall_s=0.074 sampled_group_rss_bytes=32768 child_maxrss_bytes=17727488
+exit=0

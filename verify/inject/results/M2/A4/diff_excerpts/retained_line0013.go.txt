@@ -1,0 +1,556 @@
+PAXOS_TRACE CASE 12 bytes=54
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=s:v1 timer=true hash_without_timer=e4f4367c4b1b1b8b
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=84d26e69f4c8bb9a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=24aae8998da833f9
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 0
+PAXOS_TRACE STEP 0 opcode=194 selector=0 kind=3 index=0 second=false
+PAXOS_TRACE SUCCESSORS 1/false chosen=0
+PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=24369b3bd377625d
+PAXOS_TRACE OUT 3
+PAXOS_TRACE MESSAGE PRQ s1 s1 1 1 hash=deeaee1ba9ebb9f7
+PAXOS_TRACE MESSAGE PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE MESSAGE PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=24369b3bd377625d
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=84d26e69f4c8bb9a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=24aae8998da833f9
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 3
+PAXOS_TRACE PENDING PRQ s1 s1 1 1 hash=deeaee1ba9ebb9f7
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE STEP 1 opcode=255 selector=255 kind=3 index=0 second=false
+PAXOS_TRACE SUCCESSORS 1/false chosen=0
+PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=8fc34a62fa78fd80
+PAXOS_TRACE OUT 3
+PAXOS_TRACE MESSAGE PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE MESSAGE PRQ s1 s2 2 1 hash=8d1fc0ca3a1cdcb5
+PAXOS_TRACE MESSAGE PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=8fc34a62fa78fd80
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=84d26e69f4c8bb9a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=24aae8998da833f9
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 6
+PAXOS_TRACE PENDING PRQ s1 s1 1 1 hash=deeaee1ba9ebb9f7
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s1 s2 2 1 hash=8d1fc0ca3a1cdcb5
+PAXOS_TRACE PENDING PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE STEP 2 opcode=16 selector=120 kind=4 index=0 second=false
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=3 initial=s:v1 timer=true hash_without_timer=295f03a2f383bbc7
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=84d26e69f4c8bb9a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=24aae8998da833f9
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 9
+PAXOS_TRACE PENDING PRQ s1 s1 1 1 hash=deeaee1ba9ebb9f7
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s1 s2 2 1 hash=8d1fc0ca3a1cdcb5
+PAXOS_TRACE PENDING PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE STEP 3 opcode=64 selector=132 kind=4 index=0 second=false
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=d3218ef7f3eb3dca
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=84d26e69f4c8bb9a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=24aae8998da833f9
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 12
+PAXOS_TRACE PENDING PRQ s1 s1 1 1 hash=deeaee1ba9ebb9f7
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s1 s2 2 1 hash=8d1fc0ca3a1cdcb5
+PAXOS_TRACE PENDING PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s1 s3 4 1 hash=fb10c96377fcd90e
+PAXOS_TRACE STEP 4 opcode=214 selector=224 kind=4 index=2 second=true
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=d3218ef7f3eb3dca
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=84d26e69f4c8bb9a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=585600ca2b4fbceb
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 15
+PAXOS_TRACE PENDING PRQ s1 s1 1 1 hash=deeaee1ba9ebb9f7
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s1 s2 2 1 hash=8d1fc0ca3a1cdcb5
+PAXOS_TRACE PENDING PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s1 s3 4 1 hash=fb10c96377fcd90e
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE PENDING PRQ s3 s2 1 1 hash=d4345e951b8f03ee
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE STEP 5 opcode=126 selector=64 kind=0 index=4 second=true
+PAXOS_TRACE INPUT PRQ s1 s2 2 1 hash=8d1fc0ca3a1cdcb5
+PAXOS_TRACE SUCCESSORS 1/false chosen=0
+PAXOS_TRACE SUCCESSOR me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 1
+PAXOS_TRACE MESSAGE PRS s2 s1 2 true 0 0 nil hash=90839a977dca46a7
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=d3218ef7f3eb3dca
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=585600ca2b4fbceb
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 15
+PAXOS_TRACE PENDING PRQ s1 s1 1 1 hash=deeaee1ba9ebb9f7
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRS s2 s1 2 true 0 0 nil hash=90839a977dca46a7
+PAXOS_TRACE PENDING PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s1 s3 4 1 hash=fb10c96377fcd90e
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE PENDING PRQ s3 s2 1 1 hash=d4345e951b8f03ee
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE STEP 6 opcode=122 selector=17 kind=2 index=11 second=false
+PAXOS_TRACE INPUT PRQ s1 s3 4 1 hash=fb10c96377fcd90e
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=d3218ef7f3eb3dca
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=585600ca2b4fbceb
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 14
+PAXOS_TRACE PENDING PRQ s1 s1 1 1 hash=deeaee1ba9ebb9f7
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRS s2 s1 2 true 0 0 nil hash=90839a977dca46a7
+PAXOS_TRACE PENDING PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE PENDING PRQ s3 s2 1 1 hash=d4345e951b8f03ee
+PAXOS_TRACE STEP 7 opcode=0 selector=0 kind=0 index=0 second=false
+PAXOS_TRACE INPUT PRQ s1 s1 1 1 hash=deeaee1ba9ebb9f7
+PAXOS_TRACE SUCCESSORS 1/false chosen=0
+PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 1
+PAXOS_TRACE MESSAGE PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=585600ca2b4fbceb
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 14
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRS s2 s1 2 true 0 0 nil hash=90839a977dca46a7
+PAXOS_TRACE PENDING PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE PENDING PRQ s3 s2 1 1 hash=d4345e951b8f03ee
+PAXOS_TRACE STEP 8 opcode=26 selector=26 kind=2 index=13 second=false
+PAXOS_TRACE INPUT PRQ s3 s2 1 1 hash=d4345e951b8f03ee
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=585600ca2b4fbceb
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 13
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRS s2 s1 2 true 0 0 nil hash=90839a977dca46a7
+PAXOS_TRACE PENDING PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE STEP 9 opcode=26 selector=3 kind=2 index=5 second=false
+PAXOS_TRACE INPUT PRQ s1 s3 2 1 hash=fb10cf6377fce3d8
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=585600ca2b4fbceb
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 12
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRS s2 s1 2 true 0 0 nil hash=90839a977dca46a7
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE STEP 10 opcode=34 selector=26 kind=4 index=2 second=true
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 15
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRS s2 s1 2 true 0 0 nil hash=90839a977dca46a7
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s1 2 1 hash=0276e1cbe841fc8c
+PAXOS_TRACE PENDING PRQ s3 s2 2 1 hash=d4345f951b8f053b
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE STEP 11 opcode=26 selector=26 kind=2 index=13 second=false
+PAXOS_TRACE INPUT PRQ s3 s2 2 1 hash=d4345f951b8f053b
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 14
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRS s2 s1 2 true 0 0 nil hash=90839a977dca46a7
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s1 2 1 hash=0276e1cbe841fc8c
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE STEP 12 opcode=26 selector=26 kind=2 index=4 second=false
+PAXOS_TRACE INPUT PRS s2 s1 2 true 0 0 nil hash=90839a977dca46a7
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 13
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s1 2 1 hash=0276e1cbe841fc8c
+PAXOS_TRACE STEP 13 opcode=26 selector=45 kind=2 index=7 second=false
+PAXOS_TRACE INPUT PRQ s1 s2 3 1 hash=8d1fc1ca3a1cde06
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 12
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s3 s1 2 1 hash=0276e1cbe841fc8c
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE STEP 14 opcode=26 selector=26 kind=2 index=5 second=false
+PAXOS_TRACE INPUT PRQ s3 s1 1 1 hash=0276decbe841f7a5
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 11
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s3 s1 2 1 hash=0276e1cbe841fc8c
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE STEP 15 opcode=26 selector=26 kind=2 index=2 second=false
+PAXOS_TRACE INPUT PRQ s1 s3 1 1 hash=fb10cc6377fcdef1
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 10
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s3 s1 2 1 hash=0276e1cbe841fc8c
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE STEP 16 opcode=26 selector=26 kind=2 index=7 second=false
+PAXOS_TRACE INPUT PRQ s3 s1 2 1 hash=0276e1cbe841fc8c
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 9
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE STEP 17 opcode=26 selector=26 kind=2 index=8 second=false
+PAXOS_TRACE INPUT PRQ s1 s3 3 1 hash=fb10ce6377fce18f
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 8
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE STEP 18 opcode=26 selector=26 kind=2 index=1 second=false
+PAXOS_TRACE INPUT PRQ s1 s2 1 1 hash=8d1fc3ca3a1ce19c
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 7
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE STEP 19 opcode=26 selector=26 kind=2 index=2 second=false
+PAXOS_TRACE INPUT PRQ s1 s2 4 1 hash=8d1fc6ca3a1ce687
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true hash_without_timer=6b2862f3eeacc50a
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 6
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE STEP 20 opcode=26 selector=26 kind=3 index=2 second=false
+PAXOS_TRACE SUCCESSORS 1/false chosen=0
+PAXOS_TRACE SUCCESSOR me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=3 initial=s:v1 timer=true hash_without_timer=3cb5fe3777a21631
+PAXOS_TRACE OUT 3
+PAXOS_TRACE MESSAGE PRQ s3 s1 3 1 hash=0276e0cbe841fb43
+PAXOS_TRACE MESSAGE PRQ s3 s2 3 1 hash=d43460951b8f0684
+PAXOS_TRACE MESSAGE PRQ s3 s3 3 1 hash=a817fc6cb5c2610d
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=3 initial=s:v1 timer=true hash_without_timer=3cb5fe3777a21631
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 9
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s1 3 1 hash=0276e0cbe841fb43
+PAXOS_TRACE PENDING PRQ s3 s2 3 1 hash=d43460951b8f0684
+PAXOS_TRACE PENDING PRQ s3 s3 3 1 hash=a817fc6cb5c2610d
+PAXOS_TRACE STEP 21 opcode=26 selector=26 kind=2 index=6 second=false
+PAXOS_TRACE INPUT PRQ s3 s1 3 1 hash=0276e0cbe841fb43
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=3 initial=s:v1 timer=true hash_without_timer=3cb5fe3777a21631
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 8
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s3 3 1 hash=a817fc6cb5c2610d
+PAXOS_TRACE PENDING PRQ s3 s2 3 1 hash=d43460951b8f0684
+PAXOS_TRACE STEP 22 opcode=26 selector=26 kind=2 index=7 second=false
+PAXOS_TRACE INPUT PRQ s3 s2 3 1 hash=d43460951b8f0684
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=3 initial=s:v1 timer=true hash_without_timer=3cb5fe3777a21631
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 7
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s3 3 1 hash=a817fc6cb5c2610d
+PAXOS_TRACE STEP 23 opcode=26 selector=26 kind=3 index=2 second=false
+PAXOS_TRACE SUCCESSORS 1/false chosen=0
+PAXOS_TRACE SUCCESSOR me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=7c6126b045db94c0
+PAXOS_TRACE OUT 3
+PAXOS_TRACE MESSAGE PRQ s3 s1 4 1 hash=0276e3cbe842002a
+PAXOS_TRACE MESSAGE PRQ s3 s2 4 1 hash=d43461951b8f08d1
+PAXOS_TRACE MESSAGE PRQ s3 s3 4 1 hash=a818036cb5c26d28
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=7c6126b045db94c0
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 10
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s3 3 1 hash=a817fc6cb5c2610d
+PAXOS_TRACE PENDING PRQ s3 s1 4 1 hash=0276e3cbe842002a
+PAXOS_TRACE PENDING PRQ s3 s2 4 1 hash=d43461951b8f08d1
+PAXOS_TRACE PENDING PRQ s3 s3 4 1 hash=a818036cb5c26d28
+PAXOS_TRACE STEP 24 opcode=26 selector=2 kind=2 index=7 second=false
+PAXOS_TRACE INPUT PRQ s3 s1 4 1 hash=0276e3cbe842002a
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=7c6126b045db94c0
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 9
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s3 3 1 hash=a817fc6cb5c2610d
+PAXOS_TRACE PENDING PRQ s3 s3 4 1 hash=a818036cb5c26d28
+PAXOS_TRACE PENDING PRQ s3 s2 4 1 hash=d43461951b8f08d1
+PAXOS_TRACE STEP 25 opcode=2 selector=26 kind=2 index=8 second=false
+PAXOS_TRACE INPUT PRQ s3 s2 4 1 hash=d43461951b8f08d1
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=7c6126b045db94c0
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 8
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s3 3 1 hash=a817fc6cb5c2610d
+PAXOS_TRACE PENDING PRQ s3 s3 4 1 hash=a818036cb5c26d28
+PAXOS_TRACE STEP 26 opcode=0 selector=26 kind=0 index=2 second=false
+PAXOS_TRACE INPUT PRQ s1 s1 3 1 hash=deeaec1ba9ebb659
+PAXOS_TRACE SUCCESSORS 1/false chosen=0
+PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 1
+PAXOS_TRACE MESSAGE PRS s1 s1 3 false 1 0 nil hash=c084771753a7903f
+PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=902e9a24d340d835
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=nil timer=true hash_without_timer=555b722bd6ba682f
+PAXOS_TRACE OUT 0
+PAXOS_TRACE NODE me=2 peers=,s1,s2,s3 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=4 initial=s:v1 timer=true hash_without_timer=7c6126b045db94c0
+PAXOS_TRACE OUT 0
+PAXOS_TRACE QUEUE 8
+PAXOS_TRACE PENDING PRS s1 s1 1 true 0 0 nil hash=8b9a1a451c63ee61
+PAXOS_TRACE PENDING PRQ s1 s1 4 1 hash=deeaeb1ba9ebb40c
+PAXOS_TRACE PENDING PRS s1 s1 3 false 1 0 nil hash=c084771753a7903f
+PAXOS_TRACE PENDING PRQ s1 s1 2 1 hash=deeaed1ba9ebb7aa
+PAXOS_TRACE PENDING PRQ s3 s3 2 1 hash=a817fd6cb5c2635e
+PAXOS_TRACE PENDING PRQ s3 s3 1 1 hash=a817fe6cb5c264ab
+PAXOS_TRACE PENDING PRQ s3 s3 3 1 hash=a817fc6cb5c2610d
+PAXOS_TRACE PENDING PRQ s3 s3 4 1 hash=a818036cb5c26d28

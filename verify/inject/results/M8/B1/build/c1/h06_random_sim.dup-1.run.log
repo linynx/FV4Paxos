@@ -1,0 +1,11 @@
+command [./c1/h06_random_sim] [1] [20000] [300] [11] [30]
+dup=1 runs=20000 steps=300 seed=11: runs with a learn event=18895, runs with ballot collision=0
+  Q2a violated in 0 runs (first run index -1)
+  Q2b violated in 0 runs (first run index -1)
+  Q3 violated in 0 runs (first run index -1)
+  Q4 violated in 0 runs (first run index -1)
+  Q5a violated in 0 runs (first run index -1)
+  Q5b violated in 0 runs (first run index -1)
+  Q6 violated in 0 runs (first run index -1)
+wall_s=16.646 sampled_group_rss_bytes=132186112 child_maxrss_bytes=132202496
+exit=0

@@ -1,0 +1,4 @@
+155c155
+< PAXOS_TRACE MESSAGE PRS s1 s1 1 false 2 1 s:v2 hash=ad723f277229d8e0
+---
+> PAXOS_TRACE MESSAGE PRS s1 s1 1 false 2 0 nil hash=9a1f23a7838b4744

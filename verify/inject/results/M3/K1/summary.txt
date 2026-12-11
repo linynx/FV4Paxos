@@ -1,0 +1,44 @@
+M3 (Clang Static Analyzer) on K1: MISS
+started 2026-12-10T22:10:27Z  repo HEAD a73e7e8c679149272b3d5d1d40b487bb4389d9d7
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+checkers core,unix,security,deadcode; flags --analyze -std=c11 -D_FORTIFY_SOURCE=0
+
+variant: paxos.c=verify/inject/faults/K1/paxos.c (2b71c335fa62), hash.c=c1/hash.c (8e8b9d35d53e), paxos.h=c1/paxos.h (cdb8a8e8bd85)
+base: paxos.c=c1/paxos.c (52a3754dd98d), hash.c=c1/hash.c (8e8b9d35d53e), paxos.h=c1/paxos.h (cdb8a8e8bd85)
+
+variant: 6 diagnostics
+  paxos.c:108:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_copy())
+  paxos.c:134:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_set_response())
+  paxos.c:182:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_attribute())
+  paxos.c:403:5 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memset' is insecure as it does not provide security checks introduced... (in advance_proposer())
+  hash.c:32:5 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'snprintf' is insecure as it does not provide security checks introduc... (in hash_integer())
+  hash.c:172:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'snprintf' is insecure as it does not provide security checks introduc... (in paxos_server_hash())
+BASE: 6 diagnostics
+  paxos.c:108:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_copy())
+  paxos.c:134:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_set_response())
+  paxos.c:182:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_attribute())
+  paxos.c:403:5 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memset' is insecure as it does not provide security checks introduced... (in advance_proposer())
+  hash.c:32:5 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'snprintf' is insecure as it does not provide security checks introduc... (in hash_integer())
+  hash.c:172:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'snprintf' is insecure as it does not provide security checks introduc... (in paxos_server_hash())
+
+changed in paxos.c: 1 hunk(s); functions: handle_reply
+  replace: base [459, 459] -> variant [459, 459]
+
+new diagnostics (absent from BASE): 0
+disappeared (in BASE, not in variant): 0
+
+verdict: {
+  "method": "M3",
+  "variant": "K1",
+  "outcome": "MISS",
+  "activated": null,
+  "activation_detail": "static analysis: no execution, so no activation marker can fire (EXPECTATIONS.md section 4: a non-detection by M3 is MISS)",
+  "evidence_kind": "none",
+  "evidence": "no diagnostic absent from BASE is linked to the changed code",
+  "detections": 0,
+  "population": 6,
+  "wall_s": 7.18,
+  "peak_mb": 78.8,
+  "dnf_runs": [],
+  "notes": "variant 6 diagnostics {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; BASE 6 {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; new 0 | use-after-free diagnostics on the variant: 0 | changed functions (paxos.c): handle_reply | Apple/LLVM clang: Apple clang version 21.0.0 (clang-2100.4.1.1); flags --analyze -std=c11 -D_FORTIFY_SOURCE=0 -Xanalyzer -analyzer-checker=core,unix,security,deadcode; BASE re-analysed in this run; wall 7.18 s (variant 3.594 s, base 3.54 s)"
+}

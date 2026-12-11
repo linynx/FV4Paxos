@@ -1,0 +1,131 @@
+[
+ {
+  "name": "compile check",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.44,
+  "log": "verify/inject/results/M6/B1/compile.log",
+  "peak_mb": null
+ },
+ {
+  "name": "scenario S3",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/B1/scn_S3.log",
+  "peak_mb": 6.0
+ },
+ {
+  "name": "scenario S3d",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/B1/scn_S3d.log",
+  "peak_mb": 7.0
+ },
+ {
+  "name": "scenario S1c",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.23,
+  "log": "verify/inject/results/M6/B1/scn_S1c.log",
+  "peak_mb": 13.0
+ },
+ {
+  "name": "scenario S0",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.2,
+  "log": "verify/inject/results/M6/B1/scn_S0.log",
+  "peak_mb": 12.0
+ },
+ {
+  "name": "scenario S3r",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.2,
+  "log": "verify/inject/results/M6/B1/scn_S3r.log",
+  "peak_mb": 12.0
+ },
+ {
+  "name": "scenario S1a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 1.15,
+  "log": "verify/inject/results/M6/B1/scn_S1a.log",
+  "peak_mb": 49.0
+ },
+ {
+  "name": "scenario S2a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 7.53,
+  "log": "verify/inject/results/M6/B1/scn_S2a.log",
+  "peak_mb": 228.0
+ },
+ {
+  "name": "scenario S2b",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 86.62,
+  "log": "verify/inject/results/M6/B1/scn_S2b.log",
+  "run_capped": "finished",
+  "capped_wall_s": 86.5,
+  "peak_mb": 1167,
+  "queue_wait_s": 0.1
+ },
+ {
+  "name": "scenario S1b",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 118.02,
+  "log": "verify/inject/results/M6/B1/scn_S1b.log",
+  "run_capped": "finished",
+  "capped_wall_s": 117.9,
+  "peak_mb": 1587,
+  "queue_wait_s": 0.1
+ },
+ {
+  "name": "scenario S2c",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 236.62,
+  "log": "verify/inject/results/M6/B1/scn_S2c.log",
+  "run_capped": "finished",
+  "capped_wall_s": 236.5,
+  "peak_mb": 3123,
+  "queue_wait_s": 0.1
+ },
+ {
+  "name": "clang trace (-Werror)",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.21,
+  "log": "verify/inject/results/M6/B1/trace_c_build.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex1_S1a_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.27,
+  "log": "verify/inject/results/M6/B1/ex1_S1a_alarm.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex1_S1a_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.22,
+  "log": "verify/inject/results/M6/B1/ex1_S1a_alarm.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex1_S1a_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.08,
+  "log": "verify/inject/results/M6/B1/ex1_S1a_alarm.c.log",
+  "peak_mb": null
+ }
+]

@@ -1,0 +1,25 @@
+18:46:38 M4 A1: c_source=verify/inject/faults/A1/paxos.c header_dir=c1, 15 runs
+18:46:39 r21_mayfail          PASS            0.63s     47 MB  
+18:46:40 r21_nofail           PASS            0.52s     35 MB  
+18:46:41 r23a_mayfail         PASS            0.77s     50 MB  
+18:46:41 r23a_nofail          PASS            0.65s     39 MB  
+18:46:42 r23b_mayfail         FAIL            0.68s     43 MB  [main.assertion.6] line 41 R23b v_a == msg.value
+18:46:43 r23b_nofail          FAIL            0.61s     36 MB  [main.assertion.6] line 41 R23b v_a == msg.value
+18:46:49 r24_mayfail          PASS            6.01s    600 MB  
+18:46:53 r24_nofail           PASS            3.72s    495 MB  
+18:46:59 r24inv_mayfail       PASS            5.65s    592 MB  
+18:47:03 r24inv_nofail        PASS            3.67s    493 MB  
+18:47:05 r25start_mayfail     PASS            1.38s    118 MB  
+18:47:05 r25start_nofail      PASS            0.61s     40 MB  
+18:47:08 r25trigger_mayfail   PASS            1.84s    128 MB  
+18:47:09 r25trigger_nofail    PASS            0.92s     55 MB  
+18:47:11 r22_sliced_k1        PASS            2.03s    112 MB  
+18:47:12 r23b_mayfail         trace rerun: FAIL, 1 trace(s)
+18:47:12 probe_r21            unreachable 0.41s
+18:47:13 probe_r23a           unreachable 0.44s
+18:47:14 probe_r23b           reachable 0.44s
+18:47:14 probe_r24            unreachable 0.89s
+18:47:15 probe_r25start       unreachable 0.26s
+18:47:16 probe_r25trigger     unreachable 0.29s
+18:47:17 probe_r22_k1         unreachable 1.02s
+18:47:17 outcome DET (2 of 15 runs flagged), 39.1 s

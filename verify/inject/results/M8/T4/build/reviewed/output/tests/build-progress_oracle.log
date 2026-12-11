@@ -1,0 +1,2 @@
+$ clang -std=c11 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined progress_oracle.c ../../input/paxos.c ../../input/hash.c -o progress_oracle
+{"exit": 0, "stop": "", "wall_s": 0.175, "sampled_group_peak_kb": 57104}

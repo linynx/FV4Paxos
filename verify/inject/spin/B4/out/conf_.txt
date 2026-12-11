@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_sonnet/B4/tools/conformance.py", line 233, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_sonnet/B4/tools/conformance.py", line 166, in main
+    edges, local, n_lines = read_dump(args.dump, args.local_only, args.passthrough)
+                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_sonnet/B4/tools/conformance.py", line 62, in read_dump
+    fh = sys.stdin if path == "-" else open(path, errors="replace")
+                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'verify/inject/spin_sonnet/B4/build/r50_S3R S3r_dump/dump.txt'

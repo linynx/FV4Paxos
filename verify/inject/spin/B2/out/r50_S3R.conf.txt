@@ -1,0 +1,14 @@
+distinct global states (printed keys): 1062 (reference 1062) MATCH
+edges (printed transitions): 2881 (reference 2881) MATCH
+max BFS depth from the root: 22 (reference 22) MATCH
+root states (never a target): 1
+terminal states (no outgoing edge): 17 (reference 17) MATCH
+(global state, delivery) pairs: 2668 = 2478 with one successor + 190 with two + 0 other
+deliveries with two successors: 190 (reference 190) MATCH
+distinct (node state, event) local transitions: 358 (reference 358) MATCH
+local transitions by event: ARQ=32 ARS=91 DRQ=25 PRQ=44 PRS=151 TIMER=15
+local transitions with two successors: 21; successors in total: 379
+Go export: 358 records; model: 358 local transitions
+records only in Go: 0; only in the model: 0; same (state,event) but different successor set: 0
+local transition relation identical to the Go export (states, events, successor sets, ordered outboxes): True
+RESULT: ALL CHECKS PASSED

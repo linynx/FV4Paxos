@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "K1",
+  "outcome": "MISS",
+  "activated": null,
+  "activation_detail": "no activation marker in this variant",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 5123,
+  "wall_s": 10.43,
+  "peak_mb": 133.1,
+  "dnf_runs": [],
+  "notes": "retained: 1027 inputs, 21248 steps, Go 542898 lines, C 542898 lines (differs from Part A's 1027/21248/520392); events deliver=8883, duplicate=5077, drop=1037, timeout=4433, propose-v1=739, propose-v2=1079; two-successor choices first=1086, second=775; Go 0.68 s, C 0.84 s in 1 process(es), compare 0.26 s. random: 4096 inputs, 96287 steps, Go 3330687 lines, C 3330687 lines (differs from Part A's 4096/96287/3227676); events deliver=30480, duplicate=11970, drop=12202, timeout=17717, propose-v1=11475, propose-v2=12443; two-successor choices first=4111, second=442; Go 2.34 s, C 4.12 s in 1 process(es), compare 1.55 s. Per-input results: match 5123. Build 0.5 s; capped run wall 9.9 s (run_capped, 8 GB / 600 s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

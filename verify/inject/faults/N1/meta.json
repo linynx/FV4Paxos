@@ -1,0 +1,12 @@
+{
+  "group": "natural",
+  "c_source": "c0/paxos.c",
+  "c_header_dir": "c0",
+  "go_source": null,
+  "description": "frozen C0 (c7c6e1c, byte-identical to c0/): PaxosServerAttribute paxos_server_attribute(const PaxosServer *) returns server->attribute by value, so the snapshot aliases the node's live reply bitmap proposer.responses instead of owning a copy (C1 copies it and adds paxos_server_attribute_free; C0 has no free function). Build with c0/paxos.h and c0/hash.c (c0/hash.c is byte-identical to c1/hash.c). Go unchanged.",
+  "activation": "a read of a snapshot's proposer.responses after the node's reply bitmap was freed: by paxos_server_free or paxos_successors_free on the node (paxos.c:150), or by paxos_start_propose or paxos_send_command on the node, which free and replace the bitmap (paxos.c:242; the path of the Part A reproducer tests/snapshot_c0.c). C0 is frozen, so there is no marker: activation is observable only as an ASan heap-use-after-free (without ASan the read is undefined and may return stale or reused bytes).",
+  "c_marker": false,
+  "go_marker": false,
+  "id": "N1",
+  "scored": true
+}

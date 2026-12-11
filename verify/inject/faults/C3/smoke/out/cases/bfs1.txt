@@ -1,0 +1,22 @@
+init bfs1 v1 - -
+timer 0 0 0
+deliver 1 0 0 0
+deliver 2 1 0 0
+deliver 3 0 2 0
+deliver 4 3 0 0
+deliver 5 4 1 0
+deliver 6 5 0 0
+deliver 7 4 2 0
+deliver 8 7 0 0
+deliver 9 8 1 0
+
+# Extend the same path to retry timers on nodes that learned a decision.
+deliver 10 8 0 0
+timer 11 0 0
+timer 12 1 0
+command 13 1 v2
+command 14 1 -
+
+# Captured from the TestBasic2 random walk. Both proposers start rounds.
+# The second successor at step 6 waits for the third prepare response.
+# At step 18 s1 receives the decision for v2.

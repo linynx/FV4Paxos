@@ -1,0 +1,23 @@
+20:51:24 variant X1 (control): go_source=verify/inject/faults/X1/server.go c_source=verify/inject/faults/X1/paxos.c
+20:51:24 BASE reference verify/inject/methods/m6/base_ref is current
+20:51:24 scenario S3: direct
+20:51:24 scenario S3: finished, alarm edges 0, flags [], activated True
+20:51:24 scenario S3d: direct
+20:51:25 scenario S3d: finished, alarm edges 0, flags [], activated True
+20:51:25 scenario S1c: direct
+20:51:25 scenario S1c: finished, alarm edges 0, flags [], activated True
+20:51:25 scenario S0: direct
+20:51:25 scenario S0: finished, alarm edges 0, flags [], activated True
+20:51:25 scenario S3r: direct
+20:51:25 scenario S3r: finished, alarm edges 0, flags [], activated True
+20:51:25 scenario S1a: direct
+20:51:27 scenario S1a: finished, alarm edges 0, flags [], activated True
+20:51:27 scenario S2a: direct
+20:51:34 scenario S2a: finished, alarm edges 0, flags [], activated True
+20:51:34 scenario S2b: capped 8 GB / 900 s, lean
+20:52:59 scenario S2b: finished, alarm edges 0, flags [], activated True
+20:52:59 scenario S1b: capped 8 GB / 900 s, lean
+20:54:55 scenario S1b: finished, alarm edges 0, flags [], activated True
+20:54:55 scenario S2c: capped 8 GB / 900 s, lean
+20:58:54 scenario S2c: finished, alarm edges 0, flags [], activated True
+20:58:54 verdict: CLEAN ()

@@ -1,0 +1,3 @@
+EQUIV_SCN name=S3 mode=full finished=true states=225 edges=589 expanded=225 frontier=0 max_depth=11 max_pending=7 terminal=3 deliveries=534 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=54 distinct_local=99 local_two_successors=16 local_TIMER=1 local_PRQ=16 local_PRS=45 local_ARQ=12 local_ARS=19 local_DRQ=6 node_states=28 messages=19 seconds=0.0 maxrss_mb=11
+PASS
+run_capped: finished wall=0.2s peak_rss=0.00GB cap=8GB limit=900s

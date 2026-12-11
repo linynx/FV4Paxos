@@ -1,0 +1,4 @@
+# cwd: /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc
+# env: 
+# cmd: clang -std=c11 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -DINJECT_TRACE -I /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1 /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/faults/C3/paxos.c /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/c1/hash.c /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/tests/trace_format.c /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/tests/trace.c /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/methods/m6/inject_dump.c -o /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C3/trace_c
+exit=0

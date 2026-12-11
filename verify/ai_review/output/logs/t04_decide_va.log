@@ -1,0 +1,7 @@
+s3 after accepting proposal 1: n_a=1 v_a=v2
+s3 after DecideRequest(v1): n_a=1 v_a=v1 agreed=v1
+s3 now advertises (n_a=1, v_a=v1); proposal 1 only ever carried v2: yes
+s3's next promise: ProposeResponse s3->s2 sess=2 ok=1 n_p=1 n_a=1 v_a=v1
+node that never accepted, after learning: n_a=0 v_a=v1 agreed=v1
+RESULT: phantom (n_a, v_a) pair OBSERVED; non-nil v_a with n_a == 0 OBSERVED
+exit=0

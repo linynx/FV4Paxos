@@ -1,0 +1,15 @@
+{
+  "method": "M7",
+  "variant": "C2",
+  "outcome": "MISS",
+  "activated": true,
+  "activation_detail": "R51 S1c executed its sole timer at learned s1. The R50 model edge and faulty Go export agree on an unchanged decide-phase node at session 1 and an empty outbox. The Go marker also fired in S3r, where the model dump records two learned-node retry edges.",
+  "evidence_kind": "none",
+  "evidence": "S1c returns the unchanged learned v1 node with OUT 0. All six R51 safety runs report zero errors. R52 D+Q+W holds with two retries, 617 stored states and 16,231 transitions.",
+  "detections": 0,
+  "population": 7,
+  "wall_s": 15.5,
+  "peak_mb": 942.08,
+  "dnf_runs": [],
+  "notes": "Go/Promela conformance matched S0, S1c, S3 and S3r. The no-drop scheduler excludes the preregistered drop-and-retry trigger. The weaker R52 goal and Go trail replay were not run because the strong goal held and no property trail was produced. Wall time sums 14 completed capped pan runs without lock waits or compilation. Peak is sampled RSS in MiB."
+}

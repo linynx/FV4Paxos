@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "A3",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker fired on 290 of 5123 inputs in the C replay",
+  "evidence_kind": "trace-difference",
+  "evidence": "input retained:10 (global index 9), step 6, trace line 3163: trace differs. Go: PAXOS_TRACE SUCCESSORS 1/false chosen=0 | C: PAXOS_TRACE SUCCESSORS 2/false chosen=1",
+  "detections": 290,
+  "population": 5123,
+  "wall_s": 10.17,
+  "peak_mb": 81.9,
+  "dnf_runs": [],
+  "notes": "retained: Go trace 1027 inputs, 21248 steps, 520392 lines (equal to Part A's 1027/21248/520392); C trace 519320 lines; events deliver=8867, duplicate=5058, drop=1020, timeout=4485, propose-v1=739, propose-v2=1079; two-successor choices first=542, second=447; Go 0.56 s, C 0.81 s in 1 process(es), compare 0.25 s. random: Go trace 4096 inputs, 96287 steps, 3227676 lines (equal to Part A's 4096/96287/3227676); C trace 3227855 lines; events deliver=30459, duplicate=11952, drop=12193, timeout=17765, propose-v1=11475, propose-v2=12443; two-successor choices first=1673, second=545; Go 2.26 s, C 4.05 s in 1 process(es), compare 1.5 s. Per-input results: differ 290, match 4833. Marker-firing inputs that were flagged: 290. C marker counts include the extra handler call that corpus.c makes to trace all branches. Build 0.5 s; capped run wall 9.7 s (run_capped, 8 GB / 600 s); queued 0.1 s for the run_capped lock (not in wall_s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

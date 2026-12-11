@@ -1,0 +1,23 @@
+run	contract	alloc	verdict	baseline	exit	wall_s	peak_mb	cap	program_steps	variables	clauses	failed_of	detail
+r21_mayfail	R21	mayfail	PASS	PASS	0	0.61	47	4GB/300s	5223	61639	65551	0 of 1375	
+r21_nofail	R21	nofail	PASS	PASS	0	0.5	35	4GB/300s	3428	44419	16851	0 of 1375	
+r23a_mayfail	R23a	mayfail	PASS	PASS	0	0.75	50	4GB/300s	6143	72847	65291	0 of 1568	
+r23a_nofail	R23a	nofail	PASS	PASS	0	0.64	39	4GB/300s	4315	57107	21583	0 of 1568	
+r23b_mayfail	R23b	mayfail	PASS	PASS	0	0.67	43	4GB/300s	4959	60887	38059	0 of 1500	
+r23b_nofail	R23b	nofail	PASS	PASS	0	0.59	36	4GB/300s	3591	51658	14801	0 of 1500	
+r24_mayfail	R24	mayfail	FAIL	PASS	10	5.65	595	4GB/300s	17834	963803	80013	3 of 1915	[main.assertion.16] line 171 R24 advance: n_a_max and value as after counting the reply; [main.assertion.21] line 182 R24 advance: one request per peer with the session id, n and value; [main.assertion.26] line 198 R24 waiting: value and n_a_max replaced exactly when prepare, ok, n_a > old n_a_max
+r24_nofail	R24	nofail	FAIL	PASS	10	3.48	500	4GB/300s	17324	689986	60304	3 of 1912	[main.assertion.16] line 171 R24 advance: n_a_max and value as after counting the reply; [main.assertion.21] line 182 R24 advance: one request per peer with the session id, n and value; [main.assertion.26] line 198 R24 waiting: value and n_a_max replaced exactly when prepare, ok, n_a > old n_a_max
+r24inv_mayfail	R24 inv	mayfail	FAIL	PASS	10	5.47	643	4GB/300s	17875	964684	68398	3 of 1993	[main.assertion.16] line 171 R24 advance: n_a_max and value as after counting the reply; [main.assertion.21] line 182 R24 advance: one request per peer with the session id, n and value; [main.assertion.26] line 198 R24 waiting: value and n_a_max replaced exactly when prepare, ok, n_a > old n_a_max
+r24inv_nofail	R24 inv	nofail	FAIL	PASS	10	3.43	491	4GB/300s	17336	690663	61236	3 of 1990	[main.assertion.16] line 171 R24 advance: n_a_max and value as after counting the reply; [main.assertion.21] line 182 R24 advance: one request per peer with the session id, n and value; [main.assertion.26] line 198 R24 waiting: value and n_a_max replaced exactly when prepare, ok, n_a > old n_a_max
+r25start_mayfail	R25 start	mayfail	PASS	PASS	0	1.36	120	4GB/300s	3564	210178	483740	0 of 1070	
+r25start_nofail	R25 start	nofail	PASS	PASS	0	0.56	40	4GB/300s	3992	54052	63457	0 of 1069	
+r25trigger_mayfail	R25 trigger	mayfail	PASS	PASS	0	1.74	127	4GB/300s	7167	247255	541271	0 of 1194	
+r25trigger_nofail	R25 trigger	nofail	PASS	PASS	0	0.88	55	4GB/300s	7463	76119	82549	0 of 1193	
+r22_sliced_k1	R22 K=1	nofail	PASS	PASS	0	1.93	109	8GB/600s	34285	84386	200265	0 of 1477	
+probe_r21	R21	probe	unreachable			0.39	24						
+probe_r23a	r23a	probe	unreachable			0.43	27						
+probe_r23b	r23b	probe	unreachable			0.41	25						
+probe_r24	r24	probe	reachable			0.85	97						[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached
+probe_r25start	r25start	probe	unreachable			0.24	21						probe dropped: no INJECT_HIT() site is in a function the harness calls
+probe_r25trigger	r25trigger	probe	unreachable			0.27	21						probe dropped: no INJECT_HIT() site is in a function the harness calls
+probe_r22_k1	R22 K=1	probe	unreachable			0.98	93						

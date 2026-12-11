@@ -1,0 +1,26 @@
+19:00:03 M4 X2: c_source=verify/inject/faults/X2/paxos.c header_dir=c1, 15 runs
+19:00:04 r21_mayfail          PASS            0.63s     47 MB  
+19:00:05 r21_nofail           PASS            0.52s     36 MB  
+19:00:06 r23a_mayfail         PASS            0.76s     50 MB  
+19:00:07 r23a_nofail          PASS            0.68s     40 MB  
+19:00:08 r23b_mayfail         PASS            0.70s     43 MB  
+19:00:09 r23b_nofail          PASS            0.62s     36 MB  
+19:00:15 r24_mayfail          FAIL            6.05s    611 MB  [main.assertion.14] line 166 R24 advance: next phase; [main.assertion.15] line 168 R24 advance: counters and bits cleared; [main.assertion.20] line 179 R24 adva
+19:00:19 r24_nofail           FAIL            3.86s    488 MB  [main.assertion.14] line 166 R24 advance: next phase; [main.assertion.15] line 168 R24 advance: counters and bits cleared; [main.assertion.20] line 179 R24 adva
+19:00:25 r24inv_mayfail       FAIL            5.57s    608 MB  [main.assertion.14] line 166 R24 advance: next phase; [main.assertion.15] line 168 R24 advance: counters and bits cleared; [main.assertion.20] line 179 R24 adva
+19:00:29 r24inv_nofail        FAIL            3.73s    494 MB  [main.assertion.14] line 166 R24 advance: next phase; [main.assertion.15] line 168 R24 advance: counters and bits cleared; [main.assertion.20] line 179 R24 adva
+19:00:30 r25start_mayfail     PASS            1.42s    116 MB  
+19:00:31 r25start_nofail      PASS            0.58s     41 MB  
+19:00:33 r25trigger_mayfail   PASS            1.82s    130 MB  
+19:00:34 r25trigger_nofail    PASS            0.90s     54 MB  
+19:00:36 r22_sliced_k1        PASS            2.02s    112 MB  
+19:00:43 r24_mayfail          trace rerun: FAIL, 8 trace(s)
+19:00:50 r24inv_mayfail       trace rerun: FAIL, 8 trace(s)
+19:00:50 probe_r21            unreachable 0.42s
+19:00:51 probe_r23a           unreachable 0.46s
+19:00:51 probe_r23b           unreachable 0.43s
+19:00:53 probe_r24            reachable 1.52s
+19:00:54 probe_r25start       unreachable 0.26s
+19:00:54 probe_r25trigger     unreachable 0.31s
+19:00:55 probe_r22_k1         unreachable 1.07s
+19:00:55 outcome DET (4 of 15 runs flagged), 51.9 s

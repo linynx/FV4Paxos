@@ -1,0 +1,55 @@
+=================================================================
+==67520==ERROR: AddressSanitizer: heap-use-after-free on address 0x602000000930 at pc 0x0001004f32d8 bp 0x00016f91b7f0 sp 0x00016f91b7e8
+READ of size 1 at 0x602000000930 thread T0
+    #0 0x0001004f32d4 in trace_server trace_format.c:63
+    #1 0x0001004f80c0 in main trace.c:168
+    #2 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+0x602000000930 is located 0 bytes inside of 3-byte region [0x602000000930,0x602000000933)
+freed by thread T0 here:
+    #0 0x000100ef5368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x0001004e4088 in paxos_start_propose paxos.c:261
+    #2 0x0001004e5a24 in paxos_trigger_timer paxos.c:321
+    #3 0x0001004f7474 in main trace.c:148
+    #4 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+    #0 0x000100ef5560 in calloc+0x80 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x0001004e1f04 in new_responses paxos.c:78
+    #2 0x0001004e1724 in paxos_new_server paxos.c:88
+    #3 0x0001004f6794 in main trace.c:114
+    #4 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+SUMMARY: AddressSanitizer: heap-use-after-free trace_format.c:63 in trace_server
+Shadow bytes around the buggy address:
+  0x602000000680: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000700: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000780: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000800: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000880: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+=>0x602000000900: fa fa 00 00 fa fa[fd]fa fa fa 03 fa fa fa 03 fa
+  0x602000000980: fa fa 03 fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==67520==ABORTING

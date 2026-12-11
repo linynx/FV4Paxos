@@ -1,0 +1,25 @@
+verify/inject/results/M3/_selftest/faults/S-MARK/paxos.c:116:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  116 |         memcpy(responses, copy.proposer.responses, original_count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-MARK/paxos.c:116:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  116 |         memcpy(responses, copy.proposer.responses, original_count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-MARK/paxos.c:142:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  142 |         memcpy(items, response->items, count * sizeof(*items));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-MARK/paxos.c:142:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  142 |         memcpy(items, response->items, count * sizeof(*items));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-MARK/paxos.c:190:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  190 |         memcpy(responses, snapshot.proposer.responses, count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-MARK/paxos.c:190:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  190 |         memcpy(responses, snapshot.proposer.responses, count * sizeof(*responses));
+      |         ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-MARK/paxos.c:411:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  411 |     memset(proposer->responses, 0, proposer->responses_count * sizeof(*proposer->responses));
+      |     ^~~~~~
+verify/inject/results/M3/_selftest/faults/S-MARK/paxos.c:411:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  411 |     memset(proposer->responses, 0, proposer->responses_count * sizeof(*proposer->responses));
+      |     ^~~~~~
+4 warnings generated.

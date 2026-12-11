@@ -1,0 +1,11 @@
+command [./reviewed/h05_dup_prepare_response]
+timer s1 -> proposer n=1 session=1 value=v1
+deliver(dup) Prepare s1->s2
+deliver Prepare s1->s2
+deliver(dup) PrepareResp s2->s1
+deliver PrepareResp s2->s1
+deliver PrepareResp s2->s1
+  first response ok=1; s1 phase=propose success_count=1 response_count=1
+RESULT: refuted (prepare responses are de-duplicated)
+wall_s=0.101 sampled_group_rss_bytes=196608 child_maxrss_bytes=17874944
+exit=0

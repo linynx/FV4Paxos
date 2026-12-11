@@ -1,0 +1,15 @@
+{
+  "method": "M3",
+  "variant": "S-UNINIT",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "static analysis: no execution, so no activation marker can fire (EXPECTATIONS.md section 4: a non-detection by M3 is MISS)",
+  "evidence_kind": "static-diagnostic",
+  "evidence": "paxos.c:443:9 [core.uninitialized.Branch] Branch condition evaluates to a garbage value (in handle_reply()) link: path-executes-changed-line, path-calls-changed-function; tier path-linked; path: paxos.c:479 Assuming 'message' is not equal to NULL > paxos.c:489 Calling 'handle_reply' > ... > paxos.c:386 Returning zero (loaded from 'i') > paxos.c:437 Returning from 'server_index' > paxos.c:437 'from' initialized to 0 > paxos.c:439 'from' is < 'total' > paxos.c:443 Branch condition evaluates to a garbage value",
+  "detections": 1,
+  "population": 7,
+  "wall_s": 7.1,
+  "peak_mb": 79.0,
+  "dnf_runs": [],
+  "notes": "1 new diagnostic(s) linked to the change: paxos.c:443:9 [core.uninitialized.Branch] Branch condition evaluates to a garbage value (in handle_reply()) link: path-executes-changed-line, path-calls-changed-function | variant 7 diagnostics {'core.uninitialized.Branch': 1, 'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; BASE 6 {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; new 1 | use-after-free diagnostics on the variant: 0 | changed functions (paxos.c): new_responses | Apple/LLVM clang: Apple clang version 21.0.0 (clang-2100.4.1.1); flags --analyze -std=c11 -D_FORTIFY_SOURCE=0 -Xanalyzer -analyzer-checker=core,unix,security,deadcode; BASE re-analysed in this run; wall 7.1 s (variant 3.512 s, base 3.541 s)"
+}

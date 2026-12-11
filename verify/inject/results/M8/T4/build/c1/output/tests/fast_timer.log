@@ -1,0 +1,3 @@
+$ ./progress fast_timer
+8 full rounds delivered all 48 messages; each timer made its predecessors' replies stale before delivery
+{"exit": 0, "stop": "", "wall_s": 0.028, "sampled_group_peak_kb": 32}

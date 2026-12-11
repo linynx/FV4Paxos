@@ -1,0 +1,5 @@
+gap=1: s1.n_p=0 s2.n_p=1 s3.n_p=1; s1 needed 2 timeout rounds (last ballot 2), learned v1, violations=0
+gap=5: s1.n_p=0 s2.n_p=5 s3.n_p=5; s1 needed 6 timeout rounds (last ballot 6), learned v1, violations=0
+gap=20: s1.n_p=0 s2.n_p=20 s3.n_p=20; s1 needed 21 timeout rounds (last ballot 21), learned v1, violations=0
+part 2: two timeouts before self-Prepare delivery -> ballots 1 and 1
+RESULT: linear catch-up CONFIRMED (rounds = gap + 1)

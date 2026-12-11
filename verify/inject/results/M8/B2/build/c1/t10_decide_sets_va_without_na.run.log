@@ -1,0 +1,7 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B2/build/c1/t10_decide_sets_va_without_na'
+[s3 got only the DecideRequest]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=1 phase=decide value=v1 session=1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=0 phase= value=nil session=0
+  s3: n_p=0 n_a=0 v_a=v1 agreed=v1 | proposer n=0 phase= value=nil session=0
+s3 accept events: 0, s3 reports (n_a=0, v_a=v1)
+{"log": "c1/t10_decide_sets_va_without_na.run.log", "exit": 0, "wall_s": 0.068, "peak_rss_bytes": 18432000}

@@ -1,0 +1,72 @@
+== M5 BASE (baseline): unmodified c1/ and go_original/
+date: 2026-12-11T00:00:55Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+commit: a73e7e8c679149272b3d5d1d40b487bb4389d9d7; frozen directories clean
+C source: c1/paxos.c (header dir c1/, hash.c c1/hash.c); Go source: go_original/pkg/paxos/server.go (unchanged)
+sha256 52a3754dd98d1127a6df75a9008e1c59de77c15a4f1472fcbaae203f96a9bcd1  c1/paxos.c
+sha256 cdb8a8e8bd85ebe58379f80d3b18cf28a91807b00a1daf0c8eb128d3ef42a445  c1/paxos.h
+sha256 8e8b9d35d53ecedd607a7f064bcaae39cb992553aaa4edf378682b0541ce741d  c1/hash.c
+sha256 2b305be4af1257313cfb32cd3668d80c4f3b0394eccc5724f85ff0cffe2cce0b  verify/equiv/equiv_c.c
+sha256 01607c1d4ea4d267493865549e548321d554631d5fe3626b21ea023348fb7d30  verify/equiv/equiv_codec.h
+sha256 0ebd216d8c9d78b29da0059c7db0495b9bde85bc11f1d50f8dce0145178099d2  verify/equiv/compare/main.go
+sha256 78b7445b5571d8b33d04ab260767eb65bbc9bfe453e6b674dd31fec55c40b742  verify/equiv/union/main.go
+sha256 c5da5b88aa5818c725878ca319e897d88f581eabe28d1fcff75247c8a7b81a02  verify/equiv/equiv_s0_test.go
+sha256 ced27664410b04016bbe9c4953e660b4e0446c0e1ae6d43fd5f671d5b2a33254  verify/equiv/equiv_scen_test.go
+sha256 4f18a9400f34d8fb10e9a7d025c395c49c96a214e2a191774afb6acbad4d78ae  verify/inject/methods/m5/trace_hits.c
+sha256 774240450784e4b8a18daa2b544ede307418800c44fbe86531a5629a4901181d  verify/inject/methods/m5/driver.py
+C marker: meta c_marker=False; the variant's object defines inject_hit_count: False
+Go exports: baseline verify/equiv/out/scen/<S>_go.txt, sha256 equal to the recorded values
+
+== S0
+S0: records=211 compared=211 (sanitized) set_equal=211 ordered_equal=211 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S1a
+S1a: records=385 compared=385 (sanitized) set_equal=385 ordered_equal=385 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S1c
+S1c: records=176 compared=176 (sanitized) set_equal=176 ordered_equal=176 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S2a
+S2a: records=1484 compared=1484 (sanitized) set_equal=1484 ordered_equal=1484 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S3
+S3: records=19 compared=19 (sanitized) set_equal=19 ordered_equal=19 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S3d
+S3d: records=19 compared=19 (sanitized) set_equal=19 ordered_equal=19 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S3r
+S3r: records=399 compared=399 (sanitized) set_equal=399 ordered_equal=399 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S2b
+S2b: records=3440 compared=3440 (sanitized) set_equal=3440 ordered_equal=3440 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S1b
+S1b: records=5593 compared=5593 (sanitized) set_equal=5593 ordered_equal=5593 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+== S2c
+S2c: records=13384 compared=13384 (sanitized) set_equal=13384 ordered_equal=13384 mismatching=0 c_status_not_ok=0 order_only=0 sanitizer=no c_hits=0 go_hit=None -> CLEAN
+
+union of exported local transitions: 18862 distinct, 0 conflicts (same (state, event) with different Go successors in two scenarios)
+
+| Scenario | Go export | Records | Compared | Set-equal | Ordered-equal | Mismatching | C status not OK | Sanitizer | Order-only | C hits | Go hit | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S0 | reused-baseline | 211 | 211 | 211 | 211 | 0 | 0 | no | 0 | None | None | CLEAN |
+| S1a | reused-baseline | 385 | 385 | 385 | 385 | 0 | 0 | no | 0 | None | None | CLEAN |
+| S1c | reused-baseline | 176 | 176 | 176 | 176 | 0 | 0 | no | 0 | None | None | CLEAN |
+| S2a | reused-baseline | 1484 | 1484 | 1484 | 1484 | 0 | 0 | no | 0 | None | None | CLEAN |
+| S3 | reused-baseline | 19 | 19 | 19 | 19 | 0 | 0 | no | 0 | None | None | CLEAN |
+| S3d | reused-baseline | 19 | 19 | 19 | 19 | 0 | 0 | no | 0 | None | None | CLEAN |
+| S3r | reused-baseline | 399 | 399 | 399 | 399 | 0 | 0 | no | 0 | None | None | CLEAN |
+| S2b | reused-baseline | 3440 | 3440 | 3440 | 3440 | 0 | 0 | no | 0 | None | None | CLEAN |
+| S1b | reused-baseline | 5593 | 5593 | 5593 | 5593 | 0 | 0 | no | 0 | None | None | CLEAN |
+| S2c | reused-baseline | 13384 | 13384 | 13384 | 13384 | 0 | 0 | no | 0 | None | None | CLEAN |
+activation: None (no activation marker in this variant: activation unknown)
+evidence (none): none: 0 mismatching records, 0 non-OK C statuses, no sanitizer output over 18862 distinct local transitions
+note: detections/population: distinct local transitions (state, event) with a successor-set mismatch or a non-OK C status, out of the distinct local transitions evaluated
+note: per scenario (status(mismatching/records)): S0:CLEAN(0/211) S1a:CLEAN(0/385) S1c:CLEAN(0/176) S2a:CLEAN(0/1484) S3:CLEAN(0/19) S3d:CLEAN(0/19) S3r:CLEAN(0/399) S2b:CLEAN(0/3440) S1b:CLEAN(0/5593) S2c:CLEAN(0/13384)
+note: union of the exports: 18862 distinct local transitions
+note: Go side: baseline exports verify/equiv/out/scen/<S>_go.txt reused, sha256 verified
+wall: 3.0 s; peak RSS of the evaluation runs: 71.8 MB
+verdict: CLEAN (verify/inject/results/M5/BASE/verdict.json)

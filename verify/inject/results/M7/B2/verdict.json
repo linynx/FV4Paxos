@@ -1,0 +1,15 @@
+{
+  "method": "M7",
+  "variant": "B2",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "In the S2c trail, event 19 delivers s3's successful ballot-2 promise to s2 with N_a=1, V_a=v1 and s2's N_a_max=0. s2 retains v2 and sends ballot-2 AcceptRequests carrying v2 at event 21. The faulty Go replay fires the B2 marker.",
+  "evidence_kind": "counterexample",
+  "evidence": "R51 S2c violates chosen agreement (Q2a, assertion 1) at event 24. Acceptors s2 and s3 chose v1 at ballot 1 by event 8 and v2 at ballot 2 by event 24. The faulty Go overlay reproduces both quorums and matches all 24 model successor states. See verify/inject/spin_codex/B2/out/r51_S2C.trace.txt and r51_S2C.go.txt.",
+  "detections": 1,
+  "population": 7,
+  "wall_s": 8.8,
+  "peak_mb": 522.2,
+  "dnf_runs": [],
+  "notes": "Faulty Go conformance passed in S0, S1c, S3, S2a and S3r. Five of the six R51 scenarios held. R52 D+Q+W with two retries held, so its weaker goal was not run. S2b has no model scenario switch and was not run. Population counts the six R51 scenarios and one R52 row. Resource figures use the 12 pan wrapper logs, including conformance and excluding lock wait, compilation and Go replay. Peak is in MiB."
+}

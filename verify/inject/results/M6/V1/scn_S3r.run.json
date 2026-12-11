@@ -1,0 +1,12 @@
+{
+ "fingerprint": "99148d16041d6b70e795a8e46318a9f6597870e31da4e1f81a28f1bb6a364e9f",
+ "rec": {
+  "name": "scenario S3r",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.21,
+  "log": "verify/inject/results/M6/V1/scn_S3r.log",
+  "peak_mb": 13.0
+ },
+ "run": "direct"
+}

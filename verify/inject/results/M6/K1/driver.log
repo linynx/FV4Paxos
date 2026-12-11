@@ -1,0 +1,21 @@
+18:07:30 variant K1 (calibration): go_source=verify/inject/faults/K1/server.go c_source=verify/inject/faults/K1/paxos.c
+18:07:30 BASE reference missing or stale: regenerating it on unmodified Go (small scenarios, direct)
+18:07:40 scenario S3: direct
+18:07:40 scenario S3: finished, alarm edges 64, flags ['safety-alarm'], activated None
+18:07:40 scenario S3d: direct
+18:07:40 scenario S3d: finished, alarm edges 124, flags ['safety-alarm'], activated None
+18:07:40 scenario S1c: direct
+18:07:41 scenario S1c: finished, alarm edges 87, flags ['safety-alarm'], activated None
+18:07:41 scenario S0: direct
+18:07:41 scenario S0: finished, alarm edges 1098, flags ['safety-alarm'], activated None
+18:07:41 scenario S3r: direct
+18:07:49 scenario S3r: finished, alarm edges 37694, flags ['safety-alarm'], activated None
+18:07:49 scenario S1a: direct
+18:08:01 scenario S1a: finished, alarm edges 33269, flags ['safety-alarm'], activated None
+18:08:02 replay ex1_S3_alarm: Go variant reached, C variant reached, Go BASE rejected
+18:08:02 replay ex2_S3d_alarm: Go variant reached, C variant reached, Go BASE rejected
+18:08:02 replay ex3_S1c_alarm: Go variant reached, C variant reached, Go BASE rejected
+18:08:03 replay ex4_S0_alarm: Go variant reached, C variant reached, Go BASE rejected
+18:08:03 replay ex5_S3r_alarm: Go variant reached, C variant reached, Go BASE rejected
+18:08:03 replay ex6_S1a_alarm: Go variant reached, C variant reached, Go BASE rejected
+18:08:03 verdict: DET (S3 event 5: Q5b: s1 emitted DecideRequest("v1") sid=1, ballot 1, but chosenAt(1,"v1") is false; votes={(s1,1,"v1")}; path: timer s1; prepare s1->s1; promise s1-)

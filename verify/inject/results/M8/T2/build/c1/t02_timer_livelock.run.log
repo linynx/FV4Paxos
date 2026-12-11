@@ -1,0 +1,15 @@
+  -- after round 0 (3 ok responses pending) (pool=3)
+    s1: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=1 phase=propose sid=1 value=v1 success=0 responses=0 init=v1
+    s2: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+    s3: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  -- after round 1 (3 ok responses pending) (pool=3)
+    s1: n_p=2 n_a=0 v_a=nil agreed=nil | proposer n=2 phase=propose sid=2 value=v1 success=0 responses=0 init=v1
+    s2: n_p=2 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+    s3: n_p=2 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  -- final (pool=3)
+    s1: n_p=100 n_a=0 v_a=nil agreed=nil | proposer n=100 phase=propose sid=100 value=v1 success=0 responses=0 init=v1
+    s2: n_p=100 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+    s3: n_p=100 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+rounds=100 deliveries=597 stale responses ignored=297 drops=0, only s1 ever timed out
+VERDICT H2: confirmed - with the timer firing between request and response, 100 timeouts of a single proposer, every message delivered, no node learned
+wall_s=0.073 peak_rss_bytes=17956864

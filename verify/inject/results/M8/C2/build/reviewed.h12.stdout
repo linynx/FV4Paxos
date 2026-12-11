@@ -1,0 +1,4 @@
+session boundary: sampled 3 pump groups; seeded 3 fields for the remaining groups
+session boundary: stale replies caused Decide(v2) with 0 votes for v2
+session boundary: s1 changed v1 -> v2 before any v2 acceptance; s2 still held v1 at that step
+session boundary: later accepts chose both v1 and v2 at distinct ballots

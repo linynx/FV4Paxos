@@ -1,0 +1,32 @@
+277c277
+< PAXOS_TRACE MESSAGE PRS s1 s1 1 false 2 1 s:v2 hash=ad723f277229d8e0
+---
+> PAXOS_TRACE MESSAGE PRS s1 s1 1 true 2 1 s:v2 hash=e03cbe88f1e9c181
+368c368
+< PAXOS_TRACE MESSAGE PRS s1 s2 1 false 2 0 nil hash=2e075bd087eb7063
+---
+> PAXOS_TRACE MESSAGE PRS s1 s2 1 true 2 0 nil hash=9cb2da24e0575876
+370c370
+< PAXOS_TRACE INPUT PRS s1 s2 1 false 2 0 nil hash=2e075bd087eb7063
+---
+> PAXOS_TRACE INPUT PRS s1 s2 1 true 2 0 nil hash=9cb2da24e0575876
+374c374
+< PAXOS_TRACE SUCCESSOR me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=2 phase=propose max=0 value=s:v2 success=0 responses=1 bits=100 session=1 initial=s:v2 timer=true hash_without_timer=07fde8605a9eb470
+---
+> PAXOS_TRACE SUCCESSOR me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=2 phase=propose max=0 value=s:v2 success=1 responses=1 bits=100 session=1 initial=s:v2 timer=true hash_without_timer=10c9f59aa3b8d2ed
+378c378
+< PAXOS_TRACE PARENT me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=2 phase=propose max=0 value=s:v2 success=0 responses=1 bits=100 session=1 initial=s:v2 timer=true hash_without_timer=07fde8605a9eb470
+---
+> PAXOS_TRACE PARENT me=1 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=2 phase=propose max=0 value=s:v2 success=1 responses=1 bits=100 session=1 initial=s:v2 timer=true hash_without_timer=10c9f59aa3b8d2ed
+381c381
+< PAXOS_TRACE SUCCESSOR me=1 peers=,s1,s2,s3 np=2 na=0 va=nil agreed=nil n=2 phase=propose max=0 value=s:v2 success=0 responses=1 bits=100 session=1 initial=s:v2 timer=true hash_without_timer=ee94ea67dfddc4a3
+---
+> PAXOS_TRACE SUCCESSOR me=1 peers=,s1,s2,s3 np=2 na=0 va=nil agreed=nil n=2 phase=propose max=0 value=s:v2 success=1 responses=1 bits=100 session=1 initial=s:v2 timer=true hash_without_timer=83ed626ff78c7eae
+418c418
+< PAXOS_TRACE MESSAGE PRS s3 s1 2 false 2 0 nil hash=6a1840cc1403179f
+---
+> PAXOS_TRACE MESSAGE PRS s3 s1 2 true 2 0 nil hash=e468bf092c36959c
+420c420
+< PAXOS_TRACE INPUT PRS s3 s1 2 false 2 0 nil hash=6a1840cc1403179f
+---
+> PAXOS_TRACE INPUT PRS s3 s1 2 true 2 0 nil hash=e468bf092c36959c

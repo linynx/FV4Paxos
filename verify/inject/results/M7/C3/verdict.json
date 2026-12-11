@@ -1,0 +1,15 @@
+{
+  "method": "M7",
+  "variant": "C3",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "Model: the single changed statement (bits[t] = 0 in the timer inline, behind -DFAULT_C3) runs at every timer after a reply bit is set; in the liveness counterexample it first matters at the retry of step 10 (s1 timer in accept phase after replies from s1 and s2, stale bits carried into round N=2). Go: the injectHit() marker wrote the INJECT_TRACE_FILE hit file when the faulty Go replayed the counterexample (out/r52_r2_DQW.hit) and during the S3r export (out/S3r.hit); it did not fire in S0, S1c, S3 or S2a exports. The R51 safety runs on the variant are identical in states to the baseline for S0, S1C, S2A, S1B, S2C (activation there not separately instrumented; the model code is executed only where a timer fires with a set bit).",
+  "evidence_kind": "progress-loss",
+  "evidence": "R52 row D+Q+W, RETRIES=2 (pan -a -f, -DFAULT_C3 -DLIVE -DRETRIES=2 -DONLYQUIET -DPREM_A3): acceptance cycle, errors: 1 (baseline: holds). 19-event trail: s1 timer N=1, accepted by s1 and s2, s1 takes the keep-waiting successor at majority (succ=2), timer N=2 (step 10) and N=3 (step 15) retry; every ProposeResponse of the retried rounds is ignored as duplicate (stale bit), s1 stays in propose phase with succ=0 resp=0, retry budget exhausted, nobody learns. Weaker goal <>(done || retries exhausted) also fails (14-event trail, s1 stuck in propose with one retry left and no timer assumption). Trail replays on the faulty Go handlers: 19 of 19 steps identical, nobody learned.",
+  "detections": 2,
+  "population": "R51 safety: S0, S1C, S2A, S3R, S1B, S2C all hold (6 runs, 0 detections); R52 D+Q+W RETRIES=2: fails (1 detection); R52 weaker goal GOAL_EXH: fails (1 detection). 8 property pan runs in total (6 safety + 2 liveness).",
+  "wall_s": 14.4,
+  "peak_mb": 930,
+  "dnf_runs": 0,
+  "notes": "wall_s is the sum of the run_capped wall times of the 8 property pan runs (0.2+0.2+0.5+0.2+4.1+8.5+0.2+0.2) plus none for the conformance dumps; Go export and conformance runs excluded (about 13 s for S2a, under 1 s for the rest). peak_mb is the largest run_capped peak_rss (S2C, 0.91 GB). Conformance of the FAULT_C3 model against the faulty Go passed on S0 (883/2842/211), S1c (847/2746/176), S3 (23/33/19) and S3r (1301/3340/480, 27 terminals, 200 two-successor deliveries); S2a Go export made (152462/796736/1484) but the model side was not run. Pitfall found: a go test -c -cover build silently ignores the server.go overlay (S3r then gives 1114 states, the baseline); the exports used here come from a build without -cover. The weaker-goal counterexample needs no timer-fairness premise (T), so it is the 'timer never fires again with a retry left' kind of stuck state; it is reported as run, not as an extra claim. The replay of the trail on unmodified Go was not run. The previous codex attempt's files were not used or modified."
+}

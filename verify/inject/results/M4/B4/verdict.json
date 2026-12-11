@@ -1,0 +1,15 @@
+{
+  "method": "M4",
+  "variant": "B4",
+  "activated": null,
+  "detections": 4,
+  "population": 15,
+  "dnf_runs": [],
+  "peak_mb": 637,
+  "outcome": "DET",
+  "activation_detail": "M4 has no execution, so no marker can fire (EXPECTATIONS.md section 4: non-detection is MISS). Static probe (not scored): INJECT_HIT() reachable in [r24]; unreachable in [r21, r23a, r23b, r25start, r25trigger, r22_k1]",
+  "evidence_kind": "contract-clause",
+  "evidence": "r24_mayfail (R24, allocation mayfail): 2 of 1897 properties failed: [main.assertion.6] line 146 R24 wrong phase or session: PAXOS_OK; [main.assertion.7] line 147 R24 wrong phase or session: one unchanged successor, no message. Counterexample for main.assertion.6: pre-state and input: me=0, preparing=FALSE, sender=4, ok=TRUE, reply_n_a=9079292033150737920, n_p=0, n_a=0, v_a=nil, agreed_value=\"v2\", proposer.n=0, proposer.phase=PAXOS_PHASE_ACCEPT, proposer.n_a_max=0, proposer.value=\"v2\", proposer.success_count=1, proposer.response_count=0, proposer.session_id=0, proposer.initial_value=nil, bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE, msg.kind=PAXOS_ACCEPT_RESPONSE, msg.from=\"s\", msg.to=\"s3\", msg.session_id=16777216, msg.ok=TRUE, msg.n_p=0; handler status PAXOS_PANIC; violated: R24 wrong phase or session: PAXOS_OK (file verify/cbmc/r24_reply.c function main line 146; (signed int)status == 0). Other failing runs: r24_nofail [main.assertion.6, main.assertion.7]; r24inv_mayfail [main.assertion.6, main.assertion.7]; r24inv_nofail [main.assertion.6, main.assertion.7]",
+  "wall_s": 48.3,
+  "notes": "CBMC 6.11.0 (cbmc-6.11.0). Runs (verdict, wall, peak RSS): r21_mayfail PASS 0.6s 47MB; r21_nofail PASS 0.5s 35MB; r23a_mayfail PASS 0.8s 50MB; r23a_nofail PASS 0.6s 39MB; r23b_mayfail PASS 0.7s 43MB; r23b_nofail PASS 0.6s 36MB; r24_mayfail FAIL 5.8s 636MB; r24_nofail FAIL 3.5s 490MB; r24inv_mayfail FAIL 5.5s 637MB; r24inv_nofail FAIL 3.6s 507MB; r25start_mayfail PASS 1.4s 116MB; r25start_nofail PASS 0.6s 40MB; r25trigger_mayfail PASS 1.8s 127MB; r25trigger_nofail PASS 0.9s 54MB; r22_sliced_k1 PASS 1.9s 109MB. Baseline for 'passes on BASE': verify/inject/results/M4/BASE/runs.json. CBMC time 43.5 s in 15 main runs, 2 trace reruns, 7 probes; driver elapsed 48.3 s (includes waiting for the machine-wide heavy-run lock)."
+}

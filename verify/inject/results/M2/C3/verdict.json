@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "C3",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker fired on 1773 of 5123 inputs in the C replay; Go marker fired (INJECT_TRACE_FILE written) in the retained, random run(s)",
+  "evidence_kind": "trace-difference",
+  "evidence": "input retained:2 (global index 1), step 5, trace line 412: trace differs. Go: PAXOS_TRACE NODE me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=2 phase=propose max=0 value=s:v1 success=0 responses=0 bits=110 session=2 initial=s:v1 timer=true hash_without_timer=a1a659695cee3170 | C: (end of trace) (Go status: ok; C status: replay-failed at step 5 (step status or schedule consistency))",
+  "detections": 1773,
+  "population": 5123,
+  "wall_s": 33.28,
+  "peak_mb": 133.1,
+  "dnf_runs": [],
+  "notes": "retained: Go trace 1027 inputs, 21248 steps, 518818 lines (differs from Part A's 1027/21248/520392); C trace 444283 lines; events deliver=8811, duplicate=5055, drop=1019, timeout=4545, propose-v1=739, propose-v2=1079; two-successor choices first=511, second=342; Go 0.7 s, C 3.79 s in 220 process(es), compare 0.24 s. random: Go trace 4096 inputs, 96287 steps, 3224896 lines (differs from Part A's 4096/96287/3227676); C trace 2300518 lines; events deliver=30428, duplicate=11952, drop=12192, timeout=17797, propose-v1=11475, propose-v2=12443; two-successor choices first=1562, second=438; Go 2.24 s, C 23.94 s in 1553 process(es), compare 1.42 s. Per-input results: differ 1773, match 3350. Marker-firing inputs that were flagged: 1773. C marker counts include the extra handler call that corpus.c makes to trace all branches. Reference fault: Go and C are changed identically, so a Go/C comparison can only report a difference if the injection is not identical (decided by construction). Build 0.5 s; capped run wall 32.8 s (run_capped, 8 GB / 600 s); queued 0.0 s for the run_capped lock (not in wall_s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

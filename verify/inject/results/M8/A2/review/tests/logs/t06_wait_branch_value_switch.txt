@@ -1,0 +1,18 @@
+branch A (advance): successors at majority=2, picked 0 -> s1 phase=accept value=v1
+[branch A (advance)]
+  s1: n_p=2 n_a=2 v_a=v1 agreed=v1 | prop n=2 phase=decide value=v1 succ=0 resp=0 sess=2 init=v1
+  s2: n_p=2 n_a=2 v_a=v1 agreed=v1 | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=2 n_a=2 v_a=v1 agreed=v1 | prop n=1 phase=accept value=v2 succ=1 resp=1 sess=1 init=v2
+  pool(0):
+branch A (advance): chosen=1 (v1) violations=0
+
+branch B (wait): successors at majority=2, picked 1 -> s1 phase=propose value=v1
+branch B (wait): after s3's late reply (n_a=1,v2): phase=accept value=v2
+[branch B (wait)]
+  s1: n_p=2 n_a=2 v_a=v2 agreed=v2 | prop n=2 phase=decide value=v2 succ=0 resp=0 sess=2 init=v1
+  s2: n_p=2 n_a=2 v_a=v2 agreed=v2 | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=2 n_a=2 v_a=v2 agreed=v2 | prop n=1 phase=accept value=v2 succ=1 resp=1 sess=1 init=v2
+  pool(0):
+branch B (wait): chosen=1 (v2) violations=0
+
+RESULT: Q2a/Q5b hypothesis REFUTED (both branches legal; outcome depends on successor choice)

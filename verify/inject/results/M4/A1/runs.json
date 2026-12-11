@@ -1,0 +1,414 @@
+{
+  "variant": "A1",
+  "c_source": "verify/inject/faults/A1/paxos.c",
+  "c_header_dir": "c1",
+  "cbmc": "CBMC 6.11.0 (cbmc-6.11.0)",
+  "runs": [
+    {
+      "name": "r21_mayfail",
+      "contract": "R21",
+      "alloc": "mayfail",
+      "base_name": "r21_orig_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.63,
+      "peak_mb": 47,
+      "failed": [],
+      "failed_of": [
+        0,
+        1333
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 5223,
+      "variables": 61639,
+      "clauses": 65551
+    },
+    {
+      "name": "r21_nofail",
+      "contract": "R21",
+      "alloc": "nofail",
+      "base_name": "r21_orig_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.52,
+      "peak_mb": 35,
+      "failed": [],
+      "failed_of": [
+        0,
+        1333
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3428,
+      "variables": 44419,
+      "clauses": 16851
+    },
+    {
+      "name": "r23a_mayfail",
+      "contract": "R23a",
+      "alloc": "mayfail",
+      "base_name": "r23a_accept_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.77,
+      "peak_mb": 50,
+      "failed": [],
+      "failed_of": [
+        0,
+        1526
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 6143,
+      "variables": 72847,
+      "clauses": 65291
+    },
+    {
+      "name": "r23a_nofail",
+      "contract": "R23a",
+      "alloc": "nofail",
+      "base_name": "r23a_accept_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.65,
+      "peak_mb": 39,
+      "failed": [],
+      "failed_of": [
+        0,
+        1526
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 4315,
+      "variables": 57107,
+      "clauses": 21583
+    },
+    {
+      "name": "r23b_mayfail",
+      "contract": "R23b",
+      "alloc": "mayfail",
+      "base_name": "r23b_decide_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.68,
+      "peak_mb": 43,
+      "failed": [
+        {
+          "id": "main.assertion.6",
+          "text": "line 41 R23b v_a == msg.value",
+          "class": "clause"
+        }
+      ],
+      "failed_of": [
+        1,
+        1458
+      ],
+      "detail": "[main.assertion.6] line 41 R23b v_a == msg.value",
+      "baseline_verdict": "PASS",
+      "program_steps": 4937,
+      "variables": 60873,
+      "clauses": 4075,
+      "trace_rerun": {
+        "verdict": "FAIL",
+        "wall_s": 0.72,
+        "peak_mb": 45,
+        "log": "verify/inject/results/M4/A1/r23b_mayfail.trace.log"
+      }
+    },
+    {
+      "name": "r23b_nofail",
+      "contract": "R23b",
+      "alloc": "nofail",
+      "base_name": "r23b_decide_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "FAIL",
+      "exit": 10,
+      "wall_s": 0.61,
+      "peak_mb": 36,
+      "failed": [
+        {
+          "id": "main.assertion.6",
+          "text": "line 41 R23b v_a == msg.value",
+          "class": "clause"
+        }
+      ],
+      "failed_of": [
+        1,
+        1458
+      ],
+      "detail": "[main.assertion.6] line 41 R23b v_a == msg.value",
+      "baseline_verdict": "PASS",
+      "program_steps": 3576,
+      "variables": 51679,
+      "clauses": 895
+    },
+    {
+      "name": "r24_mayfail",
+      "contract": "R24",
+      "alloc": "mayfail",
+      "base_name": "r24_reply_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 6.01,
+      "peak_mb": 600,
+      "failed": [],
+      "failed_of": [
+        0,
+        1873
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17817,
+      "variables": 941040,
+      "clauses": 4126925
+    },
+    {
+      "name": "r24_nofail",
+      "contract": "R24",
+      "alloc": "nofail",
+      "base_name": "r24_reply_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 3.72,
+      "peak_mb": 495,
+      "failed": [],
+      "failed_of": [
+        0,
+        1870
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17307,
+      "variables": 667349,
+      "clauses": 3303581
+    },
+    {
+      "name": "r24inv_mayfail",
+      "contract": "R24 inv",
+      "alloc": "mayfail",
+      "base_name": "r24_reply_inv_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 5.65,
+      "peak_mb": 592,
+      "failed": [],
+      "failed_of": [
+        0,
+        1951
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17858,
+      "variables": 941921,
+      "clauses": 4129641
+    },
+    {
+      "name": "r24inv_nofail",
+      "contract": "R24 inv",
+      "alloc": "nofail",
+      "base_name": "r24_reply_inv_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 3.67,
+      "peak_mb": 493,
+      "failed": [],
+      "failed_of": [
+        0,
+        1948
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 17319,
+      "variables": 668026,
+      "clauses": 3305560
+    },
+    {
+      "name": "r25start_mayfail",
+      "contract": "R25 start",
+      "alloc": "mayfail",
+      "base_name": "r25_start_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 1.38,
+      "peak_mb": 118,
+      "failed": [],
+      "failed_of": [
+        0,
+        1070
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3564,
+      "variables": 210178,
+      "clauses": 483740
+    },
+    {
+      "name": "r25start_nofail",
+      "contract": "R25 start",
+      "alloc": "nofail",
+      "base_name": "r25_start_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.61,
+      "peak_mb": 40,
+      "failed": [],
+      "failed_of": [
+        0,
+        1069
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 3992,
+      "variables": 54052,
+      "clauses": 63457
+    },
+    {
+      "name": "r25trigger_mayfail",
+      "contract": "R25 trigger",
+      "alloc": "mayfail",
+      "base_name": "r25_trigger_mayfail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 1.84,
+      "peak_mb": 128,
+      "failed": [],
+      "failed_of": [
+        0,
+        1194
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 7167,
+      "variables": 247255,
+      "clauses": 541271
+    },
+    {
+      "name": "r25trigger_nofail",
+      "contract": "R25 trigger",
+      "alloc": "nofail",
+      "base_name": "r25_trigger_nofail",
+      "cap_gb": 4,
+      "cap_s": 300,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 0.92,
+      "peak_mb": 55,
+      "failed": [],
+      "failed_of": [
+        0,
+        1193
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 7463,
+      "variables": 76119,
+      "clauses": 82549
+    },
+    {
+      "name": "r22_sliced_k1",
+      "contract": "R22 K=1",
+      "alloc": "nofail",
+      "base_name": "r22_sliced_k1",
+      "cap_gb": 8,
+      "cap_s": 600,
+      "verdict": "PASS",
+      "exit": 0,
+      "wall_s": 2.03,
+      "peak_mb": 112,
+      "failed": [],
+      "failed_of": [
+        0,
+        1435
+      ],
+      "detail": "",
+      "baseline_verdict": "PASS",
+      "program_steps": 34285,
+      "variables": 84386,
+      "clauses": 200265
+    }
+  ],
+  "probes": [
+    {
+      "name": "probe_r21",
+      "harness": "R21",
+      "result": "unreachable",
+      "wall_s": 0.41,
+      "peak_mb": 24,
+      "detail": ""
+    },
+    {
+      "name": "probe_r23a",
+      "harness": "r23a",
+      "result": "unreachable",
+      "wall_s": 0.44,
+      "peak_mb": 27,
+      "detail": ""
+    },
+    {
+      "name": "probe_r23b",
+      "harness": "r23b",
+      "result": "reachable",
+      "wall_s": 0.44,
+      "peak_mb": 36,
+      "detail": "[m4_inject_probe.assertion.1] line 18 M4 probe: an INJECT_HIT() activation point is reached"
+    },
+    {
+      "name": "probe_r24",
+      "harness": "r24",
+      "result": "unreachable",
+      "wall_s": 0.89,
+      "peak_mb": 97,
+      "detail": ""
+    },
+    {
+      "name": "probe_r25start",
+      "harness": "r25start",
+      "result": "unreachable",
+      "wall_s": 0.26,
+      "peak_mb": 21,
+      "detail": "probe dropped: no INJECT_HIT() site is in a function the harness calls"
+    },
+    {
+      "name": "probe_r25trigger",
+      "harness": "r25trigger",
+      "result": "unreachable",
+      "wall_s": 0.29,
+      "peak_mb": 21,
+      "detail": "probe dropped: no INJECT_HIT() site is in a function the harness calls"
+    },
+    {
+      "name": "probe_r22_k1",
+      "harness": "R22 K=1",
+      "result": "unreachable",
+      "wall_s": 1.02,
+      "peak_mb": 93,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+--- common prefix
+  step: timer s1
+    + Prepare(s1->s1 sess=1 n=1)
+    + Prepare(s1->s2 sess=1 n=1)
+    + Prepare(s1->s3 sess=1 n=1)
+  step: deliver Prepare(s1->s1 sess=1 n=1)
+    + PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s2 sess=1 n=1)
+    + PrepareResp(s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+    + Accept(s1->s1 sess=1 n=1 v=v1)
+    + Accept(s1->s2 sess=1 n=1 v=v1)
+    + Accept(s1->s3 sess=1 n=1 v=v1)
+  step: deliver Accept(s1->s2 sess=1 n=1 v=v1)
+    + AcceptResp(s2->s1 sess=1 ok=1 n_p=1)
+  step: deliver(dup) AcceptResp(s2->s1 sess=1 ok=1 n_p=1)
+stored G.s1 before branch A: phase=accept success=1 response_count=1 bits=[0 1 0]
+--- branch A (explored first, then abandoned)
+  step: deliver Accept(s1->s3 sess=1 n=1 v=v1)
+    + AcceptResp(s3->s1 sess=1 ok=1 n_p=0)
+  step: deliver AcceptResp(s3->s1 sess=1 ok=1 n_p=0)
+    + Decide(s1->s1 sess=1 v=v1)
+  [Q5b] s1 broadcasts Decide(v1) in round n=1; acceptors that accepted (1,v1): 2 of 3
+    + Decide(s1->s2 sess=1 v=v1)
+    + Decide(s1->s3 sess=1 v=v1)
+stored G.s1 after branch A : phase=accept success=1 response_count=1 bits=[0 1 0]
+--- branch B (from the same stored G)
+  step: deliver(dup) AcceptResp(s2->s1 sess=1 ok=1 n_p=1)
+G.s1 after duplicate: phase=accept success=1 response_count=1 bits=[0 1 0]
+missing message at line 76

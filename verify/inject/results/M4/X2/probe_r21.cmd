@@ -1,0 +1,2 @@
+# run from the repository root, through: python3 verify/tools/run_capped.py --mem-gb 4 --time-s 300 -- /usr/bin/time -l -o verify/inject/results/M4/X2/probe_r21.time
+cbmc -DINJECT_TRACE '-Dinject_hit_count=(*m4_inject_probe())' -I c1 verify/cbmc/r21_prepare.c verify/inject/faults/X2/paxos.c verify/inject/methods/m4/m4_probe.c --malloc-may-fail --malloc-fail-null --drop-unused-functions --verbosity 8 --property m4_inject_probe.assertion.1

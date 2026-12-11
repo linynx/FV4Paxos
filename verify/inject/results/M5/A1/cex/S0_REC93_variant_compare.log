@@ -1,0 +1,13 @@
+MISMATCH 1 of S0_REC93:variant (REC 93): go_successors=1 c_successors=1 c_status=PAXOS_OK go_only=1 c_only=1
+  STATE me=0 np=1 na=0 va=nil agreed=nil n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  EVENT MSG DRQ s1 s1 1 s:v1
+  GO SUCCESSORS 1 nil=false
+  GO [0] SUCC me=0 np=1 na=0 va=s:v1 agreed=s:v1 n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  GO [0] OUT 0
+  C  SUCCESSORS 1 nil=false
+  C  [0] SUCC me=0 np=1 na=0 va=nil agreed=s:v1 n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true
+  C  [0] OUT 0
+COMPARE label=S0_REC93:variant records=1 input_lines_equal=1 c_status_ok=1 set_equal=0 ordered_equal=0 multiset_equal=0 nil_flag_equal=1 mismatching_records=1
+COMPARE_DIRECTIONS label=S0_REC93:variant go_successors_missing_in_c=1 (in 1 records) c_successors_missing_in_go=1 (in 1 records)
+COMPARE_TOTALS label=S0_REC93:variant go_successors=1 c_successors=1 go_two_successor_records=0 c_two_successor_records=0
+COMPARE_MISMATCH_KINDS label=S0_REC93:variant status_not_ok=0 successor_count_differs=0 same_count_node_state_differs=1 same_count_same_node_states_outbox_differs=0 first_ids=93

@@ -1,0 +1,13 @@
+date: 2026-12-10T22:04:24Z
+go: go version go1.25.1 darwin/arm64
+clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+fixture: tests/scenarios.txt sha256=bffea794b031d45f
+BASE: go_lines=642 c_lines=642 IDENTICAL sanitizer=CLEAN
+A1: go_lines=642 c_lines=642 DIFFER sanitizer=CLEAN
+A1 traced build (all six cases): rc=0 marker_hits=1
+  case bfs1: go_vs_A1 DIFFER(first_line=96) marker_hits=1
+  case basic2: go_vs_A1 IDENTICAL marker_hits=0
+  case retries: go_vs_A1 IDENTICAL marker_hits=0
+  case single: go_vs_A1 IDENTICAL marker_hits=0
+  case even: go_vs_A1 IDENTICAL marker_hits=0
+  case adopt: go_vs_A1 IDENTICAL marker_hits=0

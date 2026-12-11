@@ -1,0 +1,15 @@
+{
+  "method": "M6",
+  "variant": "BASE",
+  "outcome": "CLEAN",
+  "activated": null,
+  "activation_detail": "BASE: no marker",
+  "evidence_kind": "none",
+  "evidence": "",
+  "detections": 0,
+  "population": 10,
+  "wall_s": 456.1,
+  "peak_mb": 3123,
+  "dnf_runs": [],
+  "notes": "BASE reference written to verify/inject/methods/m6/base_ref | calibration against verify/monitor/RESULTS.md sections 3, 6, 7 and the baseline logs, over the 10 scenarios run: PASS | S3: all counts equal RESULTS.md; MON lines identical to the baseline log | S3d: all counts equal RESULTS.md; MON lines identical to the baseline log | S1c: all counts equal RESULTS.md; MON lines identical to the baseline log | S0: all counts equal RESULTS.md; MON lines identical to the baseline log | S3r: all counts equal RESULTS.md; MON lines identical to the baseline log | S1a: all counts equal RESULTS.md; MON lines identical to the baseline log | S2a: all counts equal RESULTS.md; MON lines identical to the baseline log | S2b: all counts equal RESULTS.md; MON lines identical to the baseline log | S1b: all counts equal RESULTS.md; MON lines identical to the baseline log | S2c: all counts equal RESULTS.md; MON lines identical to the baseline log | S3: alarms 0, goal s1+s2_learned states 1, terminals by learners [2, 0, 1, 0] (BASE [2, 0, 1, 0]), dead 2 (live on BASE 0), activated None | S3d: alarms 0, goal s1+s2_learned states 1, terminals by learners [6, 1, 1, 0] (BASE [6, 1, 1, 0]), dead 16 (live on BASE 0), activated None | S1c: alarms 0, goal all3_learned states 991, terminals by learners [0, 0, 0, 4] (BASE [0, 0, 0, 4]), dead 0 (live on BASE 0), activated None | S0: alarms 0, goal all3_learned states 79, terminals by learners [0, 0, 0, 1] (BASE [0, 0, 0, 1]), dead 0 (live on BASE 0), activated None | S3r: alarms 0, goal s1+s2_learned states 79, terminals by learners [14, 0, 9, 0] (BASE [14, 0, 9, 0]), dead 212 (live on BASE 0), activated None | S1a: alarms 0, goal all3_learned states 1636, terminals by learners [20, 0, 4, 8] (BASE [20, 0, 4, 8]), dead 7062 (live on BASE 0), activated None | S2a: alarms 0, goal all3_learned states 17242, terminals by learners [0, 0, 0, 4] (BASE [0, 0, 0, 4]), dead 0 (live on BASE 0), activated None | S2b: alarms 0, goal all3_learned states 562908, terminals by learners [0, 0, 0, 15] (BASE [0, 0, 0, 15]), activated None | S1b: alarms 0, goal all3_learned states 645309, terminals by learners [4, 0, 0, 27] (BASE [4, 0, 0, 27]), activated None | S2c: alarms 0, goal all3_learned states 1335274, terminals by learners [0, 0, 0, 58] (BASE [0, 0, 0, 58]), activated None"
+}

@@ -1,0 +1,11 @@
+--- c1/paxos.c
++++ verify/inject/results/M3/_selftest/faults/S-SHIFT/paxos.c
+@@ -1,3 +1,8 @@
++/* M3 self-test
++ * line shift
++ * line shift
++ * line shift
++ */
+ #include "paxos.h"
+ 
+ #include <stdlib.h>

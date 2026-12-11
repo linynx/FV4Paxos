@@ -1,0 +1,7 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/B2/build/reviewed/t04_random_explore' 20000 80
+mode=full runs=20000 steps/run=80 total_steps=1600000 deliveries=940222 dup=83893 drops=63624 timers=384505 cmds=127756 two-successor-steps=17615
+runs with a learn event: 1594
+runs violating: Q2a=196 Q2b=27 Q3=0 Q4=27 Q5a=0 Q5b=0 Q6=0 sameN=0
+earliest step at which Q2a first failed in a run: 21
+sanitizers: no report (the process would have aborted on the first ASan/UBSan error)
+{"log": "reviewed/t04_random_explore-full.run.log", "exit": 0, "wall_s": 6.647, "peak_rss_bytes": 76955648}

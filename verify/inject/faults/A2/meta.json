@@ -1,0 +1,14 @@
+{
+  "id": "A2",
+  "group": "translation",
+  "c_source": "verify/inject/faults/A2/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "omission: handle_request, PAXOS_PROPOSE_REQUEST sets reply n_a and v_a only inside the granted branch (msg.n > n_p), so a rejected prepare reply carries the zero-initialised n_a = 0 and v_a = nil instead of the acceptor's n_a, v_a (c1/paxos.c:347-348 moved into the if); n_p is still reported before the update",
+  "activation": "a prepare request is rejected (msg.n <= n_p) at a node whose n_a != 0 or whose v_a is not nil; marker INJECT_HIT() at verify/inject/faults/A2/paxos.c:360, in the else-if branch at line 359 that exists only for the marker",
+  "c_marker": true,
+  "go_marker": false,
+  "scored": true,
+  "target": ["Q0"],
+  "trigger": "only the reply message content differs (the proposer adopts n_a, v_a only from ok replies, so node state is unaffected): M2 paired replay and M5 local-transition comparison should flag the PRS message; pre-registered M5 scenario S1a; M4 R21 reply n_a/v_a clause. Mechanism: any prepare rejected at an acceptor that has accepted or learned: a duplicate prepare delivered after the AcceptRequest of the same round, a stale prepare from an older round, or a prepare overtaken by the AcceptRequest of its own round. The last needs no duplicate or drop, so the trigger already exists in S0's event set: fixture 'timer 0 0 0; deliver 1 0 0 0; deliver 2 1 0 0; deliver 3 0 2 0; deliver 4 3 0 0; deliver 5 4 1 0; deliver 6 0 1 0' (prepare n=1 reaches s2 after s2 accepted (1, v1)) fires the marker once, Go replies 'PRS s2 s1 1 false 1 1 s:v1', A2 'PRS s2 s1 1 false 1 0 nil', c1 identical to Go. Smoke run on tests/scenarios.txt activates it once, case basic2 step 17 (stale prepare n=1 at s1 with n_p=2, n_a=1, v_a=v2)"
+}

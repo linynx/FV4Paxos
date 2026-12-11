@@ -1,0 +1,11 @@
+$ timeout 60 ./build/t_equals_hash 
+  (a) s2 before: agreed=nil v_a=v1 | after: agreed=v1 v_a=v1
+  ok   : (a) paxos_server_equals says the two s2 states are equal although only one has learned
+  ok   : (a) ... while their hashes differ
+  (b) state A: n=1 sess=1 | state B: n=1 sess=2
+  ok   : (b) paxos_server_equals(A, B) is true
+  (b) after Promise(s2->s1, ok, sess=1): A successes=1, B successes=0
+  ok   : (b) 'equal' states react differently to the same message
+  ok   : (c) Promise messages differing only in n_p are equal but hash differently
+RESULT: equals is coarser than hash and than behaviour (confirmed)
+exit=0

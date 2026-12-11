@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "C3",
+  "reviewer": "codex",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H1 (Q7, Q8), stale-bits. C3 exited 0 after eight solo retries with all 24 Prepare replies successful, zero counted and no node learning. c1 entered Accept on the first retry and exited 134 at the assertion that it was still in Prepare. The check asserts the presence of the stale-bitmap stall.",
+  "detections": 1,
+  "population": 10,
+  "wall_s": 1.41,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "H1 is ATTRIBUTABLE and the other nine numbered hypotheses are BASELINE. Both sanitizer builds succeeded. The supplied H10 checkpoint suffix reproduced on both, with the full rollover prefix unexecuted. The extra hash-equality case reproduced on both and is outside the numbered population. wall_s measures the paired build and test pass."
+}

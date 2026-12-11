@@ -1,0 +1,1 @@
+Assertion failed: (p->phase == PAXOS_PHASE_PROPOSE), function stale_bits, file review.c, line 324.

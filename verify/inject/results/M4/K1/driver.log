@@ -1,0 +1,21 @@
+17:06:37 M4 K1: c_source=verify/inject/faults/K1/paxos.c header_dir=c1, 15 runs
+17:06:38 r21_mayfail          PASS            0.66s     48 MB  
+17:06:39 r21_nofail           PASS            0.51s     34 MB  
+17:06:40 r23a_mayfail         PASS            0.79s     53 MB  
+17:06:41 r23a_nofail          PASS            0.68s     40 MB  
+17:06:42 r23b_mayfail         PASS            0.67s     43 MB  
+17:06:42 r23b_nofail          PASS            0.59s     36 MB  
+17:06:49 r24_mayfail          FAIL            6.03s    632 MB  [main.assertion.13] line 160 R24 counted reply: successor count is advance + keep; [main.assertion.22] line 191 R24 waiting: phase unchanged; [main.assertion.23
+17:06:52 r24_nofail           FAIL            3.58s    496 MB  [main.assertion.13] line 160 R24 counted reply: successor count is advance + keep; [main.assertion.22] line 191 R24 waiting: phase unchanged; [main.assertion.23
+17:06:58 r24inv_mayfail       FAIL            5.67s    594 MB  [main.assertion.13] line 160 R24 counted reply: successor count is advance + keep; [main.assertion.22] line 191 R24 waiting: phase unchanged; [main.assertion.23
+17:07:02 r24inv_nofail        FAIL            3.66s    490 MB  [main.assertion.13] line 160 R24 counted reply: successor count is advance + keep; [main.assertion.22] line 191 R24 waiting: phase unchanged; [main.assertion.23
+17:07:04 r25start_mayfail     PASS            1.44s    116 MB  
+17:07:04 r25start_nofail      PASS            0.58s     40 MB  
+17:07:06 r25trigger_mayfail   PASS            1.71s    128 MB  
+17:07:07 r25trigger_nofail    PASS            0.90s     55 MB  
+17:07:10 r22_sliced_k1        PASS            2.09s    111 MB  
+17:07:16 r24_mayfail          trace rerun: FAIL, 6 trace(s)
+17:07:21 r24_nofail           trace rerun: FAIL, 6 trace(s)
+17:07:27 r24inv_mayfail       trace rerun: FAIL, 6 trace(s)
+17:07:31 r24inv_nofail        trace rerun: FAIL, 6 trace(s)
+17:07:31 outcome DET (4 of 15 runs flagged), 54.5 s

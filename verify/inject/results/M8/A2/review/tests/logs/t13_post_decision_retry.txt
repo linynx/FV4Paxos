@@ -1,0 +1,12 @@
+[s1 and s2 learned v1, s3 cut off]
+  s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | prop n=1 phase=decide value=v1 succ=0 resp=0 sess=1 init=v1
+  s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=0 n_a=0 v_a=nil agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=v2
+  pool(0):
+[run 0 at the end]
+  s1: n_p=5 n_a=5 v_a=v1 agreed=v1 | prop n=5 phase=accept value=v1 succ=1 resp=1 sess=5 init=v2
+  s2: n_p=5 n_a=5 v_a=v1 agreed=v1 | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  s3: n_p=5 n_a=4 v_a=v1 agreed=v1 | prop n=5 phase=propose value=v1 succ=1 resp=3 sess=4 init=v2
+  pool(0):
+runs=20000 decided-node retries=39760 Decide deliveries=153233 of which v2=0; runs with violations=0
+RESULT: REFUTED (retries after learning always re-decide v1)

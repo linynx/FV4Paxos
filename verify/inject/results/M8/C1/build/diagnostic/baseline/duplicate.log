@@ -1,0 +1,4 @@
+advance to Accept with 2 successes, 2 replies and 3 queued requests
+advance to Decide with 2 successes, 2 replies and 3 queued requests
+Decide was sent after the second distinct acceptor, with a valid certificate.
+s2's duplicated Prepare and Accept replies each counted once; no premature certificate.

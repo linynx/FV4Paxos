@@ -1,0 +1,14 @@
+  -- after phase 1 (pool=0)
+    s1: n_p=0 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=v1
+    s2: n_p=10 n_a=0 v_a=nil agreed=nil | proposer n=10 phase=propose sid=10 value=v2 success=1 responses=1 init=v2
+    s3: n_p=10 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  -- after phase 2 (pool=0)
+    s1: n_p=11 n_a=11 v_a=v1 agreed=v1 | proposer n=11 phase=decide sid=11 value=v1 success=0 responses=0 init=v1
+    s2: n_p=11 n_a=11 v_a=v1 agreed=v1 | proposer n=10 phase=propose sid=10 value=v2 success=1 responses=1 init=v2
+    s3: n_p=11 n_a=11 v_a=v1 agreed=v1 | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+gap=10: s1 needed 11 timeouts (ballots 1..11); largest n_p hint in a rejection was 10 and was ignored
+gap=   1 -> timeouts until all nodes learned: 2
+gap=  10 -> timeouts until all nodes learned: 11
+gap= 100 -> timeouts until all nodes learned: 101
+gap=1000 -> timeouts until all nodes learned: 1001
+VERDICT H5: refuted - the lagging proposer always catches up (its own promise raises n_p by one per round), but it needs gap+1 timeouts because rejection hints are ignored

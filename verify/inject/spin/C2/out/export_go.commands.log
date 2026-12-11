@@ -1,0 +1,62 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-10T23:32:51Z
++ git rev-parse HEAD
+a73e7e8c679149272b3d5d1d40b487bb4389d9d7
++ git branch --show-current
+yuxuan/part-c-verify
++ go version
+go version go1.25.1 darwin/arm64
++ spin -V
+Spin Version 6.5.2 -- 6 December 2019
++ cc --version
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
++ python3 --version
+Python 3.15.2
++ uname -srm
+Darwin 27.2.0 arm64
++ shasum -a 256 verify/spin/paxos.pml verify/inject/spin_codex/C2/paxos.pml verify/inject/faults/C2/server.go
+9e19bbc99f29caea33cf151b68cb8e4f56d30c9cf30c8e0f313a6edcbd72b3d1  verify/spin/paxos.pml
+2b594b15ee443a1384f5140bca834b284e447d82a7d5d3c153d92f362232dfc2  verify/inject/spin_codex/C2/paxos.pml
+952b4084459734a4903cede4da11c1a3dd3295089b791018b403a711abe569b9  verify/inject/faults/C2/server.go
++ printf '{"Replace":{"%s/go_original/pkg/paxos/zz_equiv_s0_test.go":"%s/verify/equiv/equiv_s0_test.go","%s/go_original/pkg/paxos/zz_equiv_scen_test.go":"%s/verify/equiv/equiv_scen_test.go","%s/go_original/pkg/paxos/server.go":"%s/verify/inject/faults/C2/server.go"}}\n' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc'
++ for s in S0 S1c S3 S3r
++ EQUIV_SCENARIO=S0
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S0_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S0.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/equiv.test' -test.run '^TestEquivScenario$' -test.v
++ rg '^EQUIV_SCN .*finished=true' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S0.search.log'
+EQUIV_SCN name=S0 mode=full finished=true states=883 edges=2842 expanded=883 frontier=0 max_depth=16 max_pending=5 terminal=1 deliveries=2697 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=144 distinct_local=211 local_two_successors=26 local_TIMER=1 local_PRQ=27 local_PRS=106 local_ARQ=20 local_ARS=48 local_DRQ=9 node_states=45 messages=24 seconds=0.0 maxrss_mb=13
++ for s in S0 S1c S3 S3r
++ EQUIV_SCENARIO=S1c
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S1c_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S1c.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/equiv.test' -test.run '^TestEquivScenario$' -test.v
++ rg '^EQUIV_SCN .*finished=true' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S1c.search.log'
+EQUIV_SCN name=S1c mode=full finished=true states=2 edges=1 expanded=2 frontier=0 max_depth=1 max_pending=0 terminal=1 deliveries=0 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=0 distinct_local=1 local_two_successors=0 local_TIMER=1 local_PRQ=0 local_PRS=0 local_ARQ=0 local_ARS=0 local_DRQ=0 node_states=3 messages=0 seconds=0.0 maxrss_mb=13
++ for s in S0 S1c S3 S3r
++ EQUIV_SCENARIO=S3
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/equiv.test' -test.run '^TestEquivScenario$' -test.v
++ rg '^EQUIV_SCN .*finished=true' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3.search.log'
+EQUIV_SCN name=S3 mode=full finished=true states=23 edges=33 expanded=23 frontier=0 max_depth=11 max_pending=5 terminal=3 deliveries=28 duplicates=0 drops=0 timer_events=1 two_successor_handler_events=4 distinct_local=19 local_two_successors=4 local_TIMER=1 local_PRQ=3 local_PRS=5 local_ARQ=3 local_ARS=5 local_DRQ=2 node_states=20 messages=13 seconds=0.0 maxrss_mb=6
++ for s in S0 S1c S3 S3r
++ EQUIV_SCENARIO=S3r
++ EQUIV_MODE=full
++ EQUIV_OUT='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3r_go.txt'
++ INJECT_TRACE_FILE='/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3r.hit'
++ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/equiv.test' -test.run '^TestEquivScenario$' -test.v
++ rg '^EQUIV_SCN .*finished=true' '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3r.search.log'
+EQUIV_SCN name=S3r mode=full finished=true states=1116 edges=2990 expanded=1116 frontier=0 max_depth=22 max_pending=10 terminal=20 deliveries=2767 duplicates=0 drops=0 timer_events=23 two_successor_handler_events=200 distinct_local=399 local_two_successors=25 local_TIMER=15 local_PRQ=46 local_PRS=153 local_ARQ=45 local_ARS=114 local_DRQ=26 node_states=91 messages=48 seconds=0.1 maxrss_mb=13
++ test '!' -e '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S0.hit'
++ test -s '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S1c.hit'
++ test '!' -e '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3.hit'
++ test -s '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/S3r.hit'
++ go tool nm '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/spin_codex/C2/go/equiv.test'
++ rg 'injectHit|TriggerTimer'

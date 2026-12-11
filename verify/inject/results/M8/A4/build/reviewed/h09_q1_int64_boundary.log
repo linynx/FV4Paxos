@@ -1,0 +1,12 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A4/build/reviewed/h09_q1_int64_boundary' 100
+H9: ballot wraparound at INT64_MAX
+  after timer: proposer n=-9223372036854775808 session=-9223372036854775808
+  state after rounds:
+    s1: n_p=9223372036854775807 n_a=0 v_a=nil agreed=nil | proposer n=-9223372036854775808 phase=propose sess=-9223372036854775709 value=v1 succ=0 resp=3 init=v1
+    s2: n_p=9223372036854775807 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    s3: n_p=9223372036854775807 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    pool: 0 messages
+  learned=0 after 100 rounds with every message delivered
+RESULT H9: no UB reported at the INT64_MAX boundary (process completed); ballot after wrap is permanently rejected
+
+exit=0 wall_s=0.078

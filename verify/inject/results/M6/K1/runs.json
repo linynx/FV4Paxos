@@ -1,0 +1,266 @@
+[
+ {
+  "name": "compile check",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.2,
+  "log": "verify/inject/results/M6/K1/compile.log",
+  "peak_mb": null
+ },
+ {
+  "name": "base_ref:S3",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.21,
+  "log": "verify/inject/results/M6/K1/base_ref_gen/scn_S3.log",
+  "peak_mb": 6.0
+ },
+ {
+  "name": "base_ref:S3d",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/K1/base_ref_gen/scn_S3d.log",
+  "peak_mb": 7.0
+ },
+ {
+  "name": "base_ref:S1c",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.23,
+  "log": "verify/inject/results/M6/K1/base_ref_gen/scn_S1c.log",
+  "peak_mb": 13.0
+ },
+ {
+  "name": "base_ref:S0",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.21,
+  "log": "verify/inject/results/M6/K1/base_ref_gen/scn_S0.log",
+  "peak_mb": 12.0
+ },
+ {
+  "name": "base_ref:S3r",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.2,
+  "log": "verify/inject/results/M6/K1/base_ref_gen/scn_S3r.log",
+  "peak_mb": 12.0
+ },
+ {
+  "name": "base_ref:S1a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 1.1,
+  "log": "verify/inject/results/M6/K1/base_ref_gen/scn_S1a.log",
+  "peak_mb": 51.0
+ },
+ {
+  "name": "base_ref:S2a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 7.26,
+  "log": "verify/inject/results/M6/K1/base_ref_gen/scn_S2a.log",
+  "peak_mb": 232.0
+ },
+ {
+  "name": "scenario S3",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.2,
+  "log": "verify/inject/results/M6/K1/scn_S3.log",
+  "peak_mb": 11.0
+ },
+ {
+  "name": "scenario S3d",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.19,
+  "log": "verify/inject/results/M6/K1/scn_S3d.log",
+  "peak_mb": 11.0
+ },
+ {
+  "name": "scenario S1c",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.86,
+  "log": "verify/inject/results/M6/K1/scn_S1c.log",
+  "peak_mb": 23.0
+ },
+ {
+  "name": "scenario S0",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.51,
+  "log": "verify/inject/results/M6/K1/scn_S0.log",
+  "peak_mb": 22.0
+ },
+ {
+  "name": "scenario S3r",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 7.92,
+  "log": "verify/inject/results/M6/K1/scn_S3r.log",
+  "peak_mb": 232.0
+ },
+ {
+  "name": "scenario S1a",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 11.62,
+  "log": "verify/inject/results/M6/K1/scn_S1a.log",
+  "peak_mb": 391.0
+ },
+ {
+  "name": "clang trace (-Werror)",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/K1/trace_c_build.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex1_S3_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.19,
+  "log": "verify/inject/results/M6/K1/ex1_S3_alarm.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex1_S3_alarm",
+  "capped": false,
+  "exit": 1,
+  "wall_s": 0.21,
+  "log": "verify/inject/results/M6/K1/ex1_S3_alarm.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex1_S3_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.06,
+  "log": "verify/inject/results/M6/K1/ex1_S3_alarm.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex2_S3d_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/K1/ex2_S3d_alarm.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex2_S3d_alarm",
+  "capped": false,
+  "exit": 1,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/K1/ex2_S3d_alarm.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex2_S3d_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.01,
+  "log": "verify/inject/results/M6/K1/ex2_S3d_alarm.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex3_S1c_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/K1/ex3_S1c_alarm.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex3_S1c_alarm",
+  "capped": false,
+  "exit": 1,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/K1/ex3_S1c_alarm.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex3_S1c_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.01,
+  "log": "verify/inject/results/M6/K1/ex3_S1c_alarm.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex4_S0_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.17,
+  "log": "verify/inject/results/M6/K1/ex4_S0_alarm.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex4_S0_alarm",
+  "capped": false,
+  "exit": 1,
+  "wall_s": 0.17,
+  "log": "verify/inject/results/M6/K1/ex4_S0_alarm.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex4_S0_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.01,
+  "log": "verify/inject/results/M6/K1/ex4_S0_alarm.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex5_S3r_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/K1/ex5_S3r_alarm.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex5_S3r_alarm",
+  "capped": false,
+  "exit": 1,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/K1/ex5_S3r_alarm.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex5_S3r_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.01,
+  "log": "verify/inject/results/M6/K1/ex5_S3r_alarm.c.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go variant ex6_S1a_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.17,
+  "log": "verify/inject/results/M6/K1/ex6_S1a_alarm.go.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay go BASE ex6_S1a_alarm",
+  "capped": false,
+  "exit": 1,
+  "wall_s": 0.18,
+  "log": "verify/inject/results/M6/K1/ex6_S1a_alarm.go_base.log",
+  "peak_mb": null
+ },
+ {
+  "name": "replay c variant ex6_S1a_alarm",
+  "capped": false,
+  "exit": 0,
+  "wall_s": 0.01,
+  "log": "verify/inject/results/M6/K1/ex6_S1a_alarm.c.log",
+  "peak_mb": null
+ }
+]

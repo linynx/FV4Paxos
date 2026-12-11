@@ -1,0 +1,11 @@
+--- c1/paxos.c	2026-11-25 08:14:12
++++ verify/inject/faults/K1/paxos.c	2026-12-10 16:53:43
+@@ -456,7 +456,7 @@
+         proposer->success_count = next_int(proposer->success_count);
+     }
+ 
+-    if (proposer->success_count >= (PaxosInt)(total / 2) + 1) {
++    if (proposer->success_count >= (PaxosInt)(total / 2)) {
+         status = advance_proposer(&current, preparing, &out->nodes[0]);
+         if (status != PAXOS_OK) {
+             paxos_server_free(&current);

@@ -1,0 +1,14 @@
+learned=0 s1:phase=accept,sid=2,N=1,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=3
+learned=0 s1:phase=accept,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=3
+learned=0 s1:phase=accept,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4
+learned=0 s1:phase=propose,sid=2,N=1,ok=0/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=2
+learned=0 s1:phase=propose,sid=2,N=1,ok=1/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=2
+learned=0 s1:phase=propose,sid=2,N=1,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=2
+learned=0 s1:phase=propose,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=2
+learned=0 s1:phase=propose,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=3
+learned=2 s1:phase=accept,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=5
+learned=2 s1:phase=decide,sid=2,N=1,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4
+learned=2 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4
+learned=2 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=5
+learned=2 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=6
+learned=2 s1:phase=propose,sid=2,N=2,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4

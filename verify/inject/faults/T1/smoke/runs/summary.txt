@@ -1,0 +1,21 @@
+all base: exit=0 go_lines=642 c_lines=642 IDENTICAL first_diff=- sanitizer="clean"
+all t1: exit=134 go_lines=642 c_lines=7 DIFFER first_diff=line 7 sanitizer="AddressSanitizer: heap-use-after-free trace_format.c:63 in trace_server"
+all t1 marker: inject_hit_count=1
+bfs1 base: exit=0 go_lines=122 c_lines=122 IDENTICAL first_diff=- sanitizer="clean"
+bfs1 t1: exit=134 go_lines=122 c_lines=7 DIFFER first_diff=line 7 sanitizer="AddressSanitizer: heap-use-after-free trace_format.c:63 in trace_server"
+bfs1 t1 marker: inject_hit_count=1
+basic2 base: exit=0 go_lines=163 c_lines=163 IDENTICAL first_diff=- sanitizer="clean"
+basic2 t1: exit=134 go_lines=163 c_lines=13 DIFFER first_diff=line 13 sanitizer="AddressSanitizer: heap-use-after-free trace_format.c:63 in trace_server"
+basic2 t1 marker: inject_hit_count=2
+retries base: exit=0 go_lines=145 c_lines=145 IDENTICAL first_diff=- sanitizer="clean"
+retries t1: exit=134 go_lines=145 c_lines=7 DIFFER first_diff=line 7 sanitizer="AddressSanitizer: heap-use-after-free trace_format.c:63 in trace_server"
+retries t1 marker: inject_hit_count=1
+single base: exit=0 go_lines=49 c_lines=49 IDENTICAL first_diff=- sanitizer="clean"
+single t1: exit=134 go_lines=49 c_lines=5 DIFFER first_diff=line 5 sanitizer="AddressSanitizer: heap-use-after-free trace_format.c:63 in trace_server"
+single t1 marker: inject_hit_count=1
+even base: exit=0 go_lines=67 c_lines=67 IDENTICAL first_diff=- sanitizer="clean"
+even t1: exit=134 go_lines=67 c_lines=8 DIFFER first_diff=line 8 sanitizer="AddressSanitizer: heap-use-after-free trace_format.c:63 in trace_server"
+even t1 marker: inject_hit_count=1
+adopt base: exit=0 go_lines=101 c_lines=101 IDENTICAL first_diff=- sanitizer="clean"
+adopt t1: exit=134 go_lines=101 c_lines=7 DIFFER first_diff=line 7 sanitizer="AddressSanitizer: heap-use-after-free trace_format.c:63 in trace_server"
+adopt t1 marker: inject_hit_count=1

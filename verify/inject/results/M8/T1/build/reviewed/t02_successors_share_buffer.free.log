@@ -1,0 +1,80 @@
+  step: timer s1
+    + Prepare(s1->s1 sess=1 n=1)
+    + Prepare(s1->s2 sess=1 n=1)
+    + Prepare(s1->s3 sess=1 n=1)
+  step: deliver Prepare(s1->s1 sess=1 n=1)
+    + PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver Prepare(s1->s2 sess=1 n=1)
+    + PrepareResp(s2->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+  step: deliver PrepareResp(s1->s1 sess=1 ok=1 n_p=0 n_a=0 v_a=nil)
+handler status=0 successors=2
+input      responses=0x602000000b50
+successor0 responses=0x602000000b50 phase=accept
+successor1 responses=0x602000000b50 phase=propose
+paxos_successors_free(&out)...
+=================================================================
+==76611==ERROR: AddressSanitizer: attempting double-free on 0x602000000b50 in thread T0:
+==76611==WARNING: external symbolizer didn't start up correctly!
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x1038d9368"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102de54fc"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102de5778"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102dd9854"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x1987ccd78"
+    #0 0x0001038d9368 in free+0x7c (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000102de54fc in paxos_server_free+0x188 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x10000d4fc)
+    #2 0x000102de5778 in paxos_successors_free+0x20c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x10000d778)
+    #3 0x000102dd9854 in main+0xf5c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x100001854)
+    #4 0x0001987ccd78 in start+0x19f8 (/usr/lib/dyld:arm64e+0x31d78)
+
+0x602000000b50 is located 0 bytes inside of 3-byte region [0x602000000b50,0x602000000b53)
+freed by thread T0 here:
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x1038d9368"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102de54fc"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102de5778"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102dd9854"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x1987ccd78"
+    #0 0x0001038d9368 in free+0x7c (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000102de54fc in paxos_server_free+0x188 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x10000d4fc)
+    #2 0x000102de5778 in paxos_successors_free+0x20c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x10000d778)
+    #3 0x000102dd9854 in main+0xf5c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x100001854)
+    #4 0x0001987ccd78 in start+0x19f8 (/usr/lib/dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x1038d9560"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102de49b8"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102de693c"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102de8460"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102dda168"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102dd8d04"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x1987ccd78"
+    #0 0x0001038d9560 in calloc+0x80 (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x000102de49b8 in new_responses+0x3c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x10000c9b8)
+    #2 0x000102de693c in paxos_start_propose+0x56c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x10000e93c)
+    #3 0x000102de8460 in paxos_trigger_timer+0x344 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x100010460)
+    #4 0x000102dda168 in timer+0x2e4 (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x100002168)
+    #5 0x000102dd8d04 in main+0x40c (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x100000d04)
+    #6 0x0001987ccd78 in start+0x19f8 (/usr/lib/dyld:arm64e+0x31d78)
+
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x1038d9368"
+==76611==WARNING: Can't read from symbolizer at fd 3
+==76611==WARNING: atos failed to symbolize address "0x102de54fc"
+SUMMARY: AddressSanitizer: double-free (/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T1/build/reviewed/t02_successors_share_buffer:arm64+0x10000d4fc) in paxos_server_free+0x188
+==76611==ABORTING

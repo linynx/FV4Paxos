@@ -1,0 +1,5 @@
+date: 2026-12-10T22:01:46Z
+fixture: verify/inject/faults/B4/smoke/stale_accept.txt sha256=7aece1c831ecf6df
+BASE: go_lines=123 c_lines=123 go_vs_c=IDENTICAL sanitizer=CLEAN c_marker_hits=0 go_marker=NOT_FIRED go_test=ok  
+B4: go_lines=128 c_lines=128 go_vs_c=IDENTICAL sanitizer=CLEAN c_marker_hits=1 go_marker=FIRED go_test=ok  
+go BASE vs go B4: DIFFER(first_line=107)

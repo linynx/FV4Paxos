@@ -1,0 +1,13 @@
+gap=0 -> rounds until the first node learns: 1
+gap=1 -> rounds until the first node learns: 2
+  gap=5 round 1: s1 proposes n=1, s2 answers ok=0 n_p=5
+  gap=5 round 2: s1 proposes n=2, s2 answers ok=0 n_p=5
+  gap=5 round 3: s1 proposes n=3, s2 answers ok=0 n_p=5
+  gap=5 round 4: s1 proposes n=4, s2 answers ok=0 n_p=5
+  gap=5 round 5: s1 proposes n=5, s2 answers ok=0 n_p=5
+  gap=5 round 6: s1 proposes n=6, s2 answers ok=1 n_p=5
+gap=5 -> rounds until the first node learns: 6
+gap=50 -> rounds until the first node learns: 51
+gap=500 -> rounds until the first node learns: 501
+RESULT: rounds == gap + 1 for every gap: OBSERVED (finite, so Q7 is delayed, not violated)
+exit=0

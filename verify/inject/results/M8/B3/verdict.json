@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "B3",
+  "reviewer": "codex",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H1 (Q2a), agreement chosen: B3 exited 0 after choosing v2 at ballot 2 and v1 at ballot 3 with the lower accepted ballot reported first. Unmodified c1 exited 134 at agreement.c:35 when the higher accepted ballot replaced the lower one. A baseline continuation with the same deliveries confirmed v2 was chosen at ballots 2 and 3 in both reply orders.",
+  "detections": 3,
+  "population": 12,
+  "wall_s": 2.901,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "H1, H2, and H3 are attributable to the same prepare-reply adoption fault. Nine hypotheses are BASELINE. All ten reviewer confirmations reproduced on the reviewed sources. No API adaptation was needed. wall_s covers the paired builds and runs of the original checks and the unnumbered diagnostics check."
+}

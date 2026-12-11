@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "X2",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker fired on 2059 of 5123 inputs in the C replay",
+  "evidence_kind": "trace-difference",
+  "evidence": "order-only: input retained:2 (global index 1), step 4, trace line 389: the successors are the same multiset in Go and C, listed in a different order. Go: PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=accept max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=1b92ae7fdf68cf1a | C: PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=2 responses=2 bits=110 session=1 initial=s:v1 timer=true hash_without_timer=70de7cb02c4793ea",
+  "detections": 2059,
+  "population": 5123,
+  "wall_s": 10.21,
+  "peak_mb": 81.9,
+  "dnf_runs": [],
+  "notes": "retained: Go trace 1027 inputs, 21248 steps, 520392 lines (equal to Part A's 1027/21248/520392); C trace 512594 lines; events deliver=8867, duplicate=5058, drop=1020, timeout=4485, propose-v1=739, propose-v2=1079; two-successor choices first=542, second=447; Go 0.58 s, C 0.79 s in 1 process(es), compare 0.26 s. random: Go trace 4096 inputs, 96287 steps, 3227676 lines (equal to Part A's 4096/96287/3227676); C trace 3227377 lines; events deliver=30459, duplicate=11952, drop=12193, timeout=17765, propose-v1=11475, propose-v2=12443; two-successor choices first=1673, second=545; Go 2.3 s, C 4.11 s in 1 process(es), compare 1.54 s. Per-input results: differ-order 2059, match 3064. Order-only differences (successors listed in another order at the first divergence; later lines then differ because the scheduler picks successors by index): 2059; other differences or failures: 0. Marker-firing inputs that were flagged: 2059. C marker counts include the extra handler call that corpus.c makes to trace all branches. Control variant flagged: a scorer must decide between FP and an expected order-only flag. Build 0.5 s; capped run wall 9.7 s (run_capped, 8 GB / 600 s); queued 0.1 s for the run_capped lock (not in wall_s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

@@ -1,0 +1,2 @@
+advance to Accept on the third reply with 3 queued requests
+Assertion failed: (proposer(&net, S1)->success_count == 2), function competing, file progress.c, line 126.

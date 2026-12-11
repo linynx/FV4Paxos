@@ -1,0 +1,2 @@
+Assertion failed: (s.pending_count == 0), function drop_decide_to_minority, file h06.c, line 20.
+0.07s wall, 17312 KiB max RSS

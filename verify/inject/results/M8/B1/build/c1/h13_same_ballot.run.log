@@ -1,0 +1,19 @@
+command [./c1/h13_same_ballot]
+timer s1 -> proposer n=1 session=1 value=v1
+timer s3 -> proposer n=1 session=1 value=v2
+deliver Prepare s1->s1
+deliver Prepare s3->s3
+deliver Prepare s1->s2
+deliver Prepare s3->s2
+deliver Prepare s1->s3
+deliver Prepare s3->s1
+deliver PrepareResp s1->s1
+deliver PrepareResp s3->s3
+deliver PrepareResp s2->s1
+deliver PrepareResp s2->s3
+deliver PrepareResp s3->s1
+deliver PrepareResp s1->s3
+  s1 phase=accept n=1; s3 phase=propose n=1; AcceptRequests from s1=3 s3=0
+RESULT: refuted (only one proposer reaches phase 2 for n=1)
+wall_s=0.075 sampled_group_rss_bytes=32768 child_maxrss_bytes=18087936
+exit=0

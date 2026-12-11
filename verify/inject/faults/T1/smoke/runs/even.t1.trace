@@ -1,0 +1,8 @@
+PAXOS_TRACE EMPTY disabled=0/true ignored=0/false
+PAXOS_TRACE CASE even
+PAXOS_TRACE INITIAL me=0 peers=,s1,s2,s3,s4 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=0000 session=0 initial=s:v1 timer=true hash_without_timer=a1380d880b521de5
+PAXOS_TRACE INITIAL me=1 peers=,s1,s2,s3,s4 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=0000 session=0 initial=nil timer=true hash_without_timer=bf01a2ae71e52cec
+PAXOS_TRACE INITIAL me=2 peers=,s1,s2,s3,s4 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=0000 session=0 initial=nil timer=true hash_without_timer=4dba363331124ac3
+PAXOS_TRACE INITIAL me=3 peers=,s1,s2,s3,s4 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=0000 session=0 initial=nil timer=true hash_without_timer=bf290c84a23bd8be
+PAXOS_TRACE STEP timer 0 0 0
+PAXOS_TRACE PARENT me=0 peers=,s1,s2,s3,s4 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=

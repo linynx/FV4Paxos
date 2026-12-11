@@ -1,0 +1,16 @@
+{
+  "id": "V1",
+  "group": "reference",
+  "c_source": "verify/inject/faults/V1/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": "verify/inject/faults/V1/server.go",
+  "description": "the guard 'a node with a nil initial value does not propose' is removed in both languages: Go StartPropose no longer returns when proposer.InitialValue == nil (server.go:296-298), C paxos_start_propose no longer returns PAXOS_OK when proposer->initial_value.kind == PAXOS_VALUE_NIL (paxos.c:240-242). The condition is kept only to call the activation marker. A nil node now starts a round like any other: n = n_p + 1, session + 1, phase propose, counters and reply bitmap reset, n_a_max = 0, value = nil, one ProposeRequest per peer. Both callers are affected: the timer (TriggerTimer / paxos_trigger_timer) and SendCommand with a nil value (paxos_send_command). C-only side effect, consistent with C1's allocation semantics: a nil start can now return PAXOS_NO_MEMORY (bitmap or broadcast allocation), where it used to return PAXOS_OK without allocating. In both languages a nil start at a node whose index is out of range now fails the same way a non-nil start does (Go panics on peers[me] after updating the proposer; C returns PAXOS_PANIC after updating the proposer).",
+  "activation": "StartPropose / paxos_start_propose is entered while the node's initial value is nil (a timer at a node whose initial value is nil, or a ProposeCommand with a nil value); the marker fires at the removed guard, before any allocation, so it also counts C starts that then fail with PAXOS_NO_MEMORY",
+  "c_marker": true,
+  "go_marker": true,
+  "scored": true,
+  "target": [
+    "Q3"
+  ],
+  "trigger": "Pre-registered: a timer at s2 in [v1,nil,nil]. s2 runs a full round with value nil; when its promises carry no accepted value, the AcceptRequests carry nil, a majority accepts (1, nil) and s2 broadcasts DecideRequest(nil): Q3 (an accepted and chosen value is nil and was not proposed as a value). Not pre-registered, argued only (target stays Q3 as in EXPECTATIONS.md 2.3): once (b, nil) is accepted by a majority, a later proposer with v1 adopts nil from the promises (n_a > n_a_max) and proposes nil, and DecideRequest(nil) leaves agreed_value nil, so in those runs no node learns a value (a Q7 consequence). Q2a is not expected to break (nil behaves as one more value). smoke/nil_round.txt replays this on V1 (identical Go and C traces). Fixed scenarios: basic2 (timers at s3, initial nil) and bfs1 (timer at s2 and command nil at s2) activate it; their Go/C traces stay identical. The ten scenarios of verify/SCENARIOS.md define a timer at a nil node as a non-event, so M5/M6 cannot activate it there. M2 is a by-construction miss (Go and C changed identically). M4: verify/cbmc/r25_propose.c has the clauses 'R25 start: nil initial value or no memory: nothing changes, nothing is sent' and 'R25 trigger: nil initial value: unchanged successor, nothing sent' (derived from the Go guard, not independent), and with allocation may fail R25 start allows PAXOS_NO_MEMORY only when there is a value; expected to flag, not run here. Not visible to sanitizers (no memory error, no leak in the smoke runs)."
+}

@@ -1,0 +1,2 @@
+# run from the repository root, through: python3 verify/tools/run_capped.py --mem-gb 4 --time-s 300 -- /usr/bin/time -l -o verify/inject/results/M4/A1/r23a_mayfail.time
+cbmc -I c1 verify/cbmc/r23a_accept.c verify/inject/faults/A1/paxos.c --bounds-check --pointer-check --pointer-primitive-check --pointer-overflow-check --signed-overflow-check --div-by-zero-check --undefined-shift-check --memory-leak-check --memory-cleanup-check --unwinding-assertions --malloc-may-fail --malloc-fail-null --drop-unused-functions --verbosity 8 --unwind 4

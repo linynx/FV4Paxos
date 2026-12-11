@@ -1,0 +1,7 @@
+command [./c1/h10_single_proposer_liveness] [20]
+  before s1 starts: n_p s1=0 s2=20 s3=20, accepts=0
+[H10] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=v1 s2=v1 s3=v1
+gap=20 s1 timeouts needed=21
+RESULT: refuted (all nodes learn; Q7 holds on this schedule)
+wall_s=0.077 sampled_group_rss_bytes=32768 child_maxrss_bytes=17891328
+exit=0

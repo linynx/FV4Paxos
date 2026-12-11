@@ -1,0 +1,55 @@
+--- verify/spin/paxos.pml	2026-11-26 00:02:55
++++ verify/inject/spin/B1/paxos.pml	2026-12-10 18:21:52
+@@ -14,6 +14,10 @@
+  *   -DDUMP    : print the canonical global state before/after every event (use with pan -DPRINTF)
+  *   LIVE only : -DRETRIES=n -DONLYQUIET -DPREM_A1 -DPREM_A2 -DPREM_A3 -DGOAL_EXH
+  *   LOCK only : -DBCAP=n -DSCAP=n -DPOOLSZ=n -DNOWAIT -DTREJ -DONLYQUIET -DMARKS -DNONORM
++ *   -DFAULT_B1 : fault-injection variant B1 (verify/inject/faults/B1): accept-phase replies are not
++ *               deduplicated.  With -DB1TRAP an assertion marks its activation; -DB1TRAP_SELFTEST
++ *               is the positive control of that marker.  Without these flags the model is
++ *               verify/spin/paxos.pml unchanged.
+  */
+ 
+ /* ---------- constants ---------- */
+@@ -225,9 +229,28 @@
+ /* The Go handler returns two successors ("advance", "keep waiting") exactly in this case
+  * (server.go:172-200 and :237-263): a fresh reply of the current session and phase brings
+  * SuccessCount to the majority while ResponseCount != total. */
++#ifdef FAULT_B1
++/* fault B1 (verify/inject/faults/B1/go.diff): in the accept phase the Responses bit is not tested,
++ * so an AcceptResponse whose sender bit is already set is fresh too; the propose phase is unchanged. */
++#define TWOSUCC(m) ( ((M_TYPE(m) == T_PRSP && phase[M_TO(m)] == PH_PROPOSE && ((bits[M_TO(m)] >> M_FROM(m)) & 1) == 0) \
++	|| (M_TYPE(m) == T_ARSP && phase[M_TO(m)] == PH_ACCEPT)) \
++	&& M_SID(m) == sid[M_TO(m)] \
++	&& (succ[M_TO(m)] + M_OK(m)) >= MAJ && (resp[M_TO(m)] + 1) != NPEERS )
++#else
+ #define TWOSUCC(m) ( ((M_TYPE(m) == T_PRSP && phase[M_TO(m)] == PH_PROPOSE) || (M_TYPE(m) == T_ARSP && phase[M_TO(m)] == PH_ACCEPT)) \
+ 	&& M_SID(m) == sid[M_TO(m)] && ((bits[M_TO(m)] >> M_FROM(m)) & 1) == 0 \
+ 	&& (succ[M_TO(m)] + M_OK(m)) >= MAJ && (resp[M_TO(m)] + 1) != NPEERS )
++#endif
++/* B1 activation marker (the analogue of injectHit()): with -DB1TRAP an assertion fails exactly where
++ * the faulty handler departs from the original one, i.e. an AcceptResponse of the current session is
++ * handled in the accept phase while its sender bit is already set.  Never used in property runs. */
++#ifdef B1TRAP
++#define B1HIT(b) assert(!(b))
++#elif defined(B1TRAP_SELFTEST)
++#define B1HIT(b) assert(b)      /* positive control: fails at the first ordinary (fresh) accept reply */
++#else
++#define B1HIT(b) skip
++#endif
+ 
+ #define ANY4  (EN(0) || EN(1) || EN(2) || EN(3))
+ #define ANY8  (ANY4 || EN(4) || EN(5) || EN(6) || EN(7))
+@@ -517,7 +540,12 @@
+ 		fi
+ 	:: M_TYPE(h_m) == T_ARSP ->                                   /* server.go:220-280 */
+ 		if
++#ifdef FAULT_B1
++		:: phase[h_t] == PH_ACCEPT && M_SID(h_m) == sid[h_t] ->     /* B1: bitmap test bypassed */
++			B1HIT((bits[h_t] >> h_f) & 1);
++#else
+ 		:: phase[h_t] == PH_ACCEPT && M_SID(h_m) == sid[h_t] && ((bits[h_t] >> h_f) & 1) == 0 ->
++#endif
+ 			resp[h_t]++;
+ 			bits[h_t] = bits[h_t] | (1 << h_f);
+ 			if

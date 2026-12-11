@@ -1,0 +1,12 @@
+timer on 0-peer server: status=2 count=0
+0-peer server hash=e710b0d7a73280a6
+command on me=7: status=2 out=0 initial_value=v2 proposer.n=1 phase=propose
+reply from content-equal address "s2" (different pointer): status=2 count=0
+hash(unknown)=0 hash(kind=0xffffffff)=0 hash(decide-response)=c0723a591eb00923
+n_p=INT64_MAX -> next ballot -9223372036854775808, session -9223372036854775808
+ProposeRequest(n=-9223372036854775808) at n_p=INT64_MAX -> ok=0
+reply with counters at INT64_MAX: status=0 count=1 success_count=-9223372036854775808
+equals(left 3 bits, right 1 bit): status=2 equal=0
+equals(left 1 bit, right 3 bits): status=0 equal=1
+server hash=68a96eba9798e1f2
+VERDICT H12: confirmed - no ASan/UBSan report on any of the paths above (PANIC is returned, not undefined behaviour)

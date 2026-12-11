@@ -1,0 +1,294 @@
+{
+  "wall_s": 31.6,
+  "asan_options": "quarantine_size_mb=32:hard_rss_limit_mb=700",
+  "results": [
+    {
+      "log": "reviewed/t01_two_values_chosen.compile.log",
+      "exit": 0,
+      "wall_s": 1.024,
+      "peak_rss_bytes": 45629440
+    },
+    {
+      "log": "reviewed/t01_two_values_chosen.run.log",
+      "exit": 0,
+      "wall_s": 0.156,
+      "peak_rss_bytes": 18677760
+    },
+    {
+      "log": "reviewed/t02_decision_overwritten_by_retry.compile.log",
+      "exit": 0,
+      "wall_s": 0.178,
+      "peak_rss_bytes": 45662208
+    },
+    {
+      "log": "reviewed/t02_decision_overwritten_by_retry.run.log",
+      "exit": 0,
+      "wall_s": 0.066,
+      "peak_rss_bytes": 18415616
+    },
+    {
+      "log": "reviewed/t03_command_after_decision.compile.log",
+      "exit": 0,
+      "wall_s": 0.145,
+      "peak_rss_bytes": 45613056
+    },
+    {
+      "log": "reviewed/t03_command_after_decision.run.log",
+      "exit": 0,
+      "wall_s": 0.085,
+      "peak_rss_bytes": 18333696
+    },
+    {
+      "log": "reviewed/t04_random_explore.compile.log",
+      "exit": 0,
+      "wall_s": 0.143,
+      "peak_rss_bytes": 45514752
+    },
+    {
+      "log": "reviewed/t04_random_explore-full.run.log",
+      "exit": 0,
+      "wall_s": 6.647,
+      "peak_rss_bytes": 76955648
+    },
+    {
+      "log": "reviewed/t04_random_explore-nocmd.run.log",
+      "exit": 0,
+      "wall_s": 6.233,
+      "peak_rss_bytes": 77938688
+    },
+    {
+      "log": "reviewed/t05_single_proposer_liveness.compile.log",
+      "exit": 0,
+      "wall_s": 0.145,
+      "peak_rss_bytes": 45563904
+    },
+    {
+      "log": "reviewed/t05_single_proposer_liveness-10.run.log",
+      "exit": 0,
+      "wall_s": 0.07,
+      "peak_rss_bytes": 18300928
+    },
+    {
+      "log": "reviewed/t05_single_proposer_liveness-50.run.log",
+      "exit": 0,
+      "wall_s": 0.014,
+      "peak_rss_bytes": 18333696
+    },
+    {
+      "log": "reviewed/t06_dueling_livelock.compile.log",
+      "exit": 0,
+      "wall_s": 0.14,
+      "peak_rss_bytes": 45580288
+    },
+    {
+      "log": "reviewed/t06_dueling_livelock-100.run.log",
+      "exit": 0,
+      "wall_s": 0.076,
+      "peak_rss_bytes": 18563072
+    },
+    {
+      "log": "reviewed/t07_retry_reuses_number.compile.log",
+      "exit": 0,
+      "wall_s": 0.141,
+      "peak_rss_bytes": 45514752
+    },
+    {
+      "log": "reviewed/t07_retry_reuses_number.run.log",
+      "exit": 0,
+      "wall_s": 0.086,
+      "peak_rss_bytes": 18350080
+    },
+    {
+      "log": "reviewed/t08_equals_hash.compile.log",
+      "exit": 0,
+      "wall_s": 0.172,
+      "peak_rss_bytes": 46055424
+    },
+    {
+      "log": "reviewed/t08_equals_hash.run.log",
+      "exit": 0,
+      "wall_s": 0.073,
+      "peak_rss_bytes": 18251776
+    },
+    {
+      "log": "reviewed/t09_nil_proposer_stutter.compile.log",
+      "exit": 0,
+      "wall_s": 0.142,
+      "peak_rss_bytes": 45662208
+    },
+    {
+      "log": "reviewed/t09_nil_proposer_stutter.run.log",
+      "exit": 0,
+      "wall_s": 0.073,
+      "peak_rss_bytes": 17940480
+    },
+    {
+      "log": "reviewed/t10_decide_sets_va_without_na.compile.log",
+      "exit": 0,
+      "wall_s": 0.14,
+      "peak_rss_bytes": 45547520
+    },
+    {
+      "log": "reviewed/t10_decide_sets_va_without_na.run.log",
+      "exit": 0,
+      "wall_s": 0.073,
+      "peak_rss_bytes": 18350080
+    },
+    {
+      "log": "reviewed/t11_counter_wrap.compile.log",
+      "exit": 0,
+      "wall_s": 0.139,
+      "peak_rss_bytes": 45711360
+    },
+    {
+      "log": "reviewed/t11_counter_wrap.run.log",
+      "exit": 0,
+      "wall_s": 0.069,
+      "peak_rss_bytes": 18186240
+    },
+    {
+      "log": "c1/t01_two_values_chosen.compile.log",
+      "exit": 0,
+      "wall_s": 0.145,
+      "peak_rss_bytes": 45547520
+    },
+    {
+      "log": "c1/t01_two_values_chosen.run.log",
+      "exit": 0,
+      "wall_s": 0.071,
+      "peak_rss_bytes": 18874368
+    },
+    {
+      "log": "c1/t02_decision_overwritten_by_retry.compile.log",
+      "exit": 0,
+      "wall_s": 0.142,
+      "peak_rss_bytes": 45694976
+    },
+    {
+      "log": "c1/t02_decision_overwritten_by_retry.run.log",
+      "exit": 0,
+      "wall_s": 0.081,
+      "peak_rss_bytes": 18186240
+    },
+    {
+      "log": "c1/t03_command_after_decision.compile.log",
+      "exit": 0,
+      "wall_s": 0.193,
+      "peak_rss_bytes": 46219264
+    },
+    {
+      "log": "c1/t03_command_after_decision.run.log",
+      "exit": 0,
+      "wall_s": 0.071,
+      "peak_rss_bytes": 18382848
+    },
+    {
+      "log": "c1/t04_random_explore.compile.log",
+      "exit": 0,
+      "wall_s": 0.148,
+      "peak_rss_bytes": 45940736
+    },
+    {
+      "log": "c1/t04_random_explore-full.run.log",
+      "exit": 0,
+      "wall_s": 6.688,
+      "peak_rss_bytes": 77168640
+    },
+    {
+      "log": "c1/t04_random_explore-nocmd.run.log",
+      "exit": 0,
+      "wall_s": 6.232,
+      "peak_rss_bytes": 78020608
+    },
+    {
+      "log": "c1/t05_single_proposer_liveness.compile.log",
+      "exit": 0,
+      "wall_s": 0.181,
+      "peak_rss_bytes": 45531136
+    },
+    {
+      "log": "c1/t05_single_proposer_liveness-10.run.log",
+      "exit": 0,
+      "wall_s": 0.091,
+      "peak_rss_bytes": 18366464
+    },
+    {
+      "log": "c1/t05_single_proposer_liveness-50.run.log",
+      "exit": 0,
+      "wall_s": 0.022,
+      "peak_rss_bytes": 18268160
+    },
+    {
+      "log": "c1/t06_dueling_livelock.compile.log",
+      "exit": 0,
+      "wall_s": 0.15,
+      "peak_rss_bytes": 45678592
+    },
+    {
+      "log": "c1/t06_dueling_livelock-100.run.log",
+      "exit": 0,
+      "wall_s": 0.065,
+      "peak_rss_bytes": 18694144
+    },
+    {
+      "log": "c1/t07_retry_reuses_number.compile.log",
+      "exit": 0,
+      "wall_s": 0.143,
+      "peak_rss_bytes": 45793280
+    },
+    {
+      "log": "c1/t07_retry_reuses_number.run.log",
+      "exit": 0,
+      "wall_s": 0.071,
+      "peak_rss_bytes": 18300928
+    },
+    {
+      "log": "c1/t08_equals_hash.compile.log",
+      "exit": 0,
+      "wall_s": 0.139,
+      "peak_rss_bytes": 45596672
+    },
+    {
+      "log": "c1/t08_equals_hash.run.log",
+      "exit": 0,
+      "wall_s": 0.069,
+      "peak_rss_bytes": 18366464
+    },
+    {
+      "log": "c1/t09_nil_proposer_stutter.compile.log",
+      "exit": 0,
+      "wall_s": 0.143,
+      "peak_rss_bytes": 45760512
+    },
+    {
+      "log": "c1/t09_nil_proposer_stutter.run.log",
+      "exit": 0,
+      "wall_s": 0.068,
+      "peak_rss_bytes": 17924096
+    },
+    {
+      "log": "c1/t10_decide_sets_va_without_na.compile.log",
+      "exit": 0,
+      "wall_s": 0.142,
+      "peak_rss_bytes": 45776896
+    },
+    {
+      "log": "c1/t10_decide_sets_va_without_na.run.log",
+      "exit": 0,
+      "wall_s": 0.068,
+      "peak_rss_bytes": 18432000
+    },
+    {
+      "log": "c1/t11_counter_wrap.compile.log",
+      "exit": 0,
+      "wall_s": 0.15,
+      "peak_rss_bytes": 45776896
+    },
+    {
+      "log": "c1/t11_counter_wrap.run.log",
+      "exit": 0,
+      "wall_s": 0.075,
+      "peak_rss_bytes": 18153472
+    }
+  ]
+}

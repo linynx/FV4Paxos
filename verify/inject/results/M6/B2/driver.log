@@ -1,0 +1,25 @@
+19:41:54 variant B2 (reference): go_source=verify/inject/faults/B2/server.go c_source=verify/inject/faults/B2/paxos.c
+19:41:54 BASE reference verify/inject/methods/m6/base_ref is current
+19:41:54 scenario S3: direct
+19:41:54 scenario S3: finished, alarm edges 0, flags [], activated False
+19:41:54 scenario S3d: direct
+19:41:55 scenario S3d: finished, alarm edges 0, flags [], activated False
+19:41:55 scenario S1c: direct
+19:41:55 scenario S1c: finished, alarm edges 0, flags [], activated True
+19:41:55 scenario S0: direct
+19:41:55 scenario S0: finished, alarm edges 0, flags [], activated False
+19:41:55 scenario S3r: direct
+19:41:55 scenario S3r: finished, alarm edges 0, flags [], activated True
+19:41:55 scenario S1a: direct
+19:41:57 scenario S1a: finished, alarm edges 0, flags [], activated False
+19:41:57 scenario S2a: direct
+19:42:04 scenario S2a: finished, alarm edges 0, flags [], activated False
+19:42:04 scenario S2b: capped 8 GB / 900 s, lean
+19:47:46 scenario S2b: finished, alarm edges 37309070, flags ['safety-alarm', 'diagnostic-alarm'], activated True
+19:47:46 scenario S1b: capped 8 GB / 900 s, lean
+19:49:41 scenario S1b: finished, alarm edges 0, flags [], activated True
+19:49:41 scenario S2c: capped 8 GB / 900 s, lean
+20:04:42 scenario S2c: DNF, alarm edges None, flags None, activated True
+20:04:42 hunt S2b:alarm (capped)
+20:04:44 replay ex1_S2b_alarm: Go variant reached, C variant reached, Go BASE different-end-state
+20:04:44 verdict: DET (S2b event 12: H3: s2 emitted AcceptRequest(2,"v2") sid=1 but the highest accepted ballot among its Ok promises is 1 with another value; promises={s1:sid=1[] s2:)

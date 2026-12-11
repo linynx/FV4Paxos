@@ -1,0 +1,23 @@
+t05_exhaustive init=v1,nil,v2 timers=1,0,1 cmds=0 dups=0 drops=0
+states=216753 transitions=2072364 max_depth=24 complete=yes elapsed=29s reduction=on (eager decides=485166, stale responses removed=310438)
+stats: status_err=0 Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b(history)=0 Q6=0
+info: decides_sent=200936 learn_events=485166 accept_events=357784 q5b_current_state_short=49956 same_n_distinct_rounds=38 same_n_distinct_values=38 cross_accepts=6172
+RESULT: no violation of Q2a/Q2b/Q3/Q4/Q5a/Q5b (0 violation(s))
+       28.85 real        28.72 user         0.05 sys
+           222969856  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               14765  page reclaims
+                   6  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   1  signals received
+                   1  voluntary context switches
+                1888  involuntary context switches
+            10798144  instructions retired
+             4877690  cycles elapsed
+             1229040  peak memory footprint

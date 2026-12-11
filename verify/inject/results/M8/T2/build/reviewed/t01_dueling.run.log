@@ -1,0 +1,20 @@
+  -- after round 0 (s1 pre-empted by s2) (pool=3)
+    s1: n_p=2 n_a=0 v_a=nil agreed=nil | proposer n=1 phase=accept sid=1 value=v1 success=0 responses=3 init=v1
+    s2: n_p=2 n_a=0 v_a=nil agreed=nil | proposer n=2 phase=propose sid=1 value=v2 success=0 responses=0 init=v2
+    s3: n_p=2 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  -- after round 1 (s2 pre-empted by s1) (pool=3)
+    s1: n_p=3 n_a=0 v_a=nil agreed=nil | proposer n=3 phase=propose sid=2 value=v1 success=0 responses=0 init=v1
+    s2: n_p=3 n_a=0 v_a=nil agreed=nil | proposer n=2 phase=accept sid=1 value=v2 success=0 responses=3 init=v2
+    s3: n_p=3 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  -- after round 2 (s1 pre-empted by s2) (pool=3)
+    s1: n_p=4 n_a=0 v_a=nil agreed=nil | proposer n=3 phase=accept sid=2 value=v1 success=0 responses=3 init=v1
+    s2: n_p=4 n_a=0 v_a=nil agreed=nil | proposer n=4 phase=propose sid=2 value=v2 success=0 responses=0 init=v2
+    s3: n_p=4 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  -- after round 39 (s2 pre-empted by s1) (pool=3)
+    s1: n_p=41 n_a=0 v_a=nil agreed=nil | proposer n=41 phase=propose sid=21 value=v1 success=0 responses=0 init=v1
+    s2: n_p=41 n_a=0 v_a=nil agreed=nil | proposer n=40 phase=accept sid=20 value=v2 success=0 responses=3 init=v2
+    s3: n_p=41 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+rounds=40 deliveries=483 drops=0 max ballot=41 pending=3
+state(round 37) == state(round 39) up to ballot/session shift: yes
+VERDICT H1: confirmed - 40 rounds of duelling proposers, every message delivered, no Decide sent, no node learned; the round pattern repeats (lasso)
+wall_s=0.073 peak_rss_bytes=18432000

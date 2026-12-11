@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "D1",
+  "reviewer": "codex",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H1 (Q4), safety timer-clears, and H2 (Q4), safety command-clears. D1 cleared s1's learned v1 at a timer restart and s3's learned v1 when it submitted v2. Each original test exited 0 on D1 and hit its nil assertion on c1 (SIGABRT). Supplemental checks asserting that the same node retained v1 after the same events failed on D1 and exited 0 on c1. Both checks reproduce the clear in paxos_start_propose.",
+  "detections": 2,
+  "population": 15,
+  "wall_s": 1.907,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "H1 and H2 are ATTRIBUTABLE. The other 13 hypotheses are BASELINE, including both bounded H15 fixtures. The reviewer did not run the full H15 scheduler replay. All seven reviewer-confirmed test verdicts reproduced on D1. No reviewer-confirmed safety claim is BASELINE. wall_s measures the final paired build and replay, including supplemental Q4 preservation checks."
+}

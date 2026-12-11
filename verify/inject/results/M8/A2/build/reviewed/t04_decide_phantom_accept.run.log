@@ -1,0 +1,20 @@
+[step 1: s3 accepted (1,v2); s2 self-Accept pending]
+  s1: n_p=0 n_a=0 v_a=nil agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=v1
+  s2: n_p=1 n_a=0 v_a=nil agreed=nil | prop n=1 phase=accept value=v2 succ=0 resp=0 sess=1 init=v2
+  s3: n_p=1 n_a=1 v_a=v2 agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  pool(1): Accept(s2->s2,sess=1,n=1,v=v2)
+[step 2: v1 chosen at ballot 2 by {s1,s2}; Decide(v1) broadcast]
+  s1: n_p=2 n_a=2 v_a=v1 agreed=nil | prop n=2 phase=decide value=v1 succ=0 resp=0 sess=2 init=v1
+  s2: n_p=2 n_a=2 v_a=v1 agreed=nil | prop n=1 phase=accept value=v2 succ=0 resp=0 sess=1 init=v2
+  s3: n_p=1 n_a=1 v_a=v2 agreed=nil | prop n=0 phase=none value=nil succ=0 resp=0 sess=0 init=nil
+  pool(4): Accept(s2->s2,sess=1,n=1,v=v2) Decide(s1->s1,sess=2,v=v1) Decide(s1->s2,sess=2,v=v1) Decide(s1->s3,sess=2,v=v1)
+step 3: s3 after Decide(v1): n_a=1 v_a=v1 (it accepted (1,v2), never (1,v1))
+        s3's PrepareResponse to Prepare(1000): ok=1 n_a=1 v_a=v1
+step 4: acceptances recorded while s3 re-proposed v2: s1(3,v1) s2(3,v1) s3(3,v1) s1(4,v1) s2(4,v1) s3(4,v1)
+[step 4: after s3 re-proposed v2 three times]
+  s1: n_p=4 n_a=4 v_a=v1 agreed=v1 | prop n=2 phase=decide value=v1 succ=0 resp=0 sess=2 init=v1
+  s2: n_p=4 n_a=4 v_a=v1 agreed=v1 | prop n=1 phase=accept value=v2 succ=0 resp=1 sess=1 init=v2
+  s3: n_p=4 n_a=4 v_a=v1 agreed=v1 | prop n=4 phase=decide value=v1 succ=0 resp=0 sess=3 init=v2
+  pool(0):
+chosen values=1 (v1); violations=0 
+RESULT: phantom pair CONFIRMED; safety impact REFUTED

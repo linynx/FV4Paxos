@@ -1,0 +1,12 @@
+{
+  "group": "calibration",
+  "c_source": "verify/inject/faults/K5/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "verify/equiv/mutants/paxos_K5.c: after a successful advance always free current and return (no waiting successor)",
+  "activation": null,
+  "c_marker": false,
+  "go_marker": false,
+  "id": "K5",
+  "scored": false
+}

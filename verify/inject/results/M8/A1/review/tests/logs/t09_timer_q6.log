@@ -1,0 +1,12 @@
+CHECK ok    : s1: timer enabled, one successor
+CHECK ok    : s1 with no value: successor equals current state (equals=1, same hash=1), 0 messages sent
+CHECK ok    : s2: timer enabled, one successor
+CHECK ok    : s2 with no value: successor equals current state (equals=1, same hash=1), 0 messages sent
+CHECK ok    : s3: timer enabled, one successor
+CHECK ok    : s3 with no value: successor equals current state (equals=1, same hash=1), 0 messages sent
+CHECK ok    : after 100 timer steps: pool empty, nobody decided
+CHECK ok    : timer never disabled during three full rounds (disabled=0)
+CHECK ok    : timer object always present, remaining time always 0
+stats: status_err=0 Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b(history)=0 Q6=0
+info: decides_sent=3 learn_events=9 accept_events=9 q5b_current_state_short=0 same_n_distinct_rounds=0 same_n_distinct_values=0 cross_accepts=0
+RESULT t09_timer_q6: 0 check(s) failed, 0 harness violation(s)

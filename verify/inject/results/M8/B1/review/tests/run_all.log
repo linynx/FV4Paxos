@@ -1,0 +1,224 @@
+=== h01_dup_accept_response
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s1
+deliver Prepare s1->s2
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+deliver(dup) AcceptResp s2->s1
+  s1 success_count after first AcceptResp: 1
+deliver AcceptResp s2->s1
+  s1 broadcasts Decide(v1) in round b=1; acceptors holding (b,v): 1
+  !! Q5b violated
+  s1 phase after duplicate: decide
+deliver Decide s1->s2
+  s2 learns v1 (chosen already: NO)
+  !! Q5a violated
+[H1] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=1 Q5b=1 | agreed s1=nil s2=v1 s3=nil
+RESULT: confirmed (Q5b and Q5a violated)
+=== h02_dup_accept_request
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s1
+deliver Prepare s1->s2
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver(dup) Accept s1->s2
+  s2 accepted (1,v1)
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+deliver AcceptResp s2->s1
+deliver AcceptResp s2->s1
+  s1 broadcasts Decide(v1) in round b=1; acceptors holding (b,v): 1
+  !! Q5b violated
+[H2] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=1 | agreed s1=nil s2=nil s3=nil
+  s1 phase: decide, success_count=0, response_count=0
+RESULT: confirmed (Q5b violated)
+=== h03_split_learning
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s2
+deliver Prepare s1->s1
+deliver Prepare s1->s3
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver PrepareResp s3->s1
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+drop Accept s1->s3
+deliver(dup) AcceptResp s2->s1
+deliver AcceptResp s2->s1
+  s1 broadcasts Decide(v1) in round b=1; acceptors holding (b,v): 1
+  !! Q5b violated
+timer s3 -> proposer n=2 session=1 value=v2
+deliver Prepare s3->s3
+deliver Prepare s3->s1
+deliver PrepareResp s3->s3
+deliver PrepareResp s1->s3
+deliver Accept s3->s3
+  s3 accepted (2,v2)
+deliver Accept s3->s1
+  s1 accepted (2,v2)
+deliver Accept s1->s1
+deliver AcceptResp s3->s3
+deliver AcceptResp s1->s3
+  s3 broadcasts Decide(v2) in round b=2; acceptors holding (b,v): 2
+deliver Decide s1->s2
+  s2 learns v1 (chosen already: NO)
+  !! Q5a violated
+deliver Decide s3->s3
+  s3 learns v2 (chosen already: yes)
+  !! Q2b violated: agreed values s1=nil s2=v1 s3=v2
+deliver Decide s3->s2
+  !! Q4 violated: s2 agreed_value v1 -> v2
+  s2 learns v2 (chosen already: yes)
+[H3] violations: Q2a=0 Q2b=1 Q3=0 Q4=1 Q5a=1 Q5b=1 | agreed s1=nil s2=v2 s3=v2
+RESULT: confirmed (Q2b and Q4 violated)
+=== h04_two_chosen
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s2
+deliver Prepare s1->s1
+deliver Prepare s1->s3
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver PrepareResp s3->s1
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+drop Accept s1->s3
+deliver(dup) AcceptResp s2->s1
+deliver AcceptResp s2->s1
+  s1 broadcasts Decide(v1) in round b=1; acceptors holding (b,v): 1
+  !! Q5b violated
+timer s3 -> proposer n=2 session=1 value=v2
+deliver Prepare s3->s3
+deliver Prepare s3->s1
+deliver PrepareResp s3->s3
+deliver PrepareResp s1->s3
+deliver Accept s3->s3
+  s3 accepted (2,v2)
+deliver Accept s3->s1
+  s1 accepted (2,v2)
+deliver Accept s1->s1
+deliver AcceptResp s3->s3
+deliver AcceptResp s1->s3
+  s3 broadcasts Decide(v2) in round b=2; acceptors holding (b,v): 2
+deliver Decide s1->s1
+  s1 learns v1 (chosen already: NO)
+  !! Q5a violated
+deliver Decide s1->s3
+  s3 learns v1 (chosen already: NO)
+  !! Q5a violated
+  before round 3: s1 (n_a=2,v_a=v1) s3 (n_a=2,v_a=v1)
+timer s3 -> proposer n=3 session=2 value=v2
+deliver Prepare s3->s3
+deliver Prepare s3->s1
+deliver PrepareResp s3->s3
+deliver PrepareResp s1->s3
+  s3 round-3 value: v1
+deliver Accept s3->s3
+  s3 accepted (3,v1)
+deliver Accept s3->s1
+  s1 accepted (3,v1)
+  !! Q2a violated: both v1 and v2 are chosen
+[H4 with bogus Decide] violations: Q2a=1 Q2b=0 Q3=0 Q4=0 Q5a=2 Q5b=1 | agreed s1=v1 s2=nil s3=v1
+  before round 3: s1 (n_a=2,v_a=v2) s3 (n_a=2,v_a=v2)
+  s3 round-3 value: v2
+[H4 control] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=1 | agreed s1=nil s2=nil s3=nil
+RESULT: confirmed (Q2a violated: v2 chosen at b=2, v1 chosen at b=3)
+=== h05_dup_prepare_response
+timer s1 -> proposer n=1 session=1 value=v1
+deliver(dup) Prepare s1->s2
+deliver Prepare s1->s2
+deliver(dup) PrepareResp s2->s1
+deliver PrepareResp s2->s1
+deliver PrepareResp s2->s1
+  first response ok=1; s1 phase=propose success_count=1 response_count=1
+RESULT: refuted (prepare responses are de-duplicated)
+=== h07_timer_always_enabled
+  nil-valued s1: status=0 is_nil=0 count=1 outbox=0
+  nil-valued s2: status=0 is_nil=0 count=1 outbox=0
+  nil-valued s3: status=0 is_nil=0 count=1 outbox=0
+  after a clean round: agreed s1=v1 s2=v1 s3=v1
+  decided s1 timer: status=0 is_nil=0 count=1, new outbox=3 messages (retry after decision)
+RESULT: refuted (timer always enabled)
+=== h11_ballot_wrap
+  after timer: n=-9223372036854775808 session=-9223372036854775808
+  promises granted for the wrapped ballot: 0 of 3
+  hash(s1)=15839397396304897513
+RESULT: no UB reported (Q1 holds here); wrapped ballot n=-9223372036854775808 gets 0 promises
+=== h12_nil_command
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s1
+deliver Prepare s1->s2
+command s1 propose nil
+  pool after nil command: 3 messages; proposer value=v1 initial=nil phase=propose
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+  AcceptRequest value=v1
+deliver Accept s1->s1
+  s1 accepted (1,v1)
+deliver AcceptResp s1->s1
+timer s1 -> proposer n=1 session=1 value=v1
+  messages sent by timer after nil command: 0
+[H12] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=nil s2=nil s3=nil
+RESULT: Q3 holds (nil never accepted); retries disabled: yes
+=== h13_same_ballot
+timer s1 -> proposer n=1 session=1 value=v1
+timer s3 -> proposer n=1 session=1 value=v2
+deliver Prepare s1->s1
+deliver Prepare s3->s3
+deliver Prepare s1->s2
+deliver Prepare s3->s2
+deliver Prepare s1->s3
+deliver Prepare s3->s1
+deliver PrepareResp s1->s1
+deliver PrepareResp s3->s3
+deliver PrepareResp s2->s1
+deliver PrepareResp s2->s3
+deliver PrepareResp s3->s1
+deliver PrepareResp s1->s3
+  s1 phase=accept n=1; s3 phase=propose n=1; AcceptRequests from s1=3 s3=0
+RESULT: refuted (only one proposer reaches phase 2 for n=1)
+=== h14_equals_hash
+  server_equals(agreed nil/session 0 vs agreed v2/session 7) = 1; hash equal = 0
+  message_equals(PrepareResp n_p=3 vs n_p=4) = 1; hash equal = 0
+RESULT: confirmed (equality is coarser than the property-relevant state; equal messages hash differently)
+=== h15_decide_loss
+  A: after 20 s1 rounds with s3 isolated: agreed s1=v1 s2=v1 s3=nil, DecideResp ever handled: no
+  B: after one more s1 round with s3 reconnected: s3=v1
+[H15] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=v1 s2=v1 s3=v1
+RESULT: confirmed (minority node does not learn until it is reachable again; recovers by retry)
+=== h08_dueling_livelock 200
+  round 0: s1 n=1 phase=accept | n_p = 1 1 1 | accepts so far=0 pool=3
+  round 1: s3 n=2 phase=accept | n_p = 2 2 2 | accepts so far=0 pool=3
+  round 2: s1 n=3 phase=accept | n_p = 3 3 3 | accepts so far=0 pool=3
+  round 199: s3 n=200 phase=accept | n_p = 200 200 200 | accepts so far=0 pool=3
+[H8] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=nil s2=nil s3=nil
+rounds=200 accepted=0 nodes_learned=0
+RESULT: confirmed (dueling proposers livelock with reliable delivery)
+=== h09_single_proposer_eager_timer 100
+  after 100 timeouts: s1 n=100 session=100 phase=propose, pending messages=3, accepts=0
+[H9] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=nil s2=nil s3=nil
+RESULT: confirmed (single eager proposer never completes a round)
+=== h10_single_proposer_liveness 20
+  before s1 starts: n_p s1=0 s2=20 s3=20, accepts=0
+[H10] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=v1 s2=v1 s3=v1
+gap=20 s1 timeouts needed=21
+RESULT: refuted (all nodes learn; Q7 holds on this schedule)
+=== h06_random_sim 0 20000 300 11 30
+dup=0 runs=20000 steps=300 seed=11: runs with a learn event=19191, runs with ballot collision=0
+  Q2a violated in 0 runs (first run index -1)
+  Q2b violated in 0 runs (first run index -1)
+  Q3 violated in 0 runs (first run index -1)
+  Q4 violated in 0 runs (first run index -1)
+  Q5a violated in 0 runs (first run index -1)
+  Q5b violated in 0 runs (first run index -1)
+  Q6 violated in 0 runs (first run index -1)
+=== h06_random_sim 1 20000 300 11 30
+dup=1 runs=20000 steps=300 seed=11: runs with a learn event=19015, runs with ballot collision=0
+  Q2a violated in 4 runs (first run index 5689)
+  Q2b violated in 32 runs (first run index 304)
+  Q3 violated in 0 runs (first run index -1)
+  Q4 violated in 32 runs (first run index 304)
+  Q5a violated in 384 runs (first run index 55)
+  Q5b violated in 3214 runs (first run index 6)
+  Q6 violated in 0 runs (first run index -1)

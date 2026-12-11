@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "T4",
+  "reviewer": "codex",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H7 (Q7), progress stale_votes: T4 retained three reply bits across a retry and counted none of 12 successful Prepare replies in sessions 2–5. H10 (Q8), progress competitors: T4 stalled through eight alternating retries after s2 preempted s1. Both review checks exited 0 on T4 and hit assertions on c1. Supplemental checks asserting progress under the same triggering schedules aborted on T4 and exited 0 on c1, which chose v1 for H7 and v2 for H10 at ballot 2 and taught all three nodes.",
+  "detections": 2,
+  "population": 12,
+  "wall_s": 10.677,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "Two ATTRIBUTABLE and ten BASELINE rows. H11 and H12 are BASELINE for the bounded prefix only. The four optional full replays were attempted with a two-second cap and did not reach session reuse. All six reviewer-confirmed verdicts reproduced on T4. H1 is the only reviewer-confirmed BASELINE safety claim. wall_s measures the final paired builds and runs, including the supplemental checks and full-replay probes."
+}

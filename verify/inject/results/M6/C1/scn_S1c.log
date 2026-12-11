@@ -1,0 +1,52 @@
+# cwd: /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/go_original
+# env: INJECT_TRACE_FILE=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C1/act_S1c.hit M6_BASE_CLASSES=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C1/base_classes_S1c.txt M6_BASE_MAXLEARN=3 M6_BASE_MINLEARN=3 M6_REF_IN=/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/methods/m6/base_ref/S1c.ref M6_SELF_LIMIT_MB=800 MON_SCENARIOS=S1c
+# cmd: go test -vet=off -timeout 30m -overlay /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M6/C1/overlay_search.json ./pkg/paxos -run ^TestM6Search$ -count=1 -v
+=== RUN   TestM6Search
+MON mode=m6 monitor_quorum=2
+MON S1c scenario: init=[v1 <nil> <nil>] prefix_timers=[0] any_time_timers=[0 0 0] s2_guard=false dup=0 drop=0 isolate_s3=false from_S0_terminal=true lean=false
+MON S1c/protocol-only FINISHED states=61 edges=121 max_depth=16 max_frontier=7 max_pending=3 zero_successor_deliveries=0 time=0.00s peak_rss=6MB mode=lean (hashed visited set only)
+MON S1c/protocol-only pilot check: states DIFFERS from pilot 847, edges DIFFERS from pilot 2746
+MON S1c/protocol-only events: timer=1 deliver=120 duplicate=0 drop=0
+MON S1c/protocol-only terminal states: total=1 by_number_of_learned_nodes: 0=0 1=0 2=0 3=1
+MON S1c/protocol-only   terminal class x1 (first at depth 16): learned=3 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0
+MON S1c/with-history starts from 1 root(s): the S0 terminal state with each distinct history
+MON S1c/with-history FINISHED states=61 edges=121 max_depth=16 max_frontier=7 max_pending=3 zero_successor_deliveries=0 time=0.00s peak_rss=7MB mode=full (parent indices and edge list kept)
+MON S1c/with-history projection: protocol_states=61 (DIFFERS from pilot 847) protocol_edges=121 (DIFFERS from pilot 2746) distinct_monitor_histories=16
+MON S1c/with-history events: timer=1 deliver=120 duplicate=0 drop=0
+MON S1c/with-history terminal states: total=1 by_number_of_learned_nodes: 0=0 1=0 2=0 3=1
+MON S1c/with-history   terminal class x1 (first at depth 16): learned=3 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0
+MON S1c projection cross-check against the separate protocol-only search: states 61 vs 61, edges 121 vs 121: true
+M6 CROSSCHECK S1c ok=true
+MON S1c/with-history alarm_edges=0
+MON S1c/with-history ALARMS: none (Q2a Q2b Q3 Q4 Q5a Q5b accept-evidence-mismatch H1 H2 H3)
+MON S1c/with-history antecedents (edges): Q5a learn_transitions=0 | Q5b decide_emissions=3 | Q4 handler_already_learned=121 (decide_redelivered=12 timer=1) | votes: accept_requests_handled=27 answered_ok=27 new_votes=27 answered_not_ok=0 | H1: n_p_increased=27 accept_request_below_promise=0 | H2: accept_emissions=3 of_which_ballot_already_used_by_other_sender_or_session=0 | H3: accept_emissions=3 of_which_promise_log_had_accepted_value=3 ok_promises_with_accepted_ballot_logged=27 ok_promises_with_va_but_na_zero_delivered=0
+MON S1c/with-history antecedents (states): Q2a some_value_chosen=61 two_values_activated=0 | Q2b at_least_two_nodes_learned=61 | W9 s1_and_s2_learned=61
+MON S1c/with-history witness counts: W1 chosen_states=61 W2 learned_states=61 W3 two_successor_deliveries=0 W5 already_counted_edges=0 W6 old_session_reply_edges=0 (of_which_noop_verified=0) W7 adoption_edges=0 W8a edges=0 states=0 W10 states=0 prepare_rejected_edges=0
+MON S1c/with-history W1 (some value is chosen): states=61
+MON S1c/with-history W1 shortest example (0 events): 
+MON S1c/with-history W1   (the scenario's initial state, empty path)
+MON S1c/with-history W2 (some node has learned): states=61
+MON S1c/with-history W2 shortest example (0 events): 
+MON S1c/with-history W2   (the scenario's initial state, empty path)
+MON S1c/with-history W3 (a delivery returns two successors): deliveries=0 with_two_distinct_successor_states_both_expanded=0
+MON S1c/with-history W4 (prepare rejected before anything is chosen, value chosen later on the path): edges=0 (all prepare_rejected_edges=0)
+MON S1c/with-history W5 (a reply from a peer already counted in this session and phase): edges=0
+MON S1c/with-history W6 (a reply from an old session): edges=0
+MON S1c/with-history W7 (AcceptRequest value differs from the proposer's initial value): edges=0
+MON S1c/with-history W8a (Ok promises with two different non-zero n_a in one session): edges=0
+MON S1c/with-history W9 (both s1 and s2 have learned): states=61
+MON S1c/with-history W9 shortest example (0 events): 
+MON S1c/with-history W9   (the scenario's initial state, empty path)
+MON S1c/with-history W10 (a node has learned but never voted): states=0
+M6 SCN S1c finished=true states=61 edges=121 protocol_states=61 protocol_edges=121 max_depth=16 time=0.00s peak_rss=7MB mode=full
+M6 GOAL S1c goal=all3_learned goal_states=61 s1s2_states=61 all3_states=61
+M6 TERMINALS S1c total=1 l0=0 l1=0 l2=0 l3=1 deficit=0 new_deficient=0 base_min_learners=3 base_max_learners=3 base_classes_loaded=true
+M6 TCLASS S1c count=1 depth=16 new_deficient=false class=learned=3 s1:phase=decide,sid=2,N=2,ok=0/0 any_time_timers_used=[0 0 0] dup=0 drop=0 undeliverable_pending=0
+M6 ALARMS S1c edges=0 props=-
+M6 DEAD S1c goal=all3_learned states=61 goal_states=61 dead_states=0 dead_terminal=0 dead_with_retry_budget_left=0 ref_loaded=true dead_live_on_base=0 dead_live_on_base_protocol_keys=0 dead_not_on_base=0 dead_also_dead_on_base=0
+MON S1c process peak_rss=8MB
+M6 SCENARIO_DONE S1c peak_rss=8MB
+--- PASS: TestM6Search (0.00s)
+PASS
+ok  	coms4113/hw5/pkg/paxos	0.078s
+exit=0

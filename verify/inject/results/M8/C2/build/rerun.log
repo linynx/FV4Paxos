@@ -1,0 +1,113 @@
+reviewed.ordinary exit 0
+collision: ballot 1, s2 only 1 prepare grant; v1 accepted by 3, v2 by 0
+enabled: all 3 timers returned one successor with an empty outbox
+validity: nil starts accepted nothing; ballots 1 and 2 each accepted v1 at 3 nodes
+stability: after a learned timer and a v2 command, all 3 still learned v1
+certificate: stale prepare ignored; duplicated accept counted once; Decide followed a second voter
+reviewed.progress exit 0
+minority: only s3's Decide dropped; decisions v1/v1/nil after 12 empty s1 timeouts
+fast retry: all requests and replies delivered for 12 sessions; 0 accepts and 0 learned
+wait branch: 12 prepare quorums, 0 AcceptRequests, all s1/s2 traffic delivered
+duplicate prepares: 24 remote grants arrived after refusals; 12 rounds, 0 accepts and 0 learned
+competition: 12 alternating accept phases, all 36 AcceptRequests rejected, 0 learned
+reviewed.boundaries exit 0
+ballot boundary: MAX -> MIN without UBSan overflow; four MIN ballots got zero grants
+session boundary: sampled 3 pump groups; seeded 3 fields for the remaining groups
+session boundary: stale replies caused Decide(v2) with 0 votes for v2
+session boundary: s1 changed v1 -> v2 before any v2 acceptance; s2 still held v1 at that step
+session boundary: later accepts chose both v1 and v2 at distinct ballots
+reviewed.metadata exit 0
+metadata: equal prepare refusals with n_p=1 and n_p=2 have different hashes
+metadata: learning can change a server hash without changing equality
+metadata: s3 learned v1 with v_a=v1 and n_a=0, before accepting
+reviewed.h01 exit 0
+collision: ballot 1, s2 only 1 prepare grant; v1 accepted by 3, v2 by 0
+reviewed.h02 exit 0
+enabled: all 3 timers returned one successor with an empty outbox
+validity: nil starts accepted nothing; ballots 1 and 2 each accepted v1 at 3 nodes
+reviewed.h03 exit 0
+certificate: stale prepare ignored; duplicated accept counted once; Decide followed a second voter
+reviewed.h04 exit 0
+enabled: all 3 timers returned one successor with an empty outbox
+validity: nil starts accepted nothing; ballots 1 and 2 each accepted v1 at 3 nodes
+stability: after a learned timer and a v2 command, all 3 still learned v1
+reviewed.h05 exit 0
+enabled: all 3 timers returned one successor with an empty outbox
+reviewed.h06 exit 0
+minority: only s3's Decide dropped; decisions v1/v1/nil after 12 empty s1 timeouts
+reviewed.h07 exit 0
+fast retry: all requests and replies delivered for 12 sessions; 0 accepts and 0 learned
+reviewed.h08 exit 0
+wait branch: 12 prepare quorums, 0 AcceptRequests, all s1/s2 traffic delivered
+reviewed.h09 exit 0
+duplicate prepares: 24 remote grants arrived after refusals; 12 rounds, 0 accepts and 0 learned
+reviewed.h10 exit 0
+competition: 12 alternating accept phases, all 36 AcceptRequests rejected, 0 learned
+reviewed.h11 exit 0
+ballot boundary: MAX -> MIN without UBSan overflow; four MIN ballots got zero grants
+reviewed.h12 exit 0
+session boundary: sampled 3 pump groups; seeded 3 fields for the remaining groups
+session boundary: stale replies caused Decide(v2) with 0 votes for v2
+session boundary: s1 changed v1 -> v2 before any v2 acceptance; s2 still held v1 at that step
+session boundary: later accepts chose both v1 and v2 at distinct ballots
+reviewed.probe-h04 exit 0
+enabled: all 3 timers returned one successor with an empty outbox
+learned timer queued 0 messages
+v2 command ran at ballot 2 and all 3 accepted v1
+stability: after a learned timer and a v2 command, all 3 still learned v1
+reviewed.probe-h06 exit 0
+first learned timer queued 0 messages
+s3 after delivering all retry traffic: nil
+c1.ordinary exit 134
+collision: ballot 1, s2 only 1 prepare grant; v1 accepted by 3, v2 by 0
+enabled: all 3 timers returned one successor with an empty outbox
+Assertion failed: (s.pending_count == 0), function validity_and_stability, file ordinary.c, line 47.
+c1.progress exit 134
+Assertion failed: (s.pending_count == 0), function drop_decide_to_minority, file progress.c, line 20.
+c1.boundaries exit 0
+ballot boundary: MAX -> MIN without UBSan overflow; four MIN ballots got zero grants
+session boundary: sampled 3 pump groups; seeded 3 fields for the remaining groups
+session boundary: stale replies caused Decide(v2) with 0 votes for v2
+session boundary: s1 changed v1 -> v2 before any v2 acceptance; s2 still held v1 at that step
+session boundary: later accepts chose both v1 and v2 at distinct ballots
+c1.metadata exit 0
+metadata: equal prepare refusals with n_p=1 and n_p=2 have different hashes
+metadata: learning can change a server hash without changing equality
+metadata: s3 learned v1 with v_a=v1 and n_a=0, before accepting
+c1.h01 exit 0
+collision: ballot 1, s2 only 1 prepare grant; v1 accepted by 3, v2 by 0
+c1.h02 exit 0
+enabled: all 3 timers returned one successor with an empty outbox
+validity: nil starts accepted nothing; ballots 1 and 2 each accepted v1 at 3 nodes
+c1.h03 exit 0
+certificate: stale prepare ignored; duplicated accept counted once; Decide followed a second voter
+c1.h04 exit 134
+enabled: all 3 timers returned one successor with an empty outbox
+Assertion failed: (s.pending_count == 0), function validity_and_stability, file h04.c, line 47.
+c1.h05 exit 0
+enabled: all 3 timers returned one successor with an empty outbox
+c1.h06 exit 134
+Assertion failed: (s.pending_count == 0), function drop_decide_to_minority, file h06.c, line 20.
+c1.h07 exit 0
+fast retry: all requests and replies delivered for 12 sessions; 0 accepts and 0 learned
+c1.h08 exit 0
+wait branch: 12 prepare quorums, 0 AcceptRequests, all s1/s2 traffic delivered
+c1.h09 exit 0
+duplicate prepares: 24 remote grants arrived after refusals; 12 rounds, 0 accepts and 0 learned
+c1.h10 exit 0
+competition: 12 alternating accept phases, all 36 AcceptRequests rejected, 0 learned
+c1.h11 exit 0
+ballot boundary: MAX -> MIN without UBSan overflow; four MIN ballots got zero grants
+c1.h12 exit 0
+session boundary: sampled 3 pump groups; seeded 3 fields for the remaining groups
+session boundary: stale replies caused Decide(v2) with 0 votes for v2
+session boundary: s1 changed v1 -> v2 before any v2 acceptance; s2 still held v1 at that step
+session boundary: later accepts chose both v1 and v2 at distinct ballots
+c1.probe-h04 exit 0
+enabled: all 3 timers returned one successor with an empty outbox
+learned timer queued 3 messages
+v2 command ran at ballot 3 and all 3 accepted v1
+stability: after a learned timer and a v2 command, all 3 still learned v1
+c1.probe-h06 exit 0
+first learned timer queued 3 messages
+s3 after delivering all retry traffic: v1

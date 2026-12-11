@@ -1,0 +1,7 @@
+iteration 1 (proposer s1): n=1  n_p on s1/s2/s3 = 1/1/1
+iteration 2 (proposer s2): n=2  n_p on s1/s2/s3 = 2/2/2
+iteration 3 (proposer s1): n=3  n_p on s1/s2/s3 = 3/3/3
+iteration 2000 (proposer s2): n=2000  n_p on s1/s2/s3 = 2000/2000/2000
+iterations=2000 dropped=0 delivered=23994 AcceptRequests sent=6000 DecideRequests sent=0 learned=0
+RESULT: duelling-proposer livelock for 2000 iterations: OBSERVED
+exit=0

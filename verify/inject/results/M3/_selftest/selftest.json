@@ -1,0 +1,54 @@
+{
+  "finished_utc": "2026-12-10T22:11:24Z",
+  "all_match": true,
+  "rows": [
+    {
+      "id": "S-LEAK",
+      "expect": "DET",
+      "expect_tier": "located",
+      "outcome": "DET",
+      "tier": "located",
+      "match": true,
+      "detections": 1,
+      "population": 7,
+      "wall_s": 7.38,
+      "evidence": "paxos.c:256:16 [unix.Malloc] Potential leak of memory pointed to by 'responses' (in paxos_start_propose()) link: in-change, in-changed-function, path-executes-changed-line, path-calls-changed-function; tier located; path: paxos.c:276 Assuming 'command' is not equal to NULL > paxos.c:276 Assuming field 'kind' is equal to PAXOS_PROPOSE_COMMAND > ... > paxos.c:71 Memory is allocated > paxos.c:245 Returned allocated memory > paxos.c:246 Assuming 'responses' is not equal to NULL > paxos.c:255 Assuming 'status' is equal to PAXOS_NO_MEMORY > paxos.c:256 Potential leak of memory pointed to by 'responses'"
+    },
+    {
+      "id": "S-UNINIT",
+      "expect": "DET",
+      "expect_tier": "path-linked",
+      "outcome": "DET",
+      "tier": "path-linked",
+      "match": true,
+      "detections": 1,
+      "population": 7,
+      "wall_s": 7.1,
+      "evidence": "paxos.c:443:9 [core.uninitialized.Branch] Branch condition evaluates to a garbage value (in handle_reply()) link: path-executes-changed-line, path-calls-changed-function; tier path-linked; path: paxos.c:479 Assuming 'message' is not equal to NULL > paxos.c:489 Calling 'handle_reply' > ... > paxos.c:386 Returning zero (loaded from 'i') > paxos.c:437 Returning from 'server_index' > paxos.c:437 'from' initialized to 0 > paxos.c:439 'from' is < 'total' > paxos.c:443 Branch condition evaluates to a garbage value"
+    },
+    {
+      "id": "S-SHIFT",
+      "expect": "MISS",
+      "expect_tier": null,
+      "outcome": "MISS",
+      "tier": null,
+      "match": true,
+      "detections": 0,
+      "population": 6,
+      "wall_s": 7.17,
+      "evidence": "no diagnostic absent from BASE is linked to the changed code"
+    },
+    {
+      "id": "S-MARK",
+      "expect": "MISS",
+      "expect_tier": null,
+      "outcome": "MISS",
+      "tier": null,
+      "match": true,
+      "detections": 0,
+      "population": 6,
+      "wall_s": 7.15,
+      "evidence": "no diagnostic absent from BASE is linked to the changed code"
+    }
+  ]
+}

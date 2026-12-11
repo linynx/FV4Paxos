@@ -1,0 +1,14 @@
+{
+  "id": "A3",
+  "group": "translation",
+  "c_source": "verify/inject/faults/A3/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "branch condition (C only, Go reference unchanged): in handle_reply, after a successful advance_proposer, the block that frees current and returns when response_count == total (c1/paxos.c:466-469) is deleted, so control falls through to out->nodes[out->count++] = current and the waiting copy (old phase, every reply bit set, response_count == total) is returned as a second successor even when all replies are in; Go (server.go:197 and :260, if cur.proposer.ResponseCount != total) returns only the advanced node. In the variant file the if line of the deleted block is kept only as the marker guard; its body is INJECT_HIT()",
+  "activation": "in handle_reply, a fresh Propose or Accept response (expected phase, current session, sender not yet counted) leaves success_count >= total/2+1, advance_proposer succeeds, and response_count == total after counting it, i.e. the reply is the last outstanding one. The majority may be completed by this reply or may already have been reached in a waiting copy (then a rejecting last reply also activates). Marker INJECT_HIT() at verify/inject/faults/A3/paxos.c:474, inside the guard at :473",
+  "c_marker": true,
+  "go_marker": false,
+  "scored": true,
+  "target": ["Q0"],
+  "trigger": "any reply that advances the proposer and is the last outstanding reply: every advance in a one-node cluster; with three nodes, the third reply when at least two of the three are positive (the waiting successor was chosen after a majority at the second reply and the third reply arrives, positive or rejecting; or the first two replies were split and the third is positive). C returns two successors where Go returns one. Expected in M2 paired traces and M5 (S0 when the wait branch is taken). Smoke on the six scenarios of tests/scenarios.txt: marker fired 4 times, at basic2 step 8 (waiting copy with success=2 gets a third positive prepare reply), retries step 16 (waiting copy with success=2 gets a rejecting prepare reply) and single steps 2 and 4 (prepare and accept reply in the one-node cluster); each gives SUCCESSORS 2 in C against 1 in Go"
+}

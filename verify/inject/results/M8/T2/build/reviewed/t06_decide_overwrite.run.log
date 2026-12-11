@@ -1,0 +1,19 @@
+  -- after s2's partial ballot 1 (s2's own AcceptRequest still pending) (pool=1)
+    s1: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=v1
+    s2: n_p=1 n_a=0 v_a=nil agreed=nil | proposer n=1 phase=accept sid=1 value=v2 success=0 responses=0 init=v2
+    s3: n_p=1 n_a=1 v_a=v2 agreed=nil | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  -- after Decide(v1) reached s3 (pool=3)
+    s1: n_p=2 n_a=2 v_a=v1 agreed=nil | proposer n=2 phase=decide sid=1 value=v1 success=0 responses=0 init=v1
+    s2: n_p=2 n_a=2 v_a=v1 agreed=nil | proposer n=1 phase=accept sid=1 value=v2 success=0 responses=0 init=v2
+    s3: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase=none sid=0 value=nil success=0 responses=0 init=nil
+  s3 reports (n_a=1, v_a=v1); s3 actually accepted (1, v2) and never (1, v1): yes
+  round 1: promise to s3 from s3 carries (n_a=1, v_a=v1)
+  round 2: promise to s3 from s2 carries (n_a=2, v_a=v1)
+  round 2: promise to s3 from s3 carries (n_a=1, v_a=v1)
+  -- after s3's rounds (quorum {s2, s3}) (pool=0)
+    s1: n_p=2 n_a=2 v_a=v1 agreed=v1 | proposer n=2 phase=decide sid=1 value=v1 success=0 responses=0 init=v1
+    s2: n_p=3 n_a=3 v_a=v1 agreed=v1 | proposer n=1 phase=accept sid=1 value=v2 success=0 responses=1 init=v2
+    s3: n_p=3 n_a=3 v_a=v1 agreed=v1 | proposer n=3 phase=decide sid=2 value=v1 success=0 responses=0 init=v2
+  s3 needed 2 round(s); its proposer value=v1 (s2's pair from the chosen ballot outranks the phantom)
+VERDICT H7: refuted as a safety defect - the inconsistent (n_a, v_a) pair is real (confirmed), but the overwrite only ever installs the chosen value, and any quorum also contains a node with n_a >= the chosen ballot, so no second value was chosen
+wall_s=0.078 peak_rss_bytes=18677760

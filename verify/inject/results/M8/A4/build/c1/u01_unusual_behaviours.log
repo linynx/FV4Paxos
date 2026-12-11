@@ -1,0 +1,10 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A4/build/c1/u01_unusual_behaviours'
+U1: after s1 learned v1, one more timeout emits 3 messages (kind PREPARE, n=2)
+    the re-run decides again: s1=v1 s2=v1 s3=v1
+U2: two PROMISEs s2->s1: n_p=0 vs n_p=1; paxos_message_equals=0; hashes equal=0
+U3: s2 before vs after learning v1: paxos_server_equals=1; hashes equal=0
+    s2 vs s2 with a different session_id: paxos_server_equals=1
+U4: send_command on a successor whose outbox was not drained returns 4 messages (1 old PROMISE)
+HARNESS ERROR: no pending ACCEPT s2->s2 sess=-1
+
+exit=2 wall_s=0.070

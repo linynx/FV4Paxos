@@ -1,0 +1,15 @@
+{
+  "method": "M7",
+  "variant": "V1",
+  "outcome": "NOT-ACT",
+  "activated": false,
+  "activation_detail": "V1 requires a proposal start with a nil InitialValue. S0, S1c, S3, S3r, S1b and R52 can start only s1 (v1). S2a and S2c can start s1 (v1) and s2 (v2). No run can start s3, and the model has no SendCommand event. The V1 Go marker did not fire in S0, S1c or S3.",
+  "evidence_kind": "none",
+  "evidence": "Every conformance dump shows s1 as the sole timer target. The preserved scenario budgets exclude all nil-initial-value starts in the safety and liveness runs. All six safety scenarios and the complete D+Q+W liveness search reported zero errors.",
+  "detections": 0,
+  "population": 7,
+  "wall_s": 15.8,
+  "peak_mb": 932,
+  "dnf_runs": [],
+  "notes": "Population is six R51 scenario checks (all six assertions enabled per run) plus one R52 row. Wall time sums the wrapper times for the 13 completed pan invocations, including conformance and depth probes, excluding lock wait and compilation. Peak RSS is the maximum sampled wrapper RSS, converted from 0.91 GiB to approximate MiB. Three R52 depth probes were cut by their planned search bounds. An initial queued conformance invocation was cancelled before pan started because the sandbox denied watchdog RSS sampling. The accepted runs used the required wrapper with access to RSS. The weaker goal and trail replay were not run because the complete checks produced no counterexample."
+}

@@ -1,0 +1,30 @@
+command [./c1/h04_two_chosen]
+missing Decide s1->s1
+harness error: deliver: message not in pool
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s2
+deliver Prepare s1->s1
+deliver Prepare s1->s3
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver PrepareResp s3->s1
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+drop Accept s1->s3
+deliver(dup) AcceptResp s2->s1
+deliver AcceptResp s2->s1
+timer s3 -> proposer n=2 session=1 value=v2
+deliver Prepare s3->s3
+deliver Prepare s3->s1
+deliver PrepareResp s3->s3
+deliver PrepareResp s1->s3
+deliver Accept s3->s3
+  s3 accepted (2,v2)
+deliver Accept s3->s1
+  s1 accepted (2,v2)
+deliver Accept s1->s1
+deliver AcceptResp s3->s3
+deliver AcceptResp s1->s3
+  s3 broadcasts Decide(v2) in round b=2; acceptors holding (b,v): 2
+wall_s=0.077 sampled_group_rss_bytes=32768 child_maxrss_bytes=18432000
+exit=2

@@ -1,0 +1,6 @@
+exhaustive: init=(v1,v2,v2) timers=3 dups=0 drops=0 cmds=0 depth_bound=13
+  distinct states=3000003 transitions=11104530 max depth=12
+  states where all nodes decided=9, states where v1 and v2 were both accepted=42
+  states with no enabled event (budget exhausted, pool empty)=0
+  STATE CAP HIT (3000000): search incomplete, no violation so far
+wall_s=157.764 peak_rss_bytes=141934592

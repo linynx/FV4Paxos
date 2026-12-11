@@ -1,0 +1,13 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A4/build/reviewed/h13_q7_nil_node_never_catches_up' 1000
+H13: nil-initial node cannot catch up
+  state after the decision, s3 missed DECIDE:
+    s1: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=1 phase=decide sess=1 value=v1 succ=0 resp=0 init=v1
+    s2: n_p=1 n_a=1 v_a=v1 agreed=v1 | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    s3: n_p=1 n_a=1 v_a=v1 agreed=nil | proposer n=0 phase=none sess=0 value=nil succ=0 resp=0 init=nil
+    pool: 0 messages
+  s3 timed out 1000 times; messages produced: 0; s3 agreed=nil
+  s2 (learned v1, initial nil) timed out 1000 times; messages produced: 0; s3 agreed=nil
+  control: one timeout of s1 (initial v1) with delivery -> s3 agreed=v1
+RESULT H13: Q7 VIOLATED when the node that keeps timing out has no initial value
+
+exit=1 wall_s=0.089

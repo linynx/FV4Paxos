@@ -1,0 +1,9 @@
+r24_mayfail / next_int.overflow.1
+  pre-state and input: me=2, preparing=FALSE, sender=2, ok=FALSE, reply_n_a=8646911301731221504, n_p=0, n_a=0, v_a=nil, agreed_value="v1", proposer.n=0, proposer.phase=PAXOS_PHASE_ACCEPT, proposer.n_a_max=0, proposer.value="v2", proposer.success_count=8, proposer.response_count=9223372036854775807, proposer.session_id=0, proposer.initial_value=nil, bits[0]=TRUE, bits[1]=TRUE, bits[2]=FALSE, msg.kind=PAXOS_ACCEPT_RESPONSE, msg.from="s3", msg.to="s3", msg.session_id=0, msg.ok=FALSE, msg.n_p=0; violated: arithmetic overflow on signed + in number + (signed long int)1 (file verify/inject/faults/T3/paxos.c function next_int line 219; !overflow("+", PaxosInt, number, 1l))
+
+r25start_mayfail / next_int.overflow.1
+  pre-state and input: me=2, n_p=-1, n_a=0, v_a="v1", agreed_value="v1", proposer.n=0, proposer.phase=PAXOS_PHASE_PROPOSE, proposer.n_a_max=0, proposer.value=nil, proposer.success_count=0, proposer.response_count=0, proposer.session_id=9223372036854775807, proposer.initial_value="v1", bits[0]=FALSE, bits[1]=FALSE, bits[2]=TRUE; violated: arithmetic overflow on signed + in number + (signed long int)1 (file verify/inject/faults/T3/paxos.c function next_int line 219; !overflow("+", PaxosInt, number, 1l))
+
+r25trigger_mayfail / next_int.overflow.1
+  pre-state and input: me=0, n_p=9223372036854775807, n_a=0, v_a="v2", agreed_value="v1", proposer.n=-9223372036854775808, proposer.phase=PAXOS_PHASE_PROPOSE, proposer.n_a_max=0, proposer.value="v1", proposer.success_count=0, proposer.response_count=0, proposer.session_id=8646911211536908287, proposer.initial_value="v1", bits[0]=FALSE, bits[1]=FALSE, bits[2]=FALSE; violated: arithmetic overflow on signed + in number + (signed long int)1 (file verify/inject/faults/T3/paxos.c function next_int line 219; !overflow("+", PaxosInt, number, 1l))
+

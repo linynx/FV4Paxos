@@ -16,7 +16,7 @@
 # a time on this machine, killed when its process group exceeds MEM_GB or LIMIT.
 # Never call cbmc for these harnesses without that wrapper, and never start two
 # copies of this script in parallel (the wrapper would queue them anyway).
-#   OUT    output directory                    (default: verify/cbmc/logs)
+#   OUT    output directory                    (default: verify/cbmc/build/logs)
 #
 # Per run NAME it writes  OUT/NAME.cmd (the exact command), OUT/NAME.log
 # (cbmc stdout+stderr), OUT/NAME.time (/usr/bin/time -l) and appends one line
@@ -28,7 +28,7 @@ cd "$(dirname "$0")/../.." || exit 1
 
 CBMC=${CBMC:-cbmc}
 LIMIT=${LIMIT:-600}
-OUT=${OUT:-verify/cbmc/logs}
+OUT=${OUT:-verify/cbmc/build/logs}
 mkdir -p "$OUT"
 
 MEM_GB=${MEM_GB:-8}

@@ -1,0 +1,12 @@
+{
+  "id": "S-SHIFT",
+  "group": "selftest",
+  "c_source": "verify/inject/results/M3/_selftest/faults/S-SHIFT/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "five comment lines inserted before the first include: every line number shifts, behaviour is unchanged",
+  "activation": null,
+  "c_marker": false,
+  "go_marker": false,
+  "scored": false
+}

@@ -1,0 +1,37 @@
+--- go_original/pkg/paxos/server.go	2026-11-25 08:14:12
++++ verify/inject/faults/D1/server.go	2026-12-10 17:02:40
+@@ -3,7 +3,22 @@
+ import (
+ 	"coms4113/hw5/pkg/base"
+ 	"log"
++	"os"
++	"sync"
++	"sync/atomic"
+ )
++
++var injectHitCount uint64
++var injectOnce sync.Once
++
++func injectHit() {
++	atomic.AddUint64(&injectHitCount, 1)
++	injectOnce.Do(func() {
++		if p := os.Getenv("INJECT_TRACE_FILE"); p != "" {
++			_ = os.WriteFile(p, []byte("hit\n"), 0o644)
++		}
++	})
++}
+ 
+ const (
+ 	Propose = "propose"
+@@ -297,6 +312,11 @@
+ 		return
+ 	}
+ 
++	if server.agreedValue != nil {
++		injectHit()
++	}
++	server.agreedValue = nil
++
+ 	newN := server.n_p + 1
+ 	newSession := server.proposer.SessionId + 1
+ 

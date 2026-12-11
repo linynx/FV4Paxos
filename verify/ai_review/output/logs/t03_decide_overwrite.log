@@ -1,0 +1,5 @@
+after a normal round: s3 agreed=v1
+[out of model] after a forged DecideRequest(v2): s3 agreed=v2 v_a=v2
+[out of model] after a forged DecideRequest(nil): s3 agreed=nil
+RESULT: handler-level guard missing (overwrite=yes, clear=yes); this needs a forged message, so it is not a violation inside the model
+exit=0

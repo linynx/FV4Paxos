@@ -1,0 +1,7 @@
+retry 1: proposal n=-9223372036854775808 session=-9223372036854775808
+  own promise ok=0 (n_p stays 9223372036854775807)
+retry 2: proposal n=-9223372036854775808 session=-9223372036854775807
+  own promise ok=0 (n_p stays 9223372036854775807)
+retry 3: proposal n=-9223372036854775808 session=-9223372036854775806
+  own promise ok=0 (n_p stays 9223372036854775807)
+RESULT: no UBSan report; wrapped ballot is rejected by its own acceptor

@@ -1,0 +1,522 @@
+[
+  {
+    "scenario": "S0",
+    "mode": "full",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "61f45852e14aa915f878312d94c80586c34a35ec329e43725f0e0f60156fad6e",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S0_go.txt",
+    "records": 211,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.08,
+      "peak_mb": 17.6
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 211,
+    "set_equal": 197,
+    "ordered_equal": 197,
+    "c_status_not_ok": 0,
+    "mismatching_records": 14,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 211,
+      "input_lines_equal": 211,
+      "c_status_ok": 211,
+      "set_equal": 197,
+      "ordered_equal": 197,
+      "multiset_equal": 197,
+      "nil_flag_equal": 211,
+      "mismatching_records": 14
+    },
+    "first_mismatch": "REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  },
+  {
+    "scenario": "S1a",
+    "mode": "full",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "84d65c5f6576f50490a78914c4ff70422fcb535c683fa00b7b7c6be1a6394515",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S1a_go.txt",
+    "records": 385,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.05,
+      "peak_mb": 18.3
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 385,
+    "set_equal": 368,
+    "ordered_equal": 368,
+    "c_status_not_ok": 0,
+    "mismatching_records": 17,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 385,
+      "input_lines_equal": 385,
+      "c_status_ok": 385,
+      "set_equal": 368,
+      "ordered_equal": 368,
+      "multiset_equal": 368,
+      "nil_flag_equal": 385,
+      "mismatching_records": 17
+    },
+    "first_mismatch": "REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  },
+  {
+    "scenario": "S1c",
+    "mode": "full",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "f8c95fa650284bdc961b298ed903c60729240e287688b08e56f6c6ee519769f2",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S1c_go.txt",
+    "records": 176,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.05,
+      "peak_mb": 17.5
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 176,
+    "set_equal": 165,
+    "ordered_equal": 165,
+    "c_status_not_ok": 0,
+    "mismatching_records": 11,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 176,
+      "input_lines_equal": 176,
+      "c_status_ok": 176,
+      "set_equal": 165,
+      "ordered_equal": 165,
+      "multiset_equal": 165,
+      "nil_flag_equal": 176,
+      "mismatching_records": 11
+    },
+    "first_mismatch": "REC 1: STATE me=0 np=1 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 2 2 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=2 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 2 true 1 1 s:v1 | only in C: SUCC me=0 np=2 na=1 va=s:v1 agreed=s:v1 n=2 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=2 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 2 true 2 1 s:v1",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  },
+  {
+    "scenario": "S2a",
+    "mode": "full",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "18e08d6f006e71b1393c9adc8863782c0d44bad9a59d33298e165af4c334a1be",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S2a_go.txt",
+    "records": 1484,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.06,
+      "peak_mb": 22.9
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 1484,
+    "set_equal": 1406,
+    "ordered_equal": 1406,
+    "c_status_not_ok": 0,
+    "mismatching_records": 78,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 1484,
+      "input_lines_equal": 1484,
+      "c_status_ok": 1484,
+      "set_equal": 1406,
+      "ordered_equal": 1406,
+      "multiset_equal": 1406,
+      "nil_flag_equal": 1484,
+      "mismatching_records": 78
+    },
+    "first_mismatch": "REC 2: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  },
+  {
+    "scenario": "S3",
+    "mode": "full",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "7737474729291f913b432f2be8d70529add92564f1e06febfc8e343438f48413",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S3_go.txt",
+    "records": 19,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.06,
+      "peak_mb": 16.8
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 19,
+    "set_equal": 16,
+    "ordered_equal": 16,
+    "c_status_not_ok": 0,
+    "mismatching_records": 3,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 19,
+      "input_lines_equal": 19,
+      "c_status_ok": 19,
+      "set_equal": 16,
+      "ordered_equal": 16,
+      "multiset_equal": 16,
+      "nil_flag_equal": 19,
+      "mismatching_records": 3
+    },
+    "first_mismatch": "REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  },
+  {
+    "scenario": "S3d",
+    "mode": "full",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "7737474729291f913b432f2be8d70529add92564f1e06febfc8e343438f48413",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S3d_go.txt",
+    "records": 19,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.05,
+      "peak_mb": 16.9
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 19,
+    "set_equal": 16,
+    "ordered_equal": 16,
+    "c_status_not_ok": 0,
+    "mismatching_records": 3,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 19,
+      "input_lines_equal": 19,
+      "c_status_ok": 19,
+      "set_equal": 16,
+      "ordered_equal": 16,
+      "multiset_equal": 16,
+      "nil_flag_equal": 19,
+      "mismatching_records": 3
+    },
+    "first_mismatch": "REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  },
+  {
+    "scenario": "S3r",
+    "mode": "full",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "0aeddcdd1f42885ded4cf48015b0eba14d47be421fe6ca2a4bf154945e77dd95",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S3r_go.txt",
+    "records": 399,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.05,
+      "peak_mb": 18.3
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 399,
+    "set_equal": 377,
+    "ordered_equal": 377,
+    "c_status_not_ok": 0,
+    "mismatching_records": 22,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 399,
+      "input_lines_equal": 399,
+      "c_status_ok": 399,
+      "set_equal": 377,
+      "ordered_equal": 377,
+      "multiset_equal": 377,
+      "nil_flag_equal": 399,
+      "mismatching_records": 22
+    },
+    "first_mismatch": "REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  },
+  {
+    "scenario": "S2b",
+    "mode": "lean",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "220bbeec51aa1f8188db5c1fcefe4f8690b011bb11d53928c144e08b03e1d06c",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S2b_go.txt",
+    "records": 3440,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.08,
+      "peak_mb": 30.9
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 3440,
+    "set_equal": 3314,
+    "ordered_equal": 3314,
+    "c_status_not_ok": 0,
+    "mismatching_records": 126,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 3440,
+      "input_lines_equal": 3440,
+      "c_status_ok": 3440,
+      "set_equal": 3314,
+      "ordered_equal": 3314,
+      "multiset_equal": 3314,
+      "nil_flag_equal": 3440,
+      "mismatching_records": 126
+    },
+    "first_mismatch": "REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  },
+  {
+    "scenario": "S1b",
+    "mode": "lean",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "c5316096d780cd79a04b93a6b709ffe722f69cf807296d4755319b51044094bc",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S1b_go.txt",
+    "records": 5593,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.11,
+      "peak_mb": 39.6
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 5593,
+    "set_equal": 5471,
+    "ordered_equal": 5471,
+    "c_status_not_ok": 0,
+    "mismatching_records": 122,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 5593,
+      "input_lines_equal": 5593,
+      "c_status_ok": 5593,
+      "set_equal": 5471,
+      "ordered_equal": 5471,
+      "multiset_equal": 5471,
+      "nil_flag_equal": 5593,
+      "mismatching_records": 122
+    },
+    "first_mismatch": "REC 1: STATE me=0 np=0 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true | EVENT MSG PRQ s1 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=1 phase=propose max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s1 1 true 1 0 nil",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  },
+  {
+    "scenario": "S2c",
+    "mode": "lean",
+    "go_search": {
+      "status": "reused-baseline"
+    },
+    "go_export_sha256": "3cf3e2d5a39bc1770c6c1774ddd694c6d347c53f6c07bd639969797d93f840f9",
+    "go_export_identical_to_baseline": true,
+    "go_hit": null,
+    "go_export": "verify/equiv/out/scen/S2c_go.txt",
+    "records": 13384,
+    "export_complete": true,
+    "c_eval": {
+      "rc": 0,
+      "verdict": "finished",
+      "wall_s": 0.2,
+      "peak_mb": 71.7
+    },
+    "sanitizer": null,
+    "c_stderr_other": "",
+    "c_hits": null,
+    "c_hits_raw": 0,
+    "trace_run": {
+      "rc": 0,
+      "verdict": "finished",
+      "signal": null
+    },
+    "compare_rc": 1,
+    "c_output_complete": true,
+    "comparison_source": "sanitized",
+    "compared": 13384,
+    "set_equal": 12894,
+    "ordered_equal": 12894,
+    "c_status_not_ok": 0,
+    "mismatching_records": 490,
+    "order_only_records": 0,
+    "input_lines_differ": 0,
+    "compare_tool": {
+      "records": 13384,
+      "input_lines_equal": 13384,
+      "c_status_ok": 13384,
+      "set_equal": 12894,
+      "ordered_equal": 12894,
+      "multiset_equal": 12894,
+      "nil_flag_equal": 13384,
+      "mismatching_records": 490
+    },
+    "first_mismatch": "REC 2: STATE me=0 np=0 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=s:v1 timer=true | EVENT MSG PRQ s2 s1 1 1 | Go 1 successor(s), C 1, C status PAXOS_OK | only in Go: SUCC me=0 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s2 1 true 0 0 nil | only in C: SUCC me=0 np=1 na=0 va=nil agreed=nil n=0 phase= max=0 value=nil success=0 responses=0 bits=000 session=0 initial=s:v1 timer=true / OUT 1 / MSG PRS s1 s2 1 true 1 0 nil",
+    "trace_output_equal_to_sanitized": true,
+    "problems": [],
+    "status": "DET"
+  }
+]

@@ -1,0 +1,18 @@
+zero peers: PANIC statuses, no memory error
+me out of range: PANIC statuses, no memory error
+n_p = INT64_MAX, timer -> ProposeRequest n=-9223372036854775808 session=-9223372036854775808
+  own acceptor answers ok=0, n_p stays 9223372036854775807
+  next timer proposes n=-9223372036854775808 again
+success_count = INT64_MAX + 1 promise -> successors=1, success_count=-9223372036854775808
+reply from unknown / empty address: PANIC, nothing returned
+odd kinds / NULL arguments: handled
+all value kinds, empty strings, INT64 extremes: hashed and compared
+equals(3 peers, 1 peer) = PANIC; equals(1 peer, 3 peers) = OK, equal=1
+1000 peers: quorum handling ok, AcceptRequests broadcast at the end=1000
+edge cases: live blocks after cleanup = 0
+pick mask 0000: 221 allocation sites failed one by one, balance 0 every time
+pick mask ffff: 233 allocation sites failed one by one, balance 0 every time
+pick mask 5a5a: 227 allocation sites failed one by one, balance 0 every time
+pick mask 1234: 227 allocation sites failed one by one, balance 0 every time
+RESULT: no sanitizer report, allocation balance 0 in 908 fault-injection runs
+exit=0

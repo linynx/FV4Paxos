@@ -1,0 +1,32 @@
+# input retained:1 replayed alone on ./corpus, symbolized; exit 1
+=================================================================
+==22215==ERROR: AddressSanitizer: attempting double-free on 0x602000000930 in thread T0:
+    #0 0x0001034f1368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x0001029c1d10 in paxos_start_propose paxos.c:261
+    #2 0x0001029c26d8 in paxos_trigger_timer paxos.c:321
+    #3 0x0001029c8ae0 in paxos_schedule_step schedule.c:175
+    #4 0x0001029ca0c0 in run_case corpus.c:135
+    #5 0x0001029ca0c0 in main corpus.c:172
+    #6 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+0x602000000930 is located 0 bytes inside of 3-byte region [0x602000000930,0x602000000933)
+freed by thread T0 here:
+    #0 0x0001034f1368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x0001029c1d10 in paxos_start_propose paxos.c:261
+    #2 0x0001029c26d8 in paxos_trigger_timer paxos.c:321
+    #3 0x0001029c9f3c in trace_branches corpus.c:76
+    #4 0x0001029c9f3c in run_case corpus.c:134
+    #5 0x0001029c9f3c in main corpus.c:172
+    #6 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+    #0 0x0001034f1560 in calloc+0x80 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x0001029c0f14 in new_responses paxos.c:78
+    #2 0x0001029c0f14 in paxos_new_server paxos.c:88
+    #3 0x0001029c7f50 in paxos_schedule_init schedule.c:19
+    #4 0x0001029c9ce8 in run_case corpus.c:114
+    #5 0x0001029c9ce8 in main corpus.c:172
+    #6 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+SUMMARY: AddressSanitizer: double-free paxos.c:261 in paxos_start_propose
+==22215==ABORTING

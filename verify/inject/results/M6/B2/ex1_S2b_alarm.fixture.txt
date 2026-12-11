@@ -1,0 +1,17 @@
+# M6 example ex1_S2b_alarm: alarm in scenario S2b (variant B2)
+# path: timer s1; prepare s1->s1; promise s1->s1; prepare s1->s3; promise s3->s1 #0/2; accept-request s1->s3; accept-
+# request s1->s2; timer s2; prepare s2->s1; promise s1->s2; prepare s2->s3; promise s3->s2 #0/2
+# Format: see the header of tests/scenarios.txt.
+init m6_S2b_alarm v1 v2 -
+timer 0 0 0
+deliver 1 0 0 0
+deliver 2 1 0 0
+deliver 3 0 2 0
+deliver 4 3 0 0
+deliver 5 4 2 0
+deliver 6 4 1 0
+timer 7 1 0
+deliver 8 7 0 0
+deliver 9 8 0 0
+deliver 10 7 2 0
+deliver 11 10 0 0

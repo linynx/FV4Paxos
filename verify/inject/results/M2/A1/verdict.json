@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "A1",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker fired on 176 of 5123 inputs in the C replay",
+  "evidence_kind": "trace-difference",
+  "evidence": "input retained:14 (global index 13), step 14, trace line 4577: trace differs. Go: PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=1 na=0 va=s:v1 agreed=s:v1 n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=bef4604fad6199d4 | C: PAXOS_TRACE SUCCESSOR me=0 peers=,s1,s2,s3 np=1 na=0 va=nil agreed=s:v1 n=1 phase=decide max=0 value=s:v1 success=0 responses=0 bits=000 session=1 initial=s:v1 timer=true hash_without_timer=305d6443fa3a32b0",
+  "detections": 176,
+  "population": 5123,
+  "wall_s": 10.15,
+  "peak_mb": 81.9,
+  "dnf_runs": [],
+  "notes": "retained: Go trace 1027 inputs, 21248 steps, 520392 lines (equal to Part A's 1027/21248/520392); C trace 520392 lines; events deliver=8867, duplicate=5058, drop=1020, timeout=4485, propose-v1=739, propose-v2=1079; two-successor choices first=542, second=447; Go 0.54 s, C 0.78 s in 1 process(es), compare 0.25 s. random: Go trace 4096 inputs, 96287 steps, 3227676 lines (equal to Part A's 4096/96287/3227676); C trace 3227676 lines; events deliver=30459, duplicate=11952, drop=12193, timeout=17765, propose-v1=11475, propose-v2=12443; two-successor choices first=1673, second=545; Go 2.27 s, C 4.08 s in 1 process(es), compare 1.56 s. Per-input results: differ 176, match 4947. Marker-firing inputs that were flagged: 176. C marker counts include the extra handler call that corpus.c makes to trace all branches. Build 0.4 s; capped run wall 9.7 s (run_capped, 8 GB / 600 s); queued 0.0 s for the run_capped lock (not in wall_s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

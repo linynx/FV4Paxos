@@ -1,0 +1,17 @@
+init r51_S3R_all v1 - -
+timer 0 0 0
+deliver 1 0 1 0
+deliver 2 1 0 0
+deliver 3 0 0 0
+deliver 4 3 0 0
+deliver 5 4 1 0
+deliver 6 5 0 0
+deliver 7 4 0 0
+timer 8 0 0
+deliver 9 8 1 0
+deliver 10 9 0 0
+deliver 11 8 0 0
+deliver 12 11 0 0
+deliver 13 7 0 0
+deliver 14 12 1 0
+deliver 15 14 0 0

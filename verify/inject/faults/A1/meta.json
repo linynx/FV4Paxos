@@ -1,0 +1,16 @@
+{
+  "id": "A1",
+  "group": "translation",
+  "c_source": "verify/inject/faults/A1/paxos.c",
+  "c_header_dir": "c1",
+  "go_source": null,
+  "description": "omission (C only, Go reference unchanged): handle_request, case PAXOS_DECIDE_REQUEST no longer copies the decided value into v_a; the assignment attr->v_a = message->data.decide_request.value (c1/paxos.c:366) is deleted, agreed_value is still set",
+  "activation": "a DecideRequest is handled while the receiving node's v_a differs from the decided value (!paxos_value_equals(attr->v_a, message->data.decide_request.value)); marker INJECT_HIT() at verify/inject/faults/A1/paxos.c:375, just before where the deleted line was. The guard and the call sit inside #ifdef INJECT_TRACE (lines 373-377), so without -DINJECT_TRACE the preprocessed file equals c1/paxos.c with line 366 deleted",
+  "c_marker": true,
+  "go_marker": false,
+  "scored": true,
+  "target": [
+    "Q0"
+  ],
+  "trigger": "any decide delivered to a node whose v_a is not yet the decided value (e.g. the proposer itself when its own AcceptRequest is still undelivered, or a node that never accepted). Expected to show in M2 (paired Go/C trace replay: successor v_a differs) and M5 on S0 (local-transition comparison of the DecideRequest transition), and in M4 contract R23b (DecideRequest sets v_a; not blind: CBMC mutant m23b_no_va makes the same change). Smoke test: tests/scenarios.txt case bfs1, step 10 (DecideRequest s1->s1 at s1 with v_a=nil): marker fired once, Go va=s:v1 vs C va=nil"
+}

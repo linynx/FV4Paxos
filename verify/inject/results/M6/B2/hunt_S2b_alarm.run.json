@@ -1,0 +1,15 @@
+{
+ "fingerprint": "8892d897d2c3b749dde6d36633b86639d6f9ddfc2452c464ce0b4efd9e9c23bc",
+ "rec": {
+  "name": "hunt S2b:alarm",
+  "capped": true,
+  "exit": 0,
+  "wall_s": 0.78,
+  "log": "verify/inject/results/M6/B2/hunt_S2b_alarm.log",
+  "run_capped": "finished",
+  "capped_wall_s": 0.7,
+  "peak_mb": 61,
+  "queue_wait_s": 0.1
+ },
+ "run": "capped"
+}

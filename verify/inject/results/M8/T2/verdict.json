@@ -1,0 +1,16 @@
+{
+  "method": "M8",
+  "variant": "T2",
+  "reviewer": "claude",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "",
+  "evidence_kind": "counterexample",
+  "evidence": "H12, t10_c_safety: a current-session ProposeResponse from a separate buffer holding \"s2\" returns PAXOS_PANIC (2), zero successors on the reviewed sources and PAXOS_OK (0), one successor on c1. The test exits 0 on T2 and 1 on c1 because it asserts the panic. The U1 observation in t12_equals_hash also reproduces the pointer comparison: equal bytes give 0 on T2 and 1 on c1.",
+  "detections": 1,
+  "population": 13,
+  "wall_s": 1070,
+  "peak_mb": null,
+  "dnf_runs": [],
+  "notes": "H12 is attributable via its copied-address PANIC observation (Q0 behavior). No ASan/UBSan diagnostic occurred. The other 12 numbered hypotheses are BASELINE. U1 is corroborating evidence outside the hypothesis population. The fourth DFS configuration reached the review test's internal state limit equally on both sides."
+}

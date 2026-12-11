@@ -1,0 +1,14 @@
+# Extra B1 activation fixture (not one of the six fixed scenarios).
+# Steps 0-5 follow bfs1: s1 reaches Accept and s2 answers its AcceptRequest.
+# Step 6 delivers s2's AcceptResponse but keeps a copy in the network; step 7
+# delivers that copy again in the same accept session. Unmodified c1/Go ignore
+# it; B1 counts it as a second success and offers the move to Decide.
+init b1dup v1 - -
+timer 0 0 0
+deliver 1 0 0 0
+deliver 2 1 0 0
+deliver 3 0 2 0
+deliver 4 3 0 0
+deliver 5 4 1 0
+duplicate 6 5 0 0
+deliver 7 5 0 0

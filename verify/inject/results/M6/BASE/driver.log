@@ -1,0 +1,22 @@
+19:26:45 variant BASE (baseline): go_source=None c_source=c1/paxos.c
+19:26:45 scenario S3: direct
+19:26:45 scenario S3: finished, alarm edges 0, flags [], activated None
+19:26:45 scenario S3d: direct
+19:26:46 scenario S3d: finished, alarm edges 0, flags [], activated None
+19:26:46 scenario S1c: direct
+19:26:46 scenario S1c: finished, alarm edges 0, flags [], activated None
+19:26:46 scenario S0: direct
+19:26:46 scenario S0: finished, alarm edges 0, flags [], activated None
+19:26:46 scenario S3r: direct
+19:26:46 scenario S3r: finished, alarm edges 0, flags [], activated None
+19:26:46 scenario S1a: direct
+19:26:47 scenario S1a: finished, alarm edges 0, flags [], activated None
+19:26:47 scenario S2a: direct
+19:26:55 scenario S2a: finished, alarm edges 0, flags [], activated None
+19:26:55 scenario S2b: capped 8 GB / 900 s, lean
+19:28:22 scenario S2b: finished, alarm edges 0, flags [], activated None
+19:28:22 scenario S1b: capped 8 GB / 900 s, lean
+19:30:19 scenario S1b: finished, alarm edges 0, flags [], activated None
+19:30:19 scenario S2c: capped 8 GB / 900 s, lean
+19:34:21 scenario S2c: finished, alarm edges 0, flags [], activated None
+19:34:21 verdict: CLEAN ()

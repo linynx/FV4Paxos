@@ -1,0 +1,1 @@
+Assertion failed: (learned(&s, S1) == 1), function timer_clears, file safety-q4.c, line 16.

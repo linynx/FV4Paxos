@@ -1,0 +1,11 @@
+  A: s2 agreed nil -> v1, equals=1, hash e2ea7f0c45a7d98f vs 18e6bcf63de863e9
+CHECK ok    : A: undecided s2 and decided s2 compare equal
+CHECK ok    : C: ...but their hashes differ
+CHECK ok    : B: session 1 and session 2 states compare equal
+  B: same ProposeResp(sess=1, ok) -> state a: ok=1/1, state b: ok=0/0
+CHECK ok    : B: the 'equal' states react differently to the same message
+CHECK ok    : C: ProposeResps differing only in n_p are equal but hash differently
+  D: timer object at 0x102fa76c0, server hash c3aeb3ca8b75814b
+stats: status_err=0 Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b(history)=0 Q6=0
+info: decides_sent=1 learn_events=1 accept_events=3 q5b_current_state_short=0 same_n_distinct_rounds=1 same_n_distinct_values=0 cross_accepts=0
+RESULT t14_equals_hash: 0 check(s) failed, 0 harness violation(s)

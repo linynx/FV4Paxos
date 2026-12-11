@@ -1,0 +1,76 @@
+M3 (Clang Static Analyzer) on T1: DET
+started 2026-12-10T23:30:11Z  repo HEAD a73e7e8c679149272b3d5d1d40b487bb4389d9d7
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+checkers core,unix,security,deadcode; flags --analyze -std=c11 -D_FORTIFY_SOURCE=0
+
+variant: paxos.c=verify/inject/faults/T1/paxos.c (c922a5121e38), hash.c=c1/hash.c (8e8b9d35d53e), paxos.h=c1/paxos.h (cdb8a8e8bd85)
+base: paxos.c=c1/paxos.c (52a3754dd98d), hash.c=c1/hash.c (8e8b9d35d53e), paxos.h=c1/paxos.h (cdb8a8e8bd85)
+
+variant: 6 diagnostics
+  paxos.c:135:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_set_response())
+  paxos.c:151:5 [unix.Malloc] Attempt to free released memory (in paxos_server_free())
+  paxos.c:183:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_attribute())
+  paxos.c:404:5 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memset' is insecure as it does not provide security checks introduced... (in advance_proposer())
+  hash.c:32:5 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'snprintf' is insecure as it does not provide security checks introduc... (in hash_integer())
+  hash.c:172:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'snprintf' is insecure as it does not provide security checks introduc... (in paxos_server_hash())
+BASE: 6 diagnostics
+  paxos.c:108:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_copy())
+  paxos.c:134:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_set_response())
+  paxos.c:182:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_attribute())
+  paxos.c:403:5 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memset' is insecure as it does not provide security checks introduced... (in advance_proposer())
+  hash.c:32:5 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'snprintf' is insecure as it does not provide security checks introduc... (in hash_integer())
+  hash.c:172:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'snprintf' is insecure as it does not provide security checks introduc... (in paxos_server_hash())
+
+changed in paxos.c: 3 hunk(s); functions: paxos_server_copy
+  insert: base [5, 4] -> variant [5, 11]
+  replace: base [103, 105] -> variant [110, 111]
+  delete: base [107, 111] -> variant [113, 112]
+
+new diagnostics (absent from BASE): 1
+  paxos.c:151:5 [unix.Malloc] Attempt to free released memory (in paxos_server_free()) link: path-executes-changed-line
+      paxos.c:480: Assuming 'message' is not equal to NULL
+      paxos.c:490: Calling 'handle_reply'
+      paxos.c:422: Entered call from 'paxos_message_handler'
+      paxos.c:427: 'status' is equal to PAXOS_OK
+      paxos.c:432: 'preparing' is true
+      paxos.c:433: Assuming 'expected_phase' is equal to field 'phase'
+      paxos.c:433: Assuming 'message->session_id' is equal to 'proposer->session_id'
+      paxos.c:440: Assuming 'from' is < 'total'
+      paxos.c:444: Assuming the condition is false
+      paxos.c:450: 'preparing' is true
+      paxos.c:450: Assuming field 'ok' is false
+      paxos.c:456: 'preparing' is true
+      paxos.c:460: Assuming the condition is true
+      paxos.c:461: Calling 'advance_proposer'
+      paxos.c:393: Entered call from 'handle_reply'
+      paxos.c:397: 'status' is equal to PAXOS_OK
+      paxos.c:401: 'preparing' is true
+      paxos.c:407: 'preparing' is true
+      paxos.c:416: 'status' is not equal to PAXOS_OK
+      paxos.c:417: Calling 'paxos_server_free'
+      paxos.c:148: Entered call from 'advance_proposer'
+      paxos.c:151: Memory is released
+      paxos.c:417: Returning; memory was released
+      paxos.c:461: Returning; memory was released
+      paxos.c:462: 'status' is not equal to PAXOS_OK
+      paxos.c:463: Calling 'paxos_server_free'
+      paxos.c:148: Entered call from 'handle_reply'
+      paxos.c:151: Attempt to free released memory
+disappeared (in BASE, not in variant): 1
+  paxos.c:108:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_copy())
+
+verdict: {
+  "method": "M3",
+  "variant": "T1",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "static analysis: no execution, so no activation marker can fire (EXPECTATIONS.md section 4: a non-detection by M3 is MISS)",
+  "evidence_kind": "static-diagnostic",
+  "evidence": "paxos.c:151:5 [unix.Malloc] Attempt to free released memory (in paxos_server_free()) link: path-executes-changed-line; tier path-linked; path: paxos.c:480 Assuming 'message' is not equal to NULL > paxos.c:490 Calling 'handle_reply' > ... > paxos.c:461 Returning; memory was released > paxos.c:462 'status' is not equal to PAXOS_OK > paxos.c:463 Calling 'paxos_server_free' > paxos.c:148 Entered call from 'handle_reply' > paxos.c:151 Attempt to free released memory",
+  "detections": 1,
+  "population": 6,
+  "wall_s": 6.33,
+  "peak_mb": 79.2,
+  "dnf_runs": [],
+  "notes": "1 new diagnostic(s) linked to the change: paxos.c:151:5 [unix.Malloc] Attempt to free released memory (in paxos_server_free()) link: path-executes-changed-line | 1 BASE diagnostic(s) absent on the variant (not a detection): paxos.c:108:9 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling] Call to function 'memcpy' is insecure as it does not provide security checks introduced... (in paxos_server_copy()) | variant 6 diagnostics {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 5, 'unix.Malloc': 1}; BASE 6 {'security.insecureAPI.DeprecatedOrUnsafeBufferHandling': 6}; new 1 | use-after-free diagnostics on the variant: 0 | changed functions (paxos.c): paxos_server_copy | Apple/LLVM clang: Apple clang version 21.0.0 (clang-2100.4.1.1); flags --analyze -std=c11 -D_FORTIFY_SOURCE=0 -Xanalyzer -analyzer-checker=core,unix,security,deadcode; BASE re-analysed in this run; wall 6.33 s (variant 3.056 s, base 3.235 s)"
+}

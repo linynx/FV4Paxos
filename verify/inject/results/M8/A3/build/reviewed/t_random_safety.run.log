@@ -1,0 +1,11 @@
+$ '/Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/A3/build/reviewed/t_random_safety' 300000 200 20261210
+runs=300000 max_steps=200 seed=20261210
+runs where a value was chosen            : 175856
+runs where some node learned             : 116873
+runs where all three nodes learned       : 108957
+runs where both v1 and v2 were accepted  : 2527
+runs with a value retry after a decision : 116259
+two-successor forks taken                : 2377585
+largest accepted proposal number         : 24
+RESULT: no violation of Q1 (sanitizers), Q2a, Q2b, Q3, Q4, Q5a, Q5b
+exit=0 wall=86.09s peak_rss_mib=60.4 

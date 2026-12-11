@@ -1,0 +1,7 @@
+U1 value_equals("v1"@A, "v1"@B)=0, message hashes equal=1
+U2 undecided vs decided(session 42): equals=1, hashes equal=0
+U3 ProposeResponse n_p=3 vs n_p=9: equals=1, hashes equal=0
+U4 equals(x[1 bit], z[3 bits]) = 1 (status 0), equals(z, x) = 0 (status 2)
+U5 hash(nil)==hash("<nil>"): 1; hash(STRING s3)==hash(ADDRESS s3): 1, equals: 0
+RESULT: U1-U5 observed as described
+wall_s=0.073 peak_rss_bytes=17448960

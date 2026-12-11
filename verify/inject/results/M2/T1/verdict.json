@@ -1,0 +1,15 @@
+{
+  "method": "M2",
+  "variant": "T1",
+  "outcome": "DET",
+  "activated": true,
+  "activation_detail": "C marker fired on 5072 of 5123 inputs in the C replay",
+  "evidence_kind": "sanitizer",
+  "evidence": "input retained:1 (global index 0), C side, step 0: sanitizer: AddressSanitizer double-free; symbolized rerun: ERROR: AddressSanitizer: attempting double-free on 0x602000000930 in thread T0: | #0 free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368) | #1 paxos_start_propose paxos.c:261 | #2 paxos_trigger_timer paxos.c:321 | #3 paxos_schedule_step schedule.c:175 | #4 run_case corpus.c:135 | #5 main corpus.c:172 | freed by: | #0 free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368) | #1 paxos_start_propose paxos.c:261 | #2 paxos_trigger_timer paxos.c:321",
+  "detections": 5072,
+  "population": 5123,
+  "wall_s": 95.58,
+  "peak_mb": 133.1,
+  "dnf_runs": [],
+  "notes": "retained: Go trace 1027 inputs, 21248 steps, 520392 lines (equal to Part A's 1027/21248/520392); C trace 30547 lines; events deliver=8867, duplicate=5058, drop=1020, timeout=4485, propose-v1=739, propose-v2=1079; two-successor choices first=542, second=447; Go 0.54 s, C 17.74 s in 1004 process(es), compare 0.2 s. random: Go trace 4096 inputs, 96287 steps, 3227676 lines (equal to Part A's 4096/96287/3227676); C trace 53894 lines; events deliver=30459, duplicate=11952, drop=12193, timeout=17765, propose-v1=11475, propose-v2=12443; two-successor choices first=1673, second=545; Go 2.25 s, C 72.4 s in 4068 process(es), compare 1.12 s. Per-input results: match 51, sanitizer 5072. Marker-firing inputs that were flagged: 5072. C marker counts include the extra handler call that corpus.c makes to trace all branches. Build 0.5 s; capped run wall 95.0 s (run_capped, 8 GB / 600 s); queued 0.0 s for the run_capped lock (not in wall_s); C built with -std=c11 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-sanitize-recover=undefined -O1 -g; LeakSanitizer is not supported on this platform."
+}

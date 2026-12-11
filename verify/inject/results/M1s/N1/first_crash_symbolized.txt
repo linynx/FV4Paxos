@@ -1,0 +1,61 @@
+# input 0 replayed alone on the M1s binary, symbolized; exit 1
+=================================================================
+==2919==ERROR: AddressSanitizer: heap-use-after-free on address 0x602000000930 at pc 0x000100ce8200 bp 0x00016f12bf50 sp 0x00016f12bf48
+READ of size 1 at 0x602000000930 thread T0
+    #0 0x000100ce81fc in read_snapshot snapshot_target.c:133
+    #1 0x000100ce6aa0 in LLVMFuzzerTestOneInput snapshot_target.c:182
+    #2 0x000100ce3c0c in main replay_main.c:221
+    #3 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+0x602000000930 is located 0 bytes inside of 3-byte region [0x602000000930,0x602000000933)
+freed by thread T0 here:
+    #0 0x0001015fd368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000100ccec98 in paxos_server_free paxos.c:150
+    #2 0x000100ce1450 in install_successor schedule.c:126
+    #3 0x000100ce0020 in paxos_schedule_step schedule.c:180
+    #4 0x000100ce62bc in LLVMFuzzerTestOneInput snapshot_target.c:169
+    #5 0x000100ce3c0c in main replay_main.c:221
+    #6 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+previously allocated by thread T0 here:
+    #0 0x0001015fd560 in calloc+0x80 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41560)
+    #1 0x000100ccdf54 in new_responses paxos.c:71
+    #2 0x000100ccd774 in paxos_new_server paxos.c:81
+    #3 0x000100cde1e8 in paxos_schedule_init schedule.c:19
+    #4 0x000100ce5a24 in LLVMFuzzerTestOneInput snapshot_target.c:146
+    #5 0x000100ce3c0c in main replay_main.c:221
+    #6 0x0001987ccd78 in start+0x19f8 (dyld:arm64e+0x31d78)
+
+SUMMARY: AddressSanitizer: heap-use-after-free snapshot_target.c:133 in read_snapshot
+Shadow bytes around the buggy address:
+  0x602000000680: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000700: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000780: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000800: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x602000000880: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+=>0x602000000900: fa fa 00 00 fa fa[fd]fa fa fa 03 fa fa fa 03 fa
+  0x602000000980: fa fa fd fa fa fa 03 fa fa fa fa fa fa fa fa fa
+  0x602000000a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x602000000b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2919==ABORTING

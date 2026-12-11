@@ -1,0 +1,7 @@
+# run: r50_S0
+# generate: spin -o2 -a -DS0 -DFAULT_B2 -DDUMP paxos.pml
+# compile:  cc -O2 -w -DMEMLIM=4096 -DNOREDUCE -DSAFETY -DPRINTF -o pan pan.c
+# execute:  python3 verify/tools/run_capped.py --mem-gb 6 --time-s 600 -- ./pan -m10000
+2026-12-10 18:32:35.667 xcodebuild[86718:23218452]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-10 18:32:35.793 xcodebuild[86718:23218449] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+# exit status: 247

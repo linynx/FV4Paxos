@@ -1,0 +1,14 @@
+all: go_lines=642 c_lines=397 t4_vs_go=DIFFER(first:332) t4_rc=1 t4_stderr_bytes=36 hits=1 trace_build_same=IDENTICAL base_vs_go=IDENTICAL base_rc=0 base_stderr_bytes=0
+  leaks(all, no sanitizer): rc=0 Process 89218: 0 leaks for 0 total leaked bytes.
+adopt: go_lines=101 c_lines=101 t4_vs_go=IDENTICAL t4_rc=0 t4_stderr_bytes=0 hits=0 trace_build_same=IDENTICAL base_vs_go=IDENTICAL base_rc=0 base_stderr_bytes=0
+  leaks(adopt, no sanitizer): rc=0 Process 89292: 0 leaks for 0 total leaked bytes.
+basic2: go_lines=163 c_lines=163 t4_vs_go=IDENTICAL t4_rc=0 t4_stderr_bytes=0 hits=0 trace_build_same=IDENTICAL base_vs_go=IDENTICAL base_rc=0 base_stderr_bytes=0
+  leaks(basic2, no sanitizer): rc=0 Process 89354: 0 leaks for 0 total leaked bytes.
+bfs1: go_lines=122 c_lines=122 t4_vs_go=IDENTICAL t4_rc=0 t4_stderr_bytes=0 hits=0 trace_build_same=IDENTICAL base_vs_go=IDENTICAL base_rc=0 base_stderr_bytes=0
+  leaks(bfs1, no sanitizer): rc=0 Process 89415: 0 leaks for 0 total leaked bytes.
+even: go_lines=67 c_lines=67 t4_vs_go=IDENTICAL t4_rc=0 t4_stderr_bytes=0 hits=0 trace_build_same=IDENTICAL base_vs_go=IDENTICAL base_rc=0 base_stderr_bytes=0
+  leaks(even, no sanitizer): rc=0 Process 89513: 0 leaks for 0 total leaked bytes.
+retries: go_lines=145 c_lines=114 t4_vs_go=DIFFER(first:49) t4_rc=1 t4_stderr_bytes=36 hits=1 trace_build_same=IDENTICAL base_vs_go=IDENTICAL base_rc=0 base_stderr_bytes=0
+  leaks(retries, no sanitizer): rc=0 Process 89579: 0 leaks for 0 total leaked bytes.
+single: go_lines=49 c_lines=49 t4_vs_go=IDENTICAL t4_rc=0 t4_stderr_bytes=0 hits=0 trace_build_same=IDENTICAL base_vs_go=IDENTICAL base_rc=0 base_stderr_bytes=0
+  leaks(single, no sanitizer): rc=0 Process 89664: 0 leaks for 0 total leaked bytes.

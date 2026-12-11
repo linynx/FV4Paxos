@@ -1,0 +1,16 @@
+command [./c1/h01_dup_accept_response.continuation]
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s1
+deliver Prepare s1->s2
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+deliver Accept s1->s2
+  s2 accepted (1,v1)
+deliver(dup) AcceptResp s2->s1
+  s1 success_count after first AcceptResp: 1
+deliver AcceptResp s2->s1
+  s1 phase after duplicate: accept
+[H1] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=nil s2=nil s3=nil
+RESULT: refuted
+wall_s=0.077 sampled_group_rss_bytes=131072 child_maxrss_bytes=17809408
+exit=0

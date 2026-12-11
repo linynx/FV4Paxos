@@ -1,0 +1,15 @@
+{
+  "method": "M6",
+  "variant": "K1",
+  "outcome": "DET",
+  "activated": null,
+  "activation_detail": "no Go activation marker in this variant",
+  "evidence_kind": "counterexample",
+  "evidence": "S3 event 5: Q5b: s1 emitted DecideRequest(\"v1\") sid=1, ballot 1, but chosenAt(1,\"v1\") is false; votes={(s1,1,\"v1\")}; path: timer s1; prepare s1->s1; promise s1->s1 #0/2; accept-request s1->s1; accept-response s1->s1 #0/2; fixture verify/inject/results/M6/K1/ex1_S3_alarm.fixture.txt; replay: Go variant reached, C variant reached, Go BASE rejected",
+  "detections": 6,
+  "population": 6,
+  "wall_s": 33.4,
+  "peak_mb": 391.0,
+  "dnf_runs": [],
+  "notes": "S3: alarms 64 Q5a:50,Q5b:14, first alarm Q5b at event 5, goal s1+s2_learned states 41, terminals by learners [2, 0, 1, 0] (BASE [2, 0, 1, 0]), dead 8 (live on BASE 0), activated None | S3d: alarms 124 Q5a:99,Q5b:25, first alarm Q5b at event 5, goal s1+s2_learned states 62, terminals by learners [7, 1, 3, 0] (BASE [6, 1, 1, 0]), dead 97 (live on BASE 0), diagnostic only: 1 terminal state(s) below the BASE maximum (2 learners) in 1 class(es) absent on BASE, e.g. 'learned=0 s1:phase=accept,sid=1,N=1,ok=2/2 any_time_timers_used=[0 0 0] dup=0 drop=1 undeliverable_pending=2', activated None | S1c: alarms 87 Q5b:87, first alarm Q5b at event 5, goal all3_learned states 8371, terminals by learners [0, 0, 0, 7] (BASE [0, 0, 0, 4]), dead 0 (live on BASE 0), activated None | S0: alarms 1098 Q5a:1011,Q5b:87, first alarm Q5b at event 5, goal all3_learned states 1045, terminals by learners [0, 0, 0, 1] (BASE [0, 0, 0, 1]), dead 0 (live on BASE 0), activated None | S3r: alarms 37694 Q5a:29484,Q5b:8210, first alarm Q5b at event 5, goal s1+s2_learned states 57268, terminals by learners [23, 0, 38, 0] (BASE [14, 0, 9, 0]), dead 2734 (live on BASE 0), diagnostic only: 3 terminal state(s) below the BASE maximum (2 learners) in 3 class(es) absent on BASE, e.g. 'learned=0 s1:phase=accept,sid=2,N=1,ok=2/2 any_time_timers_used=[2 0 0] dup=0 drop=0 undeliverable_pending=4', activated None | S1a: alarms 33269 Q5a:31159,Q5b:2110, first alarm Q5b at event 5, goal all3_learned states 25007, terminals by learners [20, 0, 4, 8] (BASE [20, 0, 4, 8]), dead 62172 (live on BASE 0), activated None | restricted run: only S3 S3d S1c S0 S3r S1a (M6_SCENARIOS)"
+}

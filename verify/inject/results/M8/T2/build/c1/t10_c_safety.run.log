@@ -1,0 +1,7 @@
+timer on 0-peer server: status=2 count=0
+0-peer server hash=b6bfc59b259f024e
+command on me=7: status=2 out=0 initial_value=v2 proposer.n=1 phase=propose
+reply from content-equal address "s2" (different pointer): status=0 count=1
+CHECK FAILED at /Users/linyuxuan/Downloads/CSEE 6863/fv4paxos-partc/verify/inject/results/M8/T2/build/c1/t10_c_safety.c:78: st == PAXOS_PANIC && succ.count == 0
+  expected PANIC
+wall_s=0.087 peak_rss_bytes=17743872

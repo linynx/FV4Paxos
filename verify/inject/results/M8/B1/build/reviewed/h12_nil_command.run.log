@@ -1,0 +1,18 @@
+command [./reviewed/h12_nil_command]
+timer s1 -> proposer n=1 session=1 value=v1
+deliver Prepare s1->s1
+deliver Prepare s1->s2
+command s1 propose nil
+  pool after nil command: 3 messages; proposer value=v1 initial=nil phase=propose
+deliver PrepareResp s1->s1
+deliver PrepareResp s2->s1
+  AcceptRequest value=v1
+deliver Accept s1->s1
+  s1 accepted (1,v1)
+deliver AcceptResp s1->s1
+timer s1 -> proposer n=1 session=1 value=v1
+  messages sent by timer after nil command: 0
+[H12] violations: Q2a=0 Q2b=0 Q3=0 Q4=0 Q5a=0 Q5b=0 | agreed s1=nil s2=nil s3=nil
+RESULT: Q3 holds (nil never accepted); retries disabled: yes
+wall_s=0.077 sampled_group_rss_bytes=32768 child_maxrss_bytes=17924096
+exit=0

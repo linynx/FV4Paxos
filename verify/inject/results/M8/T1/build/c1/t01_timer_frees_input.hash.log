@@ -1,0 +1,6 @@
+trigger_timer status=0 count=1
+input responses ptr  : 0x602000000af0 (still referenced by the input state)
+input ptr before call: 0x602000000af0
+successor responses  : 0x602000000b30
+hashing the predecessor state...
+hash=15495572229508622088 (not reached under ASan)

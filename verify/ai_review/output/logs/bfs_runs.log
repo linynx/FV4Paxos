@@ -1,0 +1,108 @@
+$ ./build/explore_bfs bfscp 120 2 0 2000000
+config inits=120 timers=2 cmds=0 duplication=on reply_canonicalisation=on dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+states=319007 transitions=3786594 distinct_messages=150 max_proposal_n=2
+steps_with_two_successors=124914 stutter_steps=1952890
+states_with_a_chosen_value=257552 states_with_a_learner=143360 states_with_all_three_learned=21812
+deepest_stored_state=26 steps
+RESULT: EXHAUSTIVE within the bound, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 6.65
+user 6.32
+sys 0.09
+exit=0
+
+$ ./build/explore_bfs bfscp 121 2 0 2000000
+config inits=121 timers=2 cmds=0 duplication=on reply_canonicalisation=on dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+states=899344 transitions=10703523 distinct_messages=225 max_proposal_n=2
+steps_with_two_successors=359592 stutter_steps=5478474
+states_with_a_chosen_value=720519 states_with_a_learner=389364 states_with_all_three_learned=58902
+deepest_stored_state=26 steps
+RESULT: EXHAUSTIVE within the bound, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 21.00
+user 20.69
+sys 0.13
+exit=0
+
+$ ./build/explore_bfs bfscp 100 2 0 2000000
+config inits=100 timers=2 cmds=0 duplication=on reply_canonicalisation=on dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+states=18458 transitions=208881 distinct_messages=54 max_proposal_n=2
+steps_with_two_successors=5050 stutter_steps=121340
+states_with_a_chosen_value=16611 states_with_a_learner=12804 states_with_all_three_learned=1986
+deepest_stored_state=24 steps
+RESULT: EXHAUSTIVE within the bound, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 0.29
+user 0.28
+sys 0.00
+exit=0
+
+$ ./build/explore_bfs bfs 100 2 0 6000000
+config inits=100 timers=2 cmds=0 duplication=on reply_canonicalisation=off dead_reply_pruning=off
+dead_reply_deliveries_validated=47513950
+states=6000000 transitions=110886313 distinct_messages=100 max_proposal_n=2
+steps_with_two_successors=1978992 stutter_steps=61885049
+states_with_a_chosen_value=5206791 states_with_a_learner=1671920 states_with_all_three_learned=110918
+deepest_stored_state=19 steps
+state cap first hit while expanding a state at depth 18: every execution of at most 19 steps was generated and checked
+RESULT: NO VIOLATION FOUND, BUT SEARCH TRUNCATED (state cap reached)
+real 161.10
+user 155.45
+sys 1.20
+exit=3
+
+$ ./build/explore_bfs_big bfscp 100 1 1 8000000
+config inits=100 timers=1 cmds=1 duplication=on reply_canonicalisation=on dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+states=1253000 transitions=14878927 distinct_messages=279 max_proposal_n=2
+steps_with_two_successors=494606 stutter_steps=7658148
+states_with_a_chosen_value=1009029 states_with_a_learner=556068 states_with_all_three_learned=84120
+deepest_stored_state=26 steps
+RESULT: EXHAUSTIVE within the bound, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 33.17
+user 32.24
+sys 0.30
+exit=0
+
+$ ./build/explore_bfs_big bfscp 120 1 1 8000000
+config inits=120 timers=1 cmds=1 duplication=on reply_canonicalisation=on dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+states=2113165 transitions=25136176 distinct_messages=279 max_proposal_n=2
+steps_with_two_successors=844098 stutter_steps=12878046
+states_with_a_chosen_value=1694062 states_with_a_learner=917560 states_with_all_three_learned=138484
+deepest_stored_state=26 steps
+RESULT: EXHAUSTIVE within the bound, no violation of Q2a Q2b Q3 Q4 Q5a Q5b I1
+real 56.78
+user 55.39
+sys 0.36
+exit=0
+
+$ ./build/explore_bfs_big bfscp1 120 3 0 8000000
+config inits=120 timers=3 cmds=0 duplication=off reply_canonicalisation=on dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+states=8000000 transitions=61533433 distinct_messages=315 max_proposal_n=3
+steps_with_two_successors=3285845 stutter_steps=0
+states_with_a_chosen_value=5018549 states_with_a_learner=1541653 states_with_all_three_learned=88111
+deepest_stored_state=18 steps
+state cap first hit while expanding a state at depth 17: every execution of at most 18 steps was generated and checked
+RESULT: NO VIOLATION FOUND, BUT SEARCH TRUNCATED (state cap reached)
+real 180.70
+user 175.99
+sys 1.68
+exit=3
+
+$ ./build/explore_bfs_big bfscp 120 3 0 8000000
+config inits=120 timers=3 cmds=0 duplication=on reply_canonicalisation=on dead_reply_pruning=on
+dead_reply_deliveries_validated=0
+states=8000000 transitions=115318360 distinct_messages=318 max_proposal_n=3
+steps_with_two_successors=3277590 stutter_steps=54334461
+states_with_a_chosen_value=5568040 states_with_a_learner=2235935 states_with_all_three_learned=151779
+deepest_stored_state=20 steps
+state cap first hit while expanding a state at depth 19: every execution of at most 20 steps was generated and checked
+RESULT: NO VIOLATION FOUND, BUT SEARCH TRUNCATED (state cap reached)
+real 289.66
+user 279.21
+sys 2.05
+exit=3
+
+finished
